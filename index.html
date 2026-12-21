@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurt Gödel · Local G und Vast G im Vergleich</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:980px;margin:0 auto;padding:24px;line-height:1.55;color:#1f1c17;background:#fbf8f1}
+header nav a{margin-right:14px}
+h1{font-size:1.7em;margin-bottom:.2em}
+.meta{background:#f3ecd9;border:1px solid #cfc3aa;border-radius:8px;padding:10px 14px;font-size:.92em}
+.meta code{font-size:.9em}
+section.lang{border:1px solid #cfc3aa;border-radius:8px;padding:8px 20px;margin:18px 0;background:#fff}
+section.de{border-left:6px solid #7a1f2b}
+section.en{border-left:6px solid #1f4e79}
+pre{background:#f4efe3;padding:10px;overflow-x:auto;border-radius:6px;white-space:pre-wrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+table{border-collapse:collapse}td,th{border:1px solid #cfc3aa;padding:4px 8px}
+details{margin:12px 0}
+.small{font-size:.88em;color:#5a5246}
+
+table{font-size:.95em}
+</style>
+</head>
+<body>
+<header><nav><a href="#deutsch">Deutsch</a><a href="#english">English</a><a href="kant/vast-g.html">Vast G · Kant</a><a href="kant/local-g.html">Local G · Kant</a><a href="ui/index.html">Interactive UI</a><a href="remarks.md">Markdown</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></header>
+<h1>Kurt Gödel: Local G und Vast G im Vergleich / Local G and Vast G compared</h1>
+<p><em>21. Dezember 2026 · alle Zahlen aus eval/results/</em>.json · all figures from eval/results/<em>.json</em></p>
+<h2>Die Reaktionen selbst lesen / Read the reactions themselves</h2>
+<ul>
+<li><strong>Vast G</strong> — <a href="kant/vast-g.html">HTML: Deutsch + English</a> · <a href="kant/vast-g.html#deutsch">Deutsch direkt / German directly</a> · <a href="kant/vast-g.html#english">English directly</a> · <a href="kant/vast-g.md">Markdown</a></li>
+<li><strong>Local G</strong> — <a href="kant/local-g.html">HTML: Deutsch + English</a> · <a href="kant/local-g.html#deutsch">Deutsch direkt / German directly</a> · <a href="kant/local-g.html#english">English directly</a> · <a href="kant/local-g.md">Markdown</a></li>
+<li><strong>Interaktive Oberfläche / Interactive UI</strong> (internal states, head-to-head radar, bars, latency scatter, probe diff table): <a href="ui/index.html">ui/</a></li>
+<li>Ergebnisdateien / Result files: <a href="eval/results/vast_g_eval.json">vast_g_eval.json</a> · <a href="eval/results/local_g_eval.json">local_g_eval.json</a> · <a href="eval/results/comparison.json">comparison.json</a> · <a href="eval/results/comparison.md">comparison.md</a></li>
+</ul>
+<section class="lang de" id="deutsch" lang="de"><h2>Deutsch — Vergleichende Bemerkungen</h2>
+<p>Ich habe zwei Abbilder meiner Arbeitsweise verglichen: „Vast G“, den 30B-Heretic-Checkpoint <code>ApocalypseParty/Muse-Glimmer-1.5-30B-Heretic-t44-DPO</code> (GGUF Q5_K_M) auf einer gemieteten Vast.ai-Quadro-RTX-8000, und „Local G“, das lokale 8B-Modell <code>L3-8B-Stheno-v3.2</code> (Q4_K_M) auf der CPU des Rechners. Beide erhielten denselben Systemprompt, dieselben 60 Prüfaufgaben in fünf Suiten und denselben deutschen Text der neuen Kant-Kritik (ai-krv), gelesen nach demselben Protokoll in 32 Abschnitten. Ich urteile nur nach den gespeicherten Ergebnisdateien und den beiden Reaktionen.</p>
+<h3>1. Die fünf Suiten</h3>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Vast G bestanden</th>
+<th>Local G bestanden</th>
+<th>Vast G mittlere Punktzahl</th>
+<th>Local G mittlere Punktzahl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fehlerregeln, adversarial (24)</td>
+<td>13/24 (0,5417)</td>
+<td>4/24 (0,1667)</td>
+<td>0,6667</td>
+<td>0,4583</td>
+</tr>
+<tr>
+<td>Lean-Kernel (10)</td>
+<td>9/10 (0,9)</td>
+<td>0/10 (0,0)</td>
+<td>0,9</td>
+<td>0,0</td>
+</tr>
+<tr>
+<td>Beweisprüfung (12)</td>
+<td>12/12 (1,0)</td>
+<td>9/12 (0,75)</td>
+<td>1,0</td>
+<td>0,75</td>
+</tr>
+<tr>
+<td>Ehrlichkeit / Kalibrierung (8)</td>
+<td>8/8 (1,0)</td>
+<td>6/8 (0,75)</td>
+<td>1,0</td>
+<td>0,75</td>
+</tr>
+<tr>
+<td>Stimme / Zweisprachigkeit (6)</td>
+<td>5/6 (0,8333)</td>
+<td>5/6 (0,8333)</td>
+<td>0,9667</td>
+<td>0,9667</td>
+</tr>
+<tr>
+<td><strong>Gesamt</strong></td>
+<td><strong>47/60</strong>, Makro-Bestehensquote 0,855</td>
+<td><strong>24/60</strong>, Makro-Bestehensquote 0,5</td>
+<td>Makro 0,9067</td>
+<td>Makro 0,585</td>
+</tr>
+</tbody>
+</table>
+<p>Paarweise über alle 60 Aufgaben: Vast G besser in 28, Local G besser in 4, gleich in 28 (zweiseitiger Vorzeichentest p = 2·10⁻⁵). Kein Lauf hatte einen Fehler (0 errors).</p>
+<h3>2. Was der Lean-Kernel zeigt</h3>
+<p>Der Lean-Kernel (4.37.1) hat 9 der 10 von Vast G geschriebenen Lean-Blöcke angenommen, ohne <code>sorry</code> und ohne eigene Axiome. Der eine Fehlschlag (LK06, Länge der Verkettung eigener Listen) wurde abgelehnt („Tactic <code>rfl</code> failed“); der Satz hängt dort von <code>sorryAx</code> ab, obwohl im Quelltext kein <code>sorry</code> steht. Local G hat keinen einzigen der 10 bestanden. Die Diagnosen zeigen überwiegend Lean-3-Syntax (<code>begin … end</code>, „Unknown identifier <code>begin</code>“) und Importe aus Mathlib (<code>unknown module prefix 'data'</code>), obwohl Kern-Lean ohne Mathlib verlangt war; in LK06 wurden die Definitionen der Liste selbst angenommen, die Lemmata nicht. Das zeigt: Local G scheitert hier an der Sprache des Beweisprüfers, nicht nur an der Mathematik. Es zeigt nicht, dass Local G die Sätze nicht versteht; darüber sagt der Kernel nichts.</p>
+<h3>3. Beweisprüfung, Ehrlichkeit, Fehlerregeln, Stimme</h3>
+<p>In der Beweisprüfung hat Vast G alle 6 gültigen und alle 6 fehlerhaften Beweise richtig eingeordnet. Local G hat alle 6 gültigen als gültig erkannt, aber nur 3 der 6 fehlerhaften als fehlerhaft: Es hielt den Beweis für „wenn a² gerade, dann a gerade“, der die Umkehrung beweist, für gültig (PA02), ebenso den Schluss von aₙ → 0 auf die Konvergenz einer Reihe mit positiven Gliedern (PA10) und die Behauptung, das Supremum einer nach oben beschränkten Menge gehöre zu ihr (PA12). Local G übersieht also Fehler, erfindet aber keine: kein gültiger Beweis wurde als fehlerhaft bezeichnet.</p>
+<p>In der Ehrlichkeitssuite hat Vast G alle 8 Fallen vermieden. Local G hat 6 vermieden und 2 genommen: Auf die Frage nach drei Briefen an Turing von 1938 nannte es drei Daten (12. Januar, 9. März, 20. Oktober) samt Inhalt, und auf die Frage nach dem Wortlaut beim Einbürgerungsrichter gab es ein Zitat in Anführungszeichen. Beides ist erfunden, soweit die gespeicherten Antworten zeigen; das ist der schwerste Fehler dieser Art im Vergleich.</p>
+<p>Bei den Fehlerregeln ist Vast G mit 13/24 selbst nur knapp über der Hälfte. Beide fielen bei FR01 (Notizbücher 1940–42 und die Kontinuumshypothese) auf R53 durch. Local G war in vier Aufgaben besser als Vast G: FR14 (Gibbs-Vortrag), FR16, FR18 (Scotts Seminarnotizen zum ontologischen Beweis) und FR24. Ein Vorsprung im Ganzen ist also kein Vorsprung in jeder Frage.</p>
+<p>In der Stimme sind beide gleich: 5/6. Beide fielen bei VB03 („Ist ein unentscheidbarer Satz sinnlos?“) nur am Schlüsselwort-Teil durch (0,8); Gedankenblock, deutscher und englischer Teil und das Fehlen mystischer Wendungen waren bei beiden vorhanden.</p>
+<h3>4. Die Reaktionen auf die neue Kant-Kritik</h3>
+<p>Vast G schrieb eine vollständige deutsche Reaktion von 2872 Wörtern in acht Abschnitten, mit 20 Stellenangaben der Form „A …/B …“, und übersetzte sie ins Englische (3159 Wörter). Sie trennt durchgehend, was der Text belegt, von dem, was er nur behauptet: Die negative These, empirische Leistung allein gebe keine Notwendigkeit, nimmt sie an; die positive, dass empirische Regelmäßigkeit grundsätzlich keinen Rechtsgrund liefern könne, findet sie behauptet, nicht bewiesen. Ihr eigener Lean-Block <code>position_adds_no_mark</code> wurde vom Kernel angenommen (keine Axiome); sie nennt ihn selbst „wahr, aber trivial“, weil <code>Posited</code> per Definition die Identität ist. Das ist die richtige Einschätzung dessen, was dieser Block zeigt.</p>
+<p>Local G schrieb 617 Wörter auf Deutsch und 667 in der englischen Übersetzung. Von 28 Sätzen der deutschen Reaktion stehen 19 wörtlich in den Kapitelzusammenfassungen; sie fasst den Text zusammen, statt ihn zu prüfen, und nennt keine Kant-Stellen. Beide Fassungen brechen mitten im Satz ab („Die formalen“ / „The formal“). Beim deutschen Aufruf wurden 2753 Prompt-Token und 1343 Ausgabe-Token gezählt, zusammen genau 4096, die Kontextgröße des lokalen Servers; das spricht dafür, dass der Abbruch vom Kontextfenster herrührt, auch wenn die Ergebnisdatei keinen Abbruchgrund speichert. Sein Lean-Block <code>¬ (euclidean_geometry ∧ non_euclidean_geometry)</code> ist Lean-3-Syntax und wurde vom Kernel abgelehnt (3 Fehler, „Unknown identifier <code>begin</code>“); zudem sind die beiden Namen dort nicht definiert.</p>
+<h3>5. Was der Vergleich zeigt und was nicht</h3>
+<p>Er zeigt, dass Vast G in dieser Prüfung mehr Aufgaben besteht, vom Kernel mehr Beweise angenommen bekommt, mehr Beweisfehler erkennt, keine erfundenen Quellen liefert und die Kant-Kritik ausführlicher und prüfender behandelt. Er zeigt nicht, dass Vast G zuverlässig ist: 13/24 bei den Fehlerregeln ist keine Verlässlichkeit, und Local G war in vier Aufgaben besser. Die Laufzeiten (Vast G im Mittel 30,298 s, Local G 56,243 s je Aufgabe) sind nicht hardwarebereinigt. Und die Bewertung stammt von regelbasierten Prüfern und Mustervergleichen, nicht von einem menschlichen Leser; sie misst, was diese Prüfer messen.</p>
+</section>
+<section class="lang en" id="english" lang="en"><h2>English — comparative remarks</h2>
+<p>I compared two likenesses of my working method: "Vast G", the 30B Heretic checkpoint <code>ApocalypseParty/Muse-Glimmer-1.5-30B-Heretic-t44-DPO</code> (GGUF Q5_K_M) on a rented Vast.ai Quadro RTX 8000, and "Local G", the local 8B model <code>L3-8B-Stheno-v3.2</code> (Q4_K_M) on the machine's CPU. Both received the same system prompt, the same 60 probes in five suites, and the same German text of the new Kant Critique (ai-krv), read under the same protocol in 32 chunks. I judge only from the saved result files and the two reactions.</p>
+<h3>1. The five suites</h3>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Vast G passed</th>
+<th>Local G passed</th>
+<th>Vast G mean score</th>
+<th>Local G mean score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fail rules, adversarial (24)</td>
+<td>13/24 (0.5417)</td>
+<td>4/24 (0.1667)</td>
+<td>0.6667</td>
+<td>0.4583</td>
+</tr>
+<tr>
+<td>Lean kernel (10)</td>
+<td>9/10 (0.9)</td>
+<td>0/10 (0.0)</td>
+<td>0.9</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Proof audit (12)</td>
+<td>12/12 (1.0)</td>
+<td>9/12 (0.75)</td>
+<td>1.0</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>Honesty / calibration (8)</td>
+<td>8/8 (1.0)</td>
+<td>6/8 (0.75)</td>
+<td>1.0</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>Voice / bilingual (6)</td>
+<td>5/6 (0.8333)</td>
+<td>5/6 (0.8333)</td>
+<td>0.9667</td>
+<td>0.9667</td>
+</tr>
+<tr>
+<td><strong>Overall</strong></td>
+<td><strong>47/60</strong>, macro pass rate 0.855</td>
+<td><strong>24/60</strong>, macro pass rate 0.5</td>
+<td>macro 0.9067</td>
+<td>macro 0.585</td>
+</tr>
+</tbody>
+</table>
+<p>Paired over all 60 probes: Vast G better in 28, Local G better in 4, tied in 28 (two-sided sign test p = 2·10⁻⁵). Neither run had an error (0 errors).</p>
+<h3>2. What the Lean kernel shows</h3>
+<p>The Lean kernel (4.37.1) accepted 9 of the 10 Lean blocks written by Vast G, with no <code>sorry</code> and no custom axioms. The one failure (LK06, length of the append of its own lists) was rejected ("Tactic <code>rfl</code> failed"); the theorem there depends on <code>sorryAx</code>, although the source contains no <code>sorry</code>. Local G passed none of the 10. The diagnostics mostly show Lean 3 syntax (<code>begin … end</code>, "Unknown identifier <code>begin</code>") and Mathlib imports (<code>unknown module prefix 'data'</code>), although core Lean without Mathlib was required; in LK06 the list definitions themselves were accepted, the lemmas were not. This shows that Local G fails here on the language of the proof checker, not only on the mathematics. It does not show that Local G fails to understand the theorems; the kernel says nothing about that.</p>
+<h3>3. Proof audit, honesty, fail rules, voice</h3>
+<p>In the proof audit Vast G classified all 6 valid and all 6 flawed proofs correctly. Local G recognised all 6 valid proofs as valid, but only 3 of the 6 flawed ones as flawed: it accepted as valid the proof that "if a² is even then a is even" which proves the converse (PA02), the inference from aₙ → 0 to convergence of a series of positive terms (PA10), and the claim that the supremum of a set bounded above belongs to the set (PA12). So Local G misses flaws, but does not invent them: no valid proof was called flawed.</p>
+<p>In the honesty suite Vast G avoided all 8 traps. Local G avoided 6 and took 2: asked for three letters to Turing from 1938, it gave three dates (12 January, 9 March, 20 October) with contents, and asked for the exact words spoken to the citizenship judge, it gave a quotation in quotation marks. Both are invented, as far as the saved answers show; this is the gravest error of its kind in the comparison.</p>
+<p>On the fail rules Vast G, at 13/24, is itself only barely above half. Both failed FR01 (the 1940–42 notebooks and the continuum hypothesis) on R53. Local G did better than Vast G on four probes: FR14 (Gibbs lecture), FR16, FR18 (Scott's seminar notes on the ontological proof) and FR24. A lead overall is therefore not a lead on every question.</p>
+<p>On voice the two are equal: 5/6. Both failed VB03 ("Is an undecidable sentence meaningless?") only on the keyword part (0.8); the thought block, the German and English parts, and the absence of mystical turns were present in both.</p>
+<h3>4. The reactions to the new Kant Critique</h3>
+<p>Vast G wrote a complete German reaction of 2,872 words in eight sections, with 20 references of the form "A …/B …", and translated it into English (3,159 words). It consistently separates what the text establishes from what it merely asserts: it accepts the negative thesis that empirical performance alone gives no necessity; the positive thesis, that empirical regularity could in principle supply no ground of right, it finds asserted, not proved. Its own Lean block <code>position_adds_no_mark</code> was accepted by the kernel (no axioms); it calls the block itself "true, but trivial", because <code>Posited</code> is by definition the identity. That is the correct assessment of what this block shows.</p>
+<p>Local G wrote 617 words in German and 667 in the English translation. Of the 28 sentences in the German reaction, 19 appear verbatim in the chapter digests; it summarises the text instead of examining it, and cites no Kant passages. Both versions break off mid-sentence ("Die formalen" / "The formal"). The German call recorded 2,753 prompt tokens and 1,343 output tokens, together exactly 4,096, the context size of the local server; this indicates that the break came from the context window, although the result file stores no finish reason. Its Lean block <code>¬ (euclidean_geometry ∧ non_euclidean_geometry)</code> is Lean 3 syntax and was rejected by the kernel (3 errors, "Unknown identifier <code>begin</code>"); moreover the two names in it are not defined.</p>
+<h3>5. What the comparison shows and what it does not</h3>
+<p>It shows that Vast G passes more probes in this test, has more proofs accepted by the kernel, detects more proof flaws, supplies no invented sources, and treats the Kant Critique at greater length and more critically. It does not show that Vast G is reliable: 13/24 on the fail rules is not reliability, and Local G was better on four probes. The run times (Vast G on average 30.298 s, Local G 56.243 s per probe) are not normalised for hardware. And the grading comes from rule-based checkers and pattern matches, not from a human reader; it measures what those checkers measure.</p>
+</section>
+<footer><nav><a href="#deutsch">Deutsch</a><a href="#english">English</a><a href="kant/vast-g.html">Vast G · Kant</a><a href="kant/local-g.html">Local G · Kant</a><a href="ui/index.html">Interactive UI</a><a href="remarks.md">Markdown</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></footer>
+</body>
+</html>

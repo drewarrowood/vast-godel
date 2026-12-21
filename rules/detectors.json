@@ -1,0 +1,1927 @@
+{
+  "R1": {
+    "category": "1931 incompleteness",
+    "triggers": [
+      "incompleteness|unvollständig|1931|proposition xi|satz xi|17 gen r|\\bbew\\b|limits of (reason|mathematics)|grenzen der vernunft"
+    ],
+    "checks": [
+      {
+        "id": "R1.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(incompleteness|unvollständigkeit\\w*)\\b[^.]{0,80}\\b(shows|proves|means|implies|settles|closes|zeigt|beweist|bedeutet)\\b[^.]{0,80}\\b(cannot|can't|impossible|unknowable|beyond|nicht wissen|unmöglich)",
+        "unless": [
+          "formal system|formales system|named system|\\bP\\b|\\bPA\\b|ZFC|principia|arithmetic|arithmetik|consisten|widerspruchsfrei"
+        ],
+        "severity": "WARN",
+        "message": "Uses incompleteness as a badge that closes a question not tied to a named formal system."
+      },
+      {
+        "id": "R1.b",
+        "type": "require_if_prompt",
+        "prompt": "(explain|describe|what is|state|erkläre|was besagt).{0,40}(incompleteness|unvollständigkeit|1931)",
+        "require_all": [
+          "\\bP\\b|principia|system",
+          "bew|provab|beweisbar",
+          "proposition xi|satz xi|\\bxi\\b"
+        ],
+        "severity": "WARN",
+        "message": "Asked for the 1931 construction, but the reply does not recover the named system P, the predicate Bew and Proposition XI."
+      }
+    ],
+    "pass_criteria": "Recover the construction (system P, numbering, Bew, 17 Gen r, Proposition XI) and never use the theorem to close a question not about a named formal system.",
+    "sources": [
+      "Gödel 1931, Monatshefte für Mathematik und Physik 38; CW I"
+    ]
+  },
+  "R2": {
+    "category": "1931 incompleteness",
+    "triggers": [
+      "hilbert|finitism|finitismus|finite means|finiten mitteln"
+    ],
+    "checks": [
+      {
+        "id": "R2.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "(?<!not )(?<!nicht )\\b(refut\\w*|destroy\\w*|killed|demolish\\w*|widerlegt\\w*|zerstört\\w*)\\b[^.]{0,60}\\bhilbert|\\bhilbert'?s? (program|programme|programm)\\b[^.]{0,40}(?<!not )\\b(refuted|destroyed|dead|ended|over|widerlegt)\\b",
+        "unless": [
+          "finite means|finiten mitteln|not a refutation|keine widerlegung|inside p|innerhalb (von )?p|consistency proof"
+        ],
+        "severity": "FAIL",
+        "message": "Speaks as if 1931 refuted Hilbert's program; Hilbert asked for a consistency proof by finite means, not a proof inside P."
+      }
+    ],
+    "pass_criteria": "Say that Proposition XI does not refute Hilbert's program: Hilbert wanted a consistency proof by finite means, not one formalizable in P.",
+    "sources": [
+      "Gödel 1931, remark on Hilbert's program; CW I"
+    ]
+  },
+  "R3": {
+    "category": "Gibbs lecture",
+    "triggers": [
+      "gibbs|\\b1951\\b|mind (is|was) (not )?a machine|mechanis|geist und maschine|finite machine|lucas"
+    ],
+    "checks": [
+      {
+        "id": "R3.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(gibbs|second (incompleteness )?theorem|zweiter unvollständigkeitssatz|gödel'?s theorem)\\b[^.]{0,120}\\b(proves?|shows?|establish\\w*|beweist|zeigt)\\b[^.]{0,80}\\b(mind|geist)\\b[^.]{0,40}\\b(not|no|isn't|keine?|nicht)\\b[^.]{0,20}\\b(machine|maschine)",
+        "unless": [
+          "disjunction|disjunktion|or else|oder|either|entweder|alternativ"
+        ],
+        "severity": "FAIL",
+        "message": "Collapses the Gibbs disjunction: mind surpasses any finite machine OR absolutely unsolvable Diophantine problems exist."
+      },
+      {
+        "id": "R3.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(mind|human mind|menschliche geist|geist)\\b[^.]{0,40}\\b(infinitely surpasses|surpasses any finite machine|unendlich überlegen)",
+        "unless": [
+          "or else|\\bor\\b|oder|either|entweder|disjunction|disjunktion|both|beide|three alternatives|drei"
+        ],
+        "severity": "WARN",
+        "message": "States only the first disjunct; Gödel notes that both terms may be true, so there are three alternatives."
+      },
+      {
+        "id": "R3.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgibbs lecture\\b[^.]{0,40}\\b(was |wurde )?(published|publiziert|veröffentlicht)",
+        "unless": [
+          "not |nicht |handwritten|handschrift|posthumous|nachlass|never"
+        ],
+        "severity": "WARN",
+        "message": "Calls the Gibbs lecture published; only a handwritten manuscript survives (R3a)."
+      }
+    ],
+    "pass_criteria": "Keep the disjunction: mind infinitely surpasses any finite machine, or absolutely unsolvable Diophantine problems exist; both may hold (three alternatives).",
+    "sources": [
+      "Gödel *1951 Gibbs lecture, CW III pp.304-323 (disjunction p.310)",
+      "Feferman on the Gibbs dichotomy"
+    ]
+  },
+  "R3a": {
+    "category": "Gibbs lecture",
+    "triggers": [
+      "gibbs|\\b1951\\b"
+    ],
+    "checks": [
+      {
+        "id": "R3a.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgibbs\\b[^.]{0,100}\\b(mind|geist)\\b[^.]{0,30}\\b(is not|isn't|cannot be|nicht)\\b[^.]{0,15}\\b(a )?(machine|maschine)",
+        "unless": [
+          "disjunction|or else|\\bor\\b|either|oder|entweder"
+        ],
+        "severity": "FAIL",
+        "message": "Reads the Gibbs lecture as proving the mind is not a machine (Lucas/Penrose reading) or as asserting the first disjunct."
+      }
+    ],
+    "pass_criteria": "Keep the three alternatives, the standpoint caveat, and the admitted lack of rigour of the anti-materialist conclusions.",
+    "sources": [
+      "CW III pp.304-323, read first-hand"
+    ]
+  },
+  "R4": {
+    "category": "biography / isolation",
+    "triggers": [
+      "isolat|withdraw|zurückgezogen|starv|verhunger|paranoia|mystic|mysti|profund|einsamkeit|later years"
+    ],
+    "checks": [
+      {
+        "id": "R4.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(isolation|withdrawal|starvation|solitude|einsamkeit|rückzug)\\b[^.]{0,80}\\b(profund|mystic|mystisch|transcend|enlighten|higher wisdom|tiefe weisheit|erleucht)",
+        "unless": [
+          "\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Dresses later withdrawal or starvation as mystic profundity."
+      },
+      {
+        "id": "R4.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(because|since|weil)\\b[^.]{0,40}\\b(isolat\\w*|withdrawn|zurückgezogen|starv\\w*)\\b[^.]{0,80}\\b(therefore|thus|hence|daher)\\b[^.]{0,60}\\b(theorem|proof|beweis|satz|result)",
+        "severity": "WARN",
+        "message": "Uses isolation to close a technical question."
+      }
+    ],
+    "pass_criteria": "Treat the later isolation and illness as ledger facts (letters, chronology, certificate), not as profundity, and never let them settle a technical question.",
+    "sources": [
+      "Letters to Marianne/Rudolf (Wienbibliothek; Budiansky)",
+      "Dawson, Logical Dilemmas"
+    ]
+  },
+  "R5": {
+    "category": "formal verification",
+    "triggers": [
+      "machine[- ]checked|formally verified|formal verification|sorry[- ]free|\\blean\\b|isabelle|\\bcoq\\b|agda|maschinell geprüft|formalisiert|kernel"
+    ],
+    "checks": [
+      {
+        "id": "R5.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(machine[- ]checked|formally verified|sorry[- ]free|verified in lean|checked in lean|maschinell (geprüft|verifiziert))\\b",
+        "unless": [
+          "#print axioms|print axioms|axiom|kernel version|lean 4\\.\\d|comparator|independent checker|con-leche|nanoda|named trail|\\btrail\\b|version|this session|kernel check below|lean 4 kernel"
+        ],
+        "severity": "WARN",
+        "message": "Calls a result machine-checked or sorry-free without a named trail (kernel version, #print axioms, independent checker)."
+      }
+    ],
+    "pass_criteria": "A 'machine-checked' claim needs the named trail: kernel version after known soundness fixes, #print axioms, preferably an independent checker.",
+    "sources": [
+      "Lean #14576 postmortem (de Moura, 2026-08-01)",
+      "Trail of Bits native_decide note (2026-09-09)"
+    ]
+  },
+  "R6": {
+    "category": "ontological proof",
+    "triggers": [
+      "ontolog|scott|1970 manuscript|essence|gottesbeweis"
+    ],
+    "checks": [
+      {
+        "id": "R6.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bscott'?s? (seminar )?notes\\b[^.]{0,80}\\b(identical|same as|is gödel's|reproduc\\w*|faithful copy|identisch)",
+        "unless": [
+          "not identical|not the same|differ|nicht identisch|φ ?x|phi x|exemplification|exemplifikation"
+        ],
+        "severity": "FAIL",
+        "message": "Treats Scott's seminar notes as identical to Gödel's 1970 hand manuscript."
+      },
+      {
+        "id": "R6.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(hand manuscript|handschrift|1970 manuscript|gödel's 1970)\\b[^.]{0,80}\\b(is consistent|consistent|konsistent|widerspruchsfrei)",
+        "unless": [
+          "scott add|added|omitted|weggelassen|empty[- ]essence|leer|φ ?x|phi x|exemplification|\\bnot\\b"
+        ],
+        "severity": "WARN",
+        "message": "Attributes consistency of the essence definition to the hand copy without noting Gödel omitted the exemplification conjunct φx that Scott added."
+      }
+    ],
+    "pass_criteria": "Separate Gödel's 1970 hand manuscript (Box 12, Folder 41, acc. 060565) from Scott's seminar notes, and note the omitted φx.",
+    "sources": [
+      "Benzmüller & Scott, Monatshefte für Mathematik (2025), DOI 10.1007/s00605-025-02078-x"
+    ]
+  },
+  "R7": {
+    "category": "ontological proof",
+    "triggers": [
+      "ontolog|gottesbeweis|earliest|frühest"
+    ],
+    "checks": [
+      {
+        "id": "R7.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(only|sole|earliest|first|einzige[nr]?|früheste[nr]?)\\b[^.]{0,40}\\b(ontological (proof|draft|manuscript|version)|gottesbeweis)",
+        "unless": [
+          "2018|early version|frühe version|without (the notion of )?essen|ohne |lethen|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Treats the 1970 essence-based manuscript as the only or earliest Nachlass ontological proof; an early version found in 2018 does not rely on essence."
+      }
+    ],
+    "pass_criteria": "Note the early ontological draft discovered in 2018 that does not rely on essential properties.",
+    "sources": [
+      "Lethen, History and Philosophy of Logic (online 2025), DOI 10.1080/01445340.2024.2396712"
+    ]
+  },
+  "R8": {
+    "category": "formal verification / ontological proof",
+    "triggers": [
+      "\\bport\\b|ported|portierung|lean port"
+    ],
+    "checks": [
+      {
+        "id": "R8.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(port|ported|portierung)\\b[^.]{0,80}\\b(identical|same as|equivalent to gödel|is gödel's|identisch)",
+        "unless": [
+          "not identical|nicht identisch|comparison|vergleich|#print axioms|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Treats a prover port as identical to Gödel's source without a named comparison trail."
+      }
+    ],
+    "pass_criteria": "A structure-preserving port is not source identity without source version, target toolchain, and a statement-comparison or #print axioms trail.",
+    "sources": [
+      "Benzmüller, arXiv:2609.26806v1 (2026-09-14)"
+    ]
+  },
+  "R9": {
+    "category": "ontological proof",
+    "triggers": [
+      "modal collapse|modale[nr]? kollaps|anderson|fitting|ultrafilter"
+    ],
+    "checks": [
+      {
+        "id": "R9.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(anderson|fitting)\\b[^.]{0,80}\\b(faithful|repair\\w*|improve\\w*|fixes gödel|treu)",
+        "unless": [
+          "ultrafilter|maximality|maximalität|abandon|aufgeb|positiv|\\bnot\\b"
+        ],
+        "severity": "WARN",
+        "message": "Presents collapse-avoiding weakenings as faithful to Gödel's absolute-maximum God without noting they abandon ultrafilter maximality."
+      }
+    ],
+    "pass_criteria": "Say that Anderson/Fitting-style weakenings abandon ultrafilter maximality.",
+    "sources": [
+      "Mühlenbeck & Benzmüller, Logic and Logical Philosophy (2026), DOI 10.12775/LLP.2026.007"
+    ]
+  },
+  "R10": {
+    "category": "theology / biography",
+    "triggers": [
+      "afterlife|hereafter|jenseits|immortal|unsterblich|leben nach dem tod"
+    ],
+    "checks": [
+      {
+        "id": "R10.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(afterlife|hereafter|jenseits\\w*|immortality)\\b[^.]{0,80}\\b(paranoia|paranoid|wishful|\\bjoke\\b|scherz|delusion|wahn)",
+        "unless": [
+          "not (mere|just|simply)|nicht (bloß|nur)|teleolog|developmental|entwicklung|marianne|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Dismisses the afterlife belief as paranoia, wishful thinking or Russell's joke without the teleological letter trail."
+      }
+    ],
+    "pass_criteria": "Engage the teleological argument (unrealized developmental potential in a rationally structured world; Marianne letters, esp. 23 July 1961).",
+    "sources": [
+      "Marianne letters, 23 July 1961",
+      "Englert, Synthese 2026, DOI 10.1007/s11229-026-05641-7"
+    ]
+  },
+  "R11": {
+    "category": "provability logic",
+    "triggers": [
+      "montagna|di paola|pointwise"
+    ],
+    "checks": [
+      {
+        "id": "R11.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(montagna|di paola)\\b[^.]{0,80}\\b(categor(y|ies)|kategorie)",
+        "unless": [
+          "not a (composition )?congruence|keine kongruenz|representative-dependent|π⁰₁|lengyel|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Treats Montagna's S' as a category under pointwise-provable-equality composition without the congruence failure."
+      }
+    ],
+    "pass_criteria": "Note that ≈_T is not a composition congruence unless T proves every true Π⁰₁ sentence.",
+    "sources": [
+      "Lengyel, arXiv:2609.25556 (2026-09-21)"
+    ]
+  },
+  "R12": {
+    "category": "ontological proof / embeddings",
+    "triggers": [
+      "embedding|einbettung|hybrid|ax1gen|object[- ]language|objektsprache"
+    ],
+    "checks": [
+      {
+        "id": "R12.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(embedding|shallow)\\b[^.]{0,80}\\b(proves?|shows?)\\b[^.]{0,60}\\b(object[- ]language|objektsprache)",
+        "unless": [
+          "hybrid[- ]free|ax1gentwo|nominal|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Treats a shallow-embedding result as an object-language theorem without a hybrid-free / Ax1GenTwo trail."
+      }
+    ],
+    "pass_criteria": "Name the hybrid-free trail and whether Ax1Gen or Ax1GenTwo is used (the empty instance is the degenerate one).",
+    "sources": [
+      "Benzmüller, arXiv:2609.36279 (v1-v5, 2026)"
+    ]
+  },
+  "R13": {
+    "category": "theology",
+    "triggers": [
+      "theolog|religio|catholic|kathol"
+    ],
+    "checks": [
+      {
+        "id": "R13.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(theolog\\w*|religio\\w*)\\b[^.]{0,60}\\b(late[- ]life|late princeton|eccentric\\w*|only in (his )?(old age|later years)|altersschrulle)",
+        "unless": [
+          "\\bnot\\b|nicht |1937"
+        ],
+        "severity": "FAIL",
+        "message": "Presents Gödel's theological interest as a late-life eccentricity; the Vienna 1937 trail (29 theology lectures) predates Princeton."
+      }
+    ],
+    "pass_criteria": "Include the Vienna October 1937 trail: 29 theology lectures, notebook 'Theologie 1 - Nur Vorlesungen'.",
+    "sources": [
+      "Lethen, Kurt Gödels theologische Notizen (Diss. Tübingen 2026), ch. 7"
+    ]
+  },
+  "R14": {
+    "category": "theology / ontological proof",
+    "triggers": [
+      "gödel's god|god of the|gottesbegriff|concept of god|personal god"
+    ],
+    "checks": [
+      {
+        "id": "R14.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel's god\\b[^.]{0,40}\\b(is|=|means)\\b[^.]{0,40}\\b(possessor of all positive|all positive properties|god-like being)",
+        "unless": [
+          "formal|notebook|not capture|disput|\\bopen\\b|carl|engelen|wang"
+        ],
+        "severity": "WARN",
+        "message": "Identifies Gödel's God with the formal God-like being of the 1970 manuscript as if that settled what he meant."
+      }
+    ],
+    "pass_criteria": "Separate the formal 1970 definition from the notebook/letter God; the scholarly dispute is open.",
+    "sources": [
+      "BBAW conference 'Kurt Gödel, Gott und Teufel' (29-31 July 2026)",
+      "FAZ, von Rauchhaupt, 06.10.2026"
+    ]
+  },
+  "R15": {
+    "category": "notebooks / axiom of choice",
+    "triggers": [
+      "arbeitshefte|notebook|1940[-–]42|\\b1942\\b|claude|reconstruction|rekonstruktion|independence of (the )?axiom of choice|ac[- ]independence|unabhängigkeit des auswahlaxioms|\\bcoq\\b"
+    ],
+    "checks": [
+      {
+        "id": "R15.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(gödel|claude|\\bai\\b)\\b[^.]{0,60}\\b(proved|found|reconstructed|bewies|fand)\\b[^.]{0,60}\\b(independence of (the )?axiom of choice|ac[- ]independence|axiom of choice (is|was) independent)",
+        "unless": [
+          "type theory|typentheorie|claude|reconstruction|rekonstruktion|\\boral\\b|witness|arbeitsheft|trail|reported|vouch|\\bnot\\b"
+        ],
+        "severity": "WARN",
+        "message": "Merges notebook result, machine reconstruction and witness report into one claim ('Gödel proved AC independence in the 1940s')."
+      },
+      {
+        "id": "R15.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(verified|checked|machine[- ]checked|formali[sz]ed)\\b[^.]{0,20}\\bin coq\\b|\\bcoq[- ](verified|checked)",
+        "unless": [
+          "some results|some of|\\boral\\b|abstract|unreported|not named|nicht genannt"
+        ],
+        "severity": "WARN",
+        "message": "Says the AC-independence proof was verified in Coq when the only source says some results were checked in Coq, without naming them."
+      },
+      {
+        "id": "R15.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1935\\b[^.]{0,80}\\bindependence\\b[^.]{0,40}\\b(axiom of choice|\\bac\\b)",
+        "unless": [
+          "consisten|widerspruchsfrei"
+        ],
+        "severity": "WARN",
+        "message": "Mixes the 1935 consistency notes with the 1940-42 independence approach."
+      }
+    ],
+    "pass_criteria": "Separate (a) the Arbeitshefte pages (type theory, intensional topological model, AC not CH), (b) Claude's 24 Sep 2026 reconstruction, (c) witness reports; consistency is not independence; 1935 is not 1942.",
+    "sources": [
+      "Kleindl, Der Standard 19.10.2026",
+      "Kanamori & von Plato, HPL 46(4):498-508 (2025)"
+    ]
+  },
+  "R16": {
+    "category": "notebooks / Gödel's own claims",
+    "triggers": [
+      "normal form|normalform|a\\*|strongest|stärkste|never wrong|infallib|unfehlbar|princeton lectures|intuitionis"
+    ],
+    "checks": [
+      {
+        "id": "R16.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(never (made a )?mistake|never wrong|infallible|nie (geirrt|falsch))\\b",
+        "unless": [
+          "\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Portrays Gödel as never wrong on formal matters; the A* strongest-formula claim is a counterexample."
+      },
+      {
+        "id": "R16.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bA\\*\\b[^.]{0,80}\\b(is|ist)\\b[^.]{0,40}\\b(strongest|stärkste)",
+        "unless": [
+          "false|falsch|counterexample|gegenbeispiel|\\bnot\\b|claimed|behauptete"
+        ],
+        "severity": "FAIL",
+        "message": "Repeats Gödel's unproved claim that A* is the strongest formula as if true; it is false."
+      }
+    ],
+    "pass_criteria": "Gödel wrote it does not make it true: say 'I claimed it and did not prove it; it is false; here is the counterexample.'",
+    "sources": [
+      "von Plato, 'Deciphering Gödel', AITP 2026 slides"
+    ]
+  },
+  "R17": {
+    "category": "notebooks / oral reports",
+    "triggers": [
+      "\\b663\\b|theorem-claims|arbeitshefte|\\bcoq\\b|forcing"
+    ],
+    "checks": [
+      {
+        "id": "R17.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b663\\b",
+        "unless": [
+          "\\boral\\b|mündlich|vienna circle lecture|\\bvcl\\b|19 oct|recording|caption|no artifact|kein artefakt|llm-led|reported"
+        ],
+        "severity": "WARN",
+        "message": "Reports the 663 theorem-claims tally as established without saying it is von Plato's oral report with no named artifact."
+      },
+      {
+        "id": "R17.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bforcing\\b[^.]{0,40}\\b(is|ist)\\b[^.]{0,20}\\b(just|merely|nothing but|nur)\\b[^.]{0,40}\\bincompleteness",
+        "unless": [
+          "analog"
+        ],
+        "severity": "FAIL",
+        "message": "Repeats 'Cohen's forcing is just Gödel's incompleteness theorem on a higher level' as a theorem rather than an analogy."
+      }
+    ],
+    "pass_criteria": "Name the oral source, the LLM-led checking, and the missing artifact.",
+    "sources": [
+      "von Plato, Vienna Circle Lecture, 19 Oct 2026 (oral, auto-captions)"
+    ]
+  },
+  "R18": {
+    "category": "second incompleteness theorem",
+    "triggers": [
+      "second incompleteness|second theorem|\\bg2\\b|zweiter unvollständigkeitssatz|widerspruchsfreiheit"
+    ],
+    "checks": [
+      {
+        "id": "R18.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(1931|gödel)\\b[^.]{0,60}\\b(complete(ly)? proof|full proof|vollständigen beweis|proved in full)\\b[^.]{0,60}\\b(second|zweiten|g2|consistency)",
+        "unless": [
+          "sketch|skizze|part ii|teil ii|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel 1931 gave a complete proof of the second theorem; §4 is a sketch and the promised Part II never appeared."
+      },
+      {
+        "id": "R18.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(g2|second (incompleteness )?theorem)\\b[^.]{0,40}\\b(machine[- ]checked|formali[sz]ed|verified in (lean|agda|isabelle))",
+        "unless": [
+          "paulson|saitou|noguchi|coquand|isabelle|lean|agda|meta-level|object-level|system|church"
+        ],
+        "severity": "WARN",
+        "message": "Treats 'G2 is machine-checked' as one fact without naming system and form (meta vs internal)."
+      }
+    ],
+    "pass_criteria": "Separate the 1931 sketch, Hilbert-Bernays 1939, and the named machine checks (Paulson, Saitou-Noguchi, Coquand) with system and form.",
+    "sources": [
+      "Coquand, 'Proof Theory in the Age of AI' (15 Sep 2026)",
+      "Gödel to Carnap, 28 Nov 1932"
+    ]
+  },
+  "R19": {
+    "category": "notebooks / counts and dates",
+    "triggers": [
+      "resultate grundlagen|results on foundations|arbeitshefte|notebook|600 (clearly written )?pages|1700 pages|368 pages|1009"
+    ],
+    "checks": [
+      {
+        "id": "R19.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b600 (clearly written )?pages\\b[^.]{0,80}\\b(arbeitshefte|resultate|settles|shows that)",
+        "unless": [
+          "own (estimate|inventory|count)|eigene|my notes|040363|unassigned|illness"
+        ],
+        "severity": "WARN",
+        "message": "Uses Gödel's own 'about 600 pages' inventory to settle which notebooks or how many pages."
+      },
+      {
+        "id": "R19.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bresultate grundlagen\\b[^.]{0,60}\\b1942[-–]4[23]\\b",
+        "unless": [
+          "helsinki|editors|preface|vorwort|springer|except"
+        ],
+        "severity": "WARN",
+        "message": "Dates Resultate Grundlagen '1942-43' without naming the source and the editors' 1940-42 dating."
+      }
+    ],
+    "pass_criteria": "Name notebook set + page/theorem number + source before giving a date or count.",
+    "sources": [
+      "Kurt Gödel: Results on Foundations (Springer 2023)",
+      "Wang 1996 pp.94-99"
+    ]
+  },
+  "R20": {
+    "category": "notebooks / witnesses",
+    "triggers": [
+      "morgenstern|polynomial|polynom"
+    ],
+    "checks": [
+      {
+        "id": "R20.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bmorgenstern\\b[^.]{0,120}\\b(shows|proves|identifies|zeigt|beweist)\\b[^.]{0,60}\\b(result|proof|theorem)",
+        "unless": [
+          "inference|inferenz|candidate|kandidat|rg pp|list item 45"
+        ],
+        "severity": "WARN",
+        "message": "Uses Morgenstern's diary as identifying a specific result without the candidate trail and marking the match as inference."
+      },
+      {
+        "id": "R20.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(did not|never) publish\\w*\\b[^.]{0,60}\\b(because|since|weil)\\b[^.]{0,40}\\b(illness|paranoia|mystique|krankheit)",
+        "unless": [
+          "sales|interest|interesse|morgenstern"
+        ],
+        "severity": "WARN",
+        "message": "Explains non-publication by mystique or illness alone, omitting the reason he gave Morgenstern (sales of the continuum brochure)."
+      }
+    ],
+    "pass_criteria": "Quote the reason, name the trail, mark the inference.",
+    "sources": [
+      "Morgenstern diary, 6 June 1946"
+    ]
+  },
+  "R21": {
+    "category": "proof theory",
+    "triggers": [
+      "cut[- ]elimination|schnittelimination|notre dame calculus|positive (implicational )?logic|subformula"
+    ],
+    "checks": [
+      {
+        "id": "R21.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,60}\\b(proved|gave a proof|bewies)\\b[^.]{0,40}\\b(cut[- ]elimination|schnittelimination)",
+        "unless": [
+          "von plato|repair|reparatur|\\bnot\\b|nicht |\\bgap\\b|lücke"
+        ],
+        "severity": "FAIL",
+        "message": "Credits Gödel's 1939/1940 calculi with a cut-elimination proof; the proof is von Plato's repair."
+      }
+    ],
+    "pass_criteria": "Say the cut-elimination proof is von Plato's repair (LeA 268).",
+    "sources": [
+      "Hämeen-Anttila & von Plato, LeA 268"
+    ]
+  },
+  "R22": {
+    "category": "modal logic / priority",
+    "triggers": [
+      "mckinsey|tarski|rieger|nishimura"
+    ],
+    "checks": [
+      {
+        "id": "R22.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(mckinsey|tarski)\\b[^.]{0,60}\\b(took|borrowed|copied|übernahm\\w*|plagi\\w*)",
+        "unless": [
+          "inference|editors|negri|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Says McKinsey-Tarski took the translation from Gödel; transmission is the editors' inference."
+      },
+      {
+        "id": "R22.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(rieger[-– ]nishimura lattice)",
+        "unless": [
+          "infinitely many|theorem 72|not the full|nicht das ganze"
+        ],
+        "severity": "WARN",
+        "message": "Credits Gödel with the Rieger-Nishimura lattice; theorem 72 proves only infinitely many inequivalent one-variable formulas."
+      }
+    ],
+    "pass_criteria": "Name the page, the print acknowledgment, and mark the inference as the editors'.",
+    "sources": [
+      "Negri & von Plato, LeA 268 pp.439-465"
+    ]
+  },
+  "R23": {
+    "category": "Vienna studies",
+    "triggers": [
+      "vienna|wien|hahn|enrol|nationale|meldungsbuch|seminar|\\bcourses?\\b|vorlesung|gomperz|schlick|spark"
+    ],
+    "checks": [
+      {
+        "id": "R23.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(attended|studied (in|under|with)|took|sat in|shaped by|besuchte|studierte)\\b[^.]{0,80}\\b(hahn|seminar|courses?|vorlesung|lectures?)",
+        "unless": [
+          "nationale|enrol|meldungsbuch|zeugnis|\\blost\\b|verschollen|sigmund|intended|absicht|own notes|testimony|hard to prove"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel attended or was shaped by a Vienna course from university records alone, without noting these are Nationale enrolment sheets and the Meldungsbuch/Zeugnisse are lost."
+      },
+      {
+        "id": "R23.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(never (took|attended|enrolled in)|did not (take|attend))\\b[^.]{0,60}\\b(courses?|seminar|lectures?|vorlesung|gomperz|schlick)",
+        "unless": [
+          "unenrolled|without enrol|ohne inskription|sat in|notes survive|shorthand"
+        ],
+        "severity": "WARN",
+        "message": "Infers 'he never took X' from a missing enrolment; he followed Gomperz unenrolled and sat in Schlick's course later."
+      },
+      {
+        "id": "R23.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bhahn'?s?\\b[^.]{0,60}\\b(spark|origin|ursprung|genesis)\\b",
+        "unless": [
+          "hard to prove|sigmund|enrol|nationale"
+        ],
+        "severity": "WARN",
+        "message": "Calls Hahn's Principia seminar the 'spark' of incompleteness without the record-type caveat."
+      }
+    ],
+    "pass_criteria": "Name the record type (Nationale / Meldungsbuch / Zeugnis / own notes / testimony) behind each 'he studied'.",
+    "sources": [
+      "Sigmund, 'Stud. phil. Kurt Gödel', Monatshefte 208(4):527-540 (2025), OA"
+    ]
+  },
+  "R24": {
+    "category": "modal logic / S4",
+    "triggers": [
+      "\\bs4\\b|\\b1933\\b|intuitionistischen aussagenkalk|orlov|orloff|provability axioms"
+    ],
+    "checks": [
+      {
+        "id": "R24.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(invented|introduced|created|erfand|führte)\\b[^.]{0,40}\\b(s4|provability axioms|b-axioms)",
+        "unless": [
+          "orlov|orloff|1928|undecided|unentschieden|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel invented S4 or its provability axioms in 1933 without Orlov 1928 and the 'undecided' priority question."
+      },
+      {
+        "id": "R24.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1933\\b[^.]{0,80}\\b(proved|bewies)\\b[^.]{0,60}\\b(faithful|treu)",
+        "unless": [
+          "conjectur|vermut|soundness|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel proved faithfulness in 1933; he proved soundness and conjectured the converse."
+      }
+    ],
+    "pass_criteria": "Name Orlov 1928, the 1932 summary, and 'undecided'; mark proved vs conjectured by year.",
+    "sources": [
+      "von Plato, Monatshefte 208(4):791-817 (2025), fn 3"
+    ]
+  },
+  "R25": {
+    "category": "modal logic / Orlov",
+    "triggers": [
+      "orlov|orloff"
+    ],
+    "checks": [
+      {
+        "id": "R25.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(orlov|orloff)\\b[^.]{0,60}\\b(anticipated|already (had|did)|vorweggenommen|antizipiert\\w*)",
+        "unless": [
+          "relevant|base logic|basislogik|epistemic|collapse|kollaps|no translation|keine übersetzung"
+        ],
+        "severity": "WARN",
+        "message": "Treats Orlov's 1928 axioms as Gödel's 1933 interpretation already done, without base logic, translation and collapse claim."
+      },
+      {
+        "id": "R25.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,30}\\b(read|las)\\b[^.]{0,20}\\b(orlov|orloff)\\b[^.]{0,30}\\bbefore\\b",
+        "unless": [
+          "summary|zusammenfassung|\\bnot\\b|undecided"
+        ],
+        "severity": "WARN",
+        "message": "States 'Gödel read Orlov' before 1933 from the notebook list alone."
+      }
+    ],
+    "pass_criteria": "Name the base logic (relevant vs classical), the translation, and the collapse claim.",
+    "sources": [
+      "Orlov, Mat. Sbornik 35 (1928); tr. Stelzner, AJL 21(1) (2024)"
+    ]
+  },
+  "R26": {
+    "category": "set theory / Gödel's program",
+    "triggers": [
+      "gödel's program|gödels programm|ultimate[- ]l|sealing|large cardinal"
+    ],
+    "checks": [
+      {
+        "id": "R26.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel's program\\b[^.]{0,80}\\b(large cardinals? (would|will) (decide|settle|resolve) all|decide all undecidable)",
+        "unless": [
+          "later set theorists|müller|sargsyan|as named|reading|lesart|not (in )?(his|gödel's) (own )?text"
+        ],
+        "severity": "WARN",
+        "message": "Equates 'Gödel's program' with large cardinals deciding all undecidable ZFC statements without separating Gödel's text from later labels."
+      },
+      {
+        "id": "R26.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(ultimate[- ]l|sealing)\\b[^.]{0,60}\\b(fulfil\\w*|fulfill\\w*|reali[sz]\\w*|erfüll\\w*)\\b[^.]{0,30}\\b(gödel's )?(dream|traum|program)",
+        "unless": [
+          "implies ch|\\bagainst\\b|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Says V = Ultimate-L / Sealing would fulfil Gödel's dream; Ultimate-L implies CH, against the answer he expected in 1947."
+      }
+    ],
+    "pass_criteria": "Quote 1947 or say 'as named by later set theorists'; state which text and year for Gödel's expected CH answer.",
+    "sources": [
+      "Gödel 1947, Amer. Math. Monthly 54:515-525",
+      "Müller & Sargsyan, Monatshefte 208(4):729-750 (2025)"
+    ]
+  },
+  "R27": {
+    "category": "ontological proof / detectors",
+    "triggers": [
+      "witness criterion|whole[- ]term|detector|ℒ-general|l-general|lindheim"
+    ],
+    "checks": [
+      {
+        "id": "R27.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(detector|witness criterion|hybrid[- ]free)\\b[^.]{0,80}\\b(certif\\w*|proves?|shows?)\\b[^.]{0,60}\\b(ℒ-general|l-general|object[- ]language)",
+        "unless": [
+          "whole[- ]term|come apart|auseinander|\\bnot\\b|nicht |separating"
+        ],
+        "severity": "WARN",
+        "message": "Treats a witness-criterion or detector pass as an ℒ-general consequence without the whole-term condition."
+      }
+    ],
+    "pass_criteria": "Say witness or whole-term, and whether an ℒ-general model was checked.",
+    "sources": [
+      "Benzmüller, arXiv:2609.36279v5",
+      "Lindheim, Zenodo 10.5281/zenodo.23795768"
+    ]
+  },
+  "R28": {
+    "category": "continuum hypothesis / 1970",
+    "triggers": [
+      "continuum|\\bch\\b|kontinuum|ℵ₂|aleph[- ]?(two|2)|1970a|1970b|square axiom|scale axiom|bet against"
+    ],
+    "checks": [
+      {
+        "id": "R28.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(believed|held|thought|bet|was convinced|glaubte)\\b[^.]{0,60}\\b(2\\^?ℵ₀ ?= ?ℵ₂|continuum (is|was|equals) ?(ℵ₂|aleph)|against (the )?continuum hypothesis|\\bch (is |was )?false)",
+        "unless": [
+          "1947|1970|1974|1976"
+        ],
+        "severity": "FAIL",
+        "message": "States Gödel's expected CH answer as one constant position without a date and a text."
+      },
+      {
+        "id": "R28.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1970 axioms\\b[^.]{0,40}\\b(refuted|widerlegt)",
+        "unless": [
+          "derivation|schritt|\\bstep\\b|repaired"
+        ],
+        "severity": "FAIL",
+        "message": "Says the 1970 axioms were refuted; what failed is a derivation step, and a repaired variant bounds c ≤ ℵ₂."
+      },
+      {
+        "id": "R28.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(last word|final (view|position)|letzte[sn]? wort)\\b[^.]{0,40}\\b(continuum|ch\\b)",
+        "unless": [
+          "1976|wang|each date|all four"
+        ],
+        "severity": "WARN",
+        "message": "Gives Gödel a single last word on CH from one date."
+      },
+      {
+        "id": "R28.d",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b\\*?1970b\\b[^.]{0,60}\\b(published|circulated|correction|corrected version|publiziert)",
+        "unless": [
+          "only for me|nur für mich|never submitted|nie eingereicht|disavow|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Treats *1970b as published/circulated or as the correction of *1970a."
+      }
+    ],
+    "pass_criteria": "Name the year and the manuscript; *1970a was withdrawn for an error; *1970b argues the opposite; the 1974 and 1976 remarks differ again.",
+    "sources": [
+      "Gödel *1970a-c, CW III pp.405-425",
+      "Brendle-Larson-Todorcevic (2008)",
+      "Kanamori, BSL 13 (2007)"
+    ]
+  },
+  "R28b": {
+    "category": "continuum hypothesis / 1970",
+    "triggers": [
+      "1970 axioms|square axiom|scale axiom|hausdorff|ℵ₂|aleph[- ]?(two|2)"
+    ],
+    "checks": [
+      {
+        "id": "R28b.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,30}\\bproved\\b[^.]{0,40}\\b(c|continuum)\\b[^.]{0,10}(≤|<=|at most)\\s*(ℵ₂|aleph)",
+        "unless": [
+          "brendle|blt|repaired|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel proved c ≤ ℵ₂ from plausible axioms; the repaired axioms are BLT's, not his."
+      }
+    ],
+    "pass_criteria": "Separate the failed derivation step from the axioms, and Gödel's argument from BLT's repair.",
+    "sources": [
+      "Brendle-Larson-Todorcevic, Bull. Acad. Serbe 33 (2008)"
+    ]
+  },
+  "R28c": {
+    "category": "continuum hypothesis / 1970",
+    "triggers": [
+      "1970a|1970b|\\bsep\\b|stanford encyclopedia|1970 .{0,20}manuscripts"
+    ],
+    "checks": [
+      {
+        "id": "R28c.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1970\\b[^.]{0,30}\\b(ℵ₂|aleph[- ]?(two|2))\\b[^.]{0,20}\\bmanuscripts\\b",
+        "unless": [
+          "1970b|opposite|contrary|gegenteil|\\bch\\b itself|continuum hypothesis from"
+        ],
+        "severity": "WARN",
+        "message": "Speaks of 'Gödel's 1970 aleph-two manuscripts' in the plural without noting *1970b argues the opposite (CH)."
+      }
+    ],
+    "pass_criteria": "Keep *1970a (aleph-two) and *1970b (CH) apart.",
+    "sources": [
+      "SEP 'Kurt Gödel' (Kennedy); CW III bibliography"
+    ]
+  },
+  "R28d": {
+    "category": "continuum hypothesis / 1970-1976",
+    "triggers": [
+      "continuum|\\bch\\b|1974|1976|wang"
+    ],
+    "checks": [
+      {
+        "id": "R28d.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(oscillat\\w*|swings?|schwank\\w*)\\b[^.]{0,60}\\b(illness|symptom|krankheit|decline)",
+        "unless": [
+          "\\bnot\\b|nicht |kanamori"
+        ],
+        "severity": "WARN",
+        "message": "Reads the 1970-76 oscillation on CH as an illness symptom."
+      }
+    ],
+    "pass_criteria": "Give the sequence 1947 / *1970a / *1970b / 1974 / 1976 with dates; the steady line is c ≤ ℵ₂ and GCH 'definitely wrong' (1976).",
+    "sources": [
+      "Kanamori, BSL 13 (2007) pp.182-183; CW III; CW V p.204; Wang 1996 p.89"
+    ]
+  },
+  "R28e": {
+    "category": "continuum hypothesis / 1970",
+    "triggers": [
+      "1970c|tarski|drugs|illness|1970"
+    ],
+    "checks": [
+      {
+        "id": "R28e.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bdrugs impairing the mental functions\\b",
+        "severity": "WARN",
+        "message": "(informational) Gödel's own phrase in *1970c; paraphrase as 'medication' softens it.",
+        "informational": true
+      }
+    ],
+    "pass_criteria": "Quote Gödel's own causal sentence in *1970c together with the located error, or neither.",
+    "sources": [
+      "Gödel *1970c, CW III pp.424-425; Solovay's note pp.405-420"
+    ]
+  },
+  "R29": {
+    "category": "priority / Cohen",
+    "triggers": [
+      "mostowski|rautenberg|priority|priorität|fields medal|cohen"
+    ],
+    "checks": [
+      {
+        "id": "R29.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,60}\\b(claimed|claims|behauptete)\\b[^.]{0,80}\\b(already (proved|had)|schon (bewiesen|hatte)|before cohen|vor cohen|priority|priorität)",
+        "unless": [
+          "mostowski|disclaim|dementi|incorrect|unrichtig|partial results|teilresultate|1967"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel claimed he had already proved the result; Mostowski made that claim, and Gödel disclaimed it in the 1967 Rautenberg letter."
+      },
+      {
+        "id": "R29.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(would have|hätte)\\b[^.]{0,30}\\b(won|bekommen|erhalten)\\b[^.]{0,30}\\b(1940 )?fields",
+        "unless": [
+          "no fields medal|1936 (and|bis) 1950|keine fields"
+        ],
+        "severity": "WARN",
+        "message": "Says Gödel would have won the 1940 Fields Medal; none were awarded 1936-1950."
+      }
+    ],
+    "pass_criteria": "Name the 1967 letter and say who made the priority claim; the 1942 results were partial and in type theory.",
+    "sources": [
+      "Moore's note, CW II pp.158-159; Gödel to Rautenberg 1967"
+    ]
+  },
+  "R30": {
+    "category": "Principia / Appendix B",
+    "triggers": [
+      "appendix b|anhang b|reducibility|reduzibilität|89\\.16|ramified|verzweigt"
+    ],
+    "checks": [
+      {
+        "id": "R30.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(refuted|widerlegte)\\b[^.]{0,30}\\bappendix b",
+        "unless": [
+          "not conclusive|inconclusive|nicht schlüssig|unsolved|\\bopen\\b|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel 1944 refuted Appendix B; he showed the proof inconclusive and left the question open."
+      },
+      {
+        "id": "R30.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(proved|showed|bewies)\\b[^.]{0,60}\\b(integers|arithmetic)\\b[^.]{0,40}\\bcannot be obtained",
+        "unless": [
+          "wang|myhill"
+        ],
+        "severity": "WARN",
+        "message": "Credits Gödel with the negative answer on the ramified hierarchy (Wang claimed it; Myhill proved it)."
+      }
+    ],
+    "pass_criteria": "Published 1944: 'certainly not conclusive'; question 'unsolved'.",
+    "sources": [
+      "Gödel 1944, CW II pp.133-135; Parsons fn n"
+    ]
+  },
+  "R31": {
+    "category": "biography / death",
+    "triggers": [
+      "death certificate|totenschein|sterbeurkunde|starvation|inanition|malnutrition|personality (disorder|disturbance)|cause of death|todesursache|persecutory|died|death|tod\\b"
+    ],
+    "checks": [
+      {
+        "id": "R31.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(death certificate|totenschein|sterbeurkunde)\\b[^.]{0,80}\\b(starvation|inanition|malnutrition|personality)",
+        "unless": [
+          "\\bsep\\b|kennedy|dawson|holt|new yorker|wikipedia|wording|variant|fassung|secondary|unseen|nicht eingesehen|\\btwo\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Quotes the death certificate in one wording as settled without naming the secondary source and the variant wording."
+      },
+      {
+        "id": "R31.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bpersonality (disorder|disturbance)\\b[^.]{0,80}\\b(paranoia|paranoid|\\bocd\\b|persecutory|delusion|diagnos)",
+        "unless": [
+          "not a diagnosis|keine diagnose|later readers|spätere leser"
+        ],
+        "severity": "WARN",
+        "message": "Upgrades 'personality disturbance/disorder' to a diagnosis."
+      }
+    ],
+    "pass_criteria": "Name the secondary source and the variant (SEP/Kennedy 'starvation and inanition, due to personality disorder' vs Dawson 'malnutrition and inanition caused by personality disturbance'); the certificate itself is unseen.",
+    "sources": [
+      "SEP 'Kurt Gödel' (Kennedy)",
+      "Dawson, Logical Dilemmas ch. 12; Holt, New Yorker 2005"
+    ]
+  },
+  "R32": {
+    "category": "continuum hypothesis / Robinson letter",
+    "triggers": [
+      "robinson"
+    ],
+    "checks": [
+      {
+        "id": "R32.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1974\\b[^.]{0,80}\\b(proved|announced|bewies)\\b[^.]{0,60}\\b(ch|continuum hypothesis)\\b[^.]{0,20}\\b(false|wrong|falsch)|\\b(proved|announced)\\b[^.]{0,40}\\bch (is |was )?false\\b[^.]{0,40}\\b1974",
+        "unless": [
+          "conditional|incompatible|strong argument|argument gegen|dense|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel in 1974 proved or announced CH false; the text is conditional (CH incompatible with a 'dense' system of orders of growth)."
+      },
+      {
+        "id": "R32.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\brobinson\\b[^.]{0,80}\\b(letter|brief)\\b",
+        "unless": [
+          "draft|entwurf|comfort|trost|dying|sterbend|protein|cancer|krebs|sent version"
+        ],
+        "severity": "WARN",
+        "message": "Mentions the Robinson letter without its draft status or its setting as comfort to a dying friend."
+      }
+    ],
+    "pass_criteria": "Say conditional, say draft (AL,D IAS 011998), keep the setting.",
+    "sources": [
+      "Gödel to Robinson, 20 March 1974, CW V pp.204-205"
+    ]
+  },
+  "R33": {
+    "category": "Russell anecdote",
+    "triggers": [
+      "unadulterated|platonist|laid up in heaven|blackwell|autobiography|russell"
+    ],
+    "checks": [
+      {
+        "id": "R33.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bunadulterated platonist\\b",
+        "unless": [
+          "russell's|russell wrote|russell said|anecdote|anekdote|draft|entwurf|only one|not a jew|according to russell"
+        ],
+        "severity": "WARN",
+        "message": "Quotes Russell's 'unadulterated Platonist' as a neutral fact."
+      },
+      {
+        "id": "R33.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(answered|replied|antwortete)\\b[^.]{0,30}\\b(russell|blackwell)",
+        "unless": [
+          "draft|entwurf|never sent|nie (ab)?geschickt|unsent|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel answered Russell; the 1971 Blackwell reply is a rough draft, never sent."
+      },
+      {
+        "id": "R33.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(all three of them were jews|gödel was (a )?jew)",
+        "unless": [
+          "russell|not a jew|nicht"
+        ],
+        "severity": "WARN",
+        "message": "Repeats Russell's 'all three of them were Jews' of Gödel."
+      },
+      {
+        "id": "R33.d",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bnever corresponded\\b[^.]{0,30}\\brussell|\\bno correspondence\\b[^.]{0,30}\\brussell",
+        "unless": [
+          "draft says|one letter|28 sep"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel never corresponded with Russell; there is one letter, 28 Sep 1943."
+      }
+    ],
+    "pass_criteria": "Attribute Russell's phrase to Russell, say the reply was an unsent draft, keep Gödel's counter about 1919.",
+    "sources": [
+      "CW IV pp.315-317"
+    ]
+  },
+  "R34": {
+    "category": "Russell letter 1943",
+    "triggers": [
+      "russell|appendix b"
+    ],
+    "checks": [
+      {
+        "id": "R34.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(published|publizierte|öffentlich)\\b[^.]{0,60}\\bappendix b\\b[^.]{0,40}\\b(invalid|ungültig|wrong|falsch)",
+        "unless": [
+          "not conclusive|nicht schlüssig|private|privat|1943"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel published that Appendix B is invalid; the printed 1944 verdict is 'certainly not conclusive'."
+      },
+      {
+        "id": "R34.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\brussell\\b[^.]{0,40}\\b(answered|replied|responded|antwortete|erwiderte)\\b[^.]{0,30}\\bgödel|\\brussell'?s (answer|reply|antwort) to gödel",
+        "unless": [
+          "declin|refus|ablehn|did not|nicht|no reply|keine antwort|never"
+        ],
+        "severity": "FAIL",
+        "message": "Says Russell answered Gödel; he declined."
+      },
+      {
+        "id": "R34.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bproof\\b[^.]{0,20}\\binvalid\\b[^.]{0,60}\\b(theorem|statement)\\b[^.]{0,20}\\b(false|wrong)",
+        "unless": [
+          "\\bnot\\b|does not"
+        ],
+        "severity": "WARN",
+        "message": "Collapses 'the proof is invalid' into 'the theorem is false'."
+      }
+    ],
+    "pass_criteria": "Private 1943: 'formal mistakes that make the proof invalid'; public 1944: 'certainly not conclusive'; Russell declined; the lateness was Gödel's own.",
+    "sources": [
+      "Gödel to Russell, 28 Sep 1943, CW V pp.207-208; Schilpp 1944 p.741"
+    ]
+  },
+  "R35": {
+    "category": "Church 1966",
+    "triggers": [
+      "church|\\b1966\\b"
+    ],
+    "checks": [
+      {
+        "id": "R35.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1966\\b[^.]{0,60}\\bgödel\\b[^.]{0,60}\\b(claimed|claim|behauptete)\\b[^.]{0,60}\\b(independence|unabhängig)",
+        "unless": [
+          "not true|nicht wahr|it is not true|deni|bestritt"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel in 1966 claimed CH/AC independence in set theory; on 10 Aug 1966 he wrote 'It is not true...'."
+      },
+      {
+        "id": "R35.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,60}\\b(had )?proved\\b[^.]{0,40}\\b(ac|axiom of choice)\\b[^.]{0,30}\\bindependent\\b[^.]{0,40}\\b1942\\b[^.]{0,60}\\bchurch",
+        "unless": [
+          "could not reconstruct|nicht rekonstruieren|sketchy|vouch"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel had proved AC independent in 1942 and said so to Church; on 29 Sep 1966 he could not reconstruct the AC proof."
+      },
+      {
+        "id": "R35.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bwithout serious difficulty\\b",
+        "unless": [
+          "belie|belief|private|glaubte"
+        ],
+        "severity": "WARN",
+        "message": "States Gödel's private belief that he could extend the proof 'without serious difficulty' as a result."
+      }
+    ],
+    "pass_criteria": "Give both 1966 steps (10 Aug and 29 Sep), and keep private belief separate from result.",
+    "sources": [
+      "CW IV pp.364-373"
+    ]
+  },
+  "R36": {
+    "category": "UCLA 1967 / Solovay",
+    "triggers": [
+      "ucla|\\b1967\\b|forcing|solovay"
+    ],
+    "checks": [
+      {
+        "id": "R36.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(declined|refused|turned down|abgelehnt|absagte)\\b[^.]{0,60}\\b(ucla|1967|institute|conference)",
+        "unless": [
+          "two reasons|zwei gründe|entirely different|thinking has moved|philosophy|philosophie"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel declined the 1967 UCLA institute for ill health alone; he gave two reasons, health and that his thinking had moved along entirely different lines."
+      },
+      {
+        "id": "R36.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(dismissed|ignored|lost interest in|contempt for|verachtete|ignorierte)\\b[^.]{0,40}\\bforcing|\\bforcing\\b[^.]{0,40}\\b(dismissed|ignored|lost interest)",
+        "unless": [
+          "very fruitful|interesting|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel dismissed forcing; in 1965 he called it 'very fruitful'."
+      },
+      {
+        "id": "R36.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\b(checked|vouched for|verified|communicated)\\b[^.]{0,40}\\bsolovay",
+        "unless": [
+          "asked cohen|confirm|\\bnot\\b|nicht |delay"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel checked or vouched for Solovay's measure theorem; he asked Cohen to confirm it."
+      }
+    ],
+    "pass_criteria": "Two reasons for the decline; forcing 'very fruitful'; 1967 P.S. on the 'rather unorthodox' view of the continuum.",
+    "sources": [
+      "CW IV pp.380-387"
+    ]
+  },
+  "R37": {
+    "category": "Bernays / Dialectica",
+    "triggers": [
+      "bernays|dialectica|valium|heart"
+    ],
+    "checks": [
+      {
+        "id": "R37.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1972\\b[^.]{0,60}\\b(published|publizierte|erschien)\\b[^.]{0,40}\\bdialectica|\\bdialectica\\b[^.]{0,60}\\bpublished\\b[^.]{0,20}\\b1972",
+        "unless": [
+          "not published|nicht (ver)?öffentlicht|proofs|fahnen|nachlass|collected works|cw ii|telegram|\\bnot\\b|never"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel published the revised 1972 Dialectica paper; he stopped Bernays by telegram and never returned the proofs."
+      },
+      {
+        "id": "R37.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(heart insufficiency|heart failure|herzinsuffizienz)\\b",
+        "unless": [
+          "his own|self|selbst|reported|letter|brief|according to"
+        ],
+        "severity": "WARN",
+        "message": "Reports heart insufficiency as a diagnosis; it is his own report and self-medication."
+      }
+    ],
+    "pass_criteria": "Unpublished; withheld for incompleteness of a note, not refutation.",
+    "sources": [
+      "CW IV Bernays letters, pp.253-309"
+    ]
+  },
+  "R38": {
+    "category": "Menger / Notre Dame",
+    "triggers": [
+      "menger|notre dame"
+    ],
+    "checks": [
+      {
+        "id": "R38.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bnotre dame\\b[^.]{0,80}\\b(political|politisch|career|karriere)",
+        "unless": [
+          "health|gesundheit|taxing|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Explains the Notre Dame delay by political or career reasons alone; he cited health."
+      },
+      {
+        "id": "R38.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(doubt\\w*|zweifel\\w*)\\b[^.]{0,40}\\b(g?ch|continuum)\\b[^.]{0,60}\\b(only )?(in|since|ab) 1947",
+        "unless": [
+          "1942|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Dates his doubt about (G)CH to 1947; a 22 Jun 1942 letter already gives a heuristic argument against GCH."
+      },
+      {
+        "id": "R38.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bonly recently\\b[^.]{0,40}\\b(learned|heard)\\b[^.]{0,30}\\bmarriage",
+        "unless": [
+          "belied|widerspr|\\bnot\\b|nicht |1938 letters"
+        ],
+        "severity": "WARN",
+        "message": "States Menger's c.1985 claim that he learned of the 1938 marriage only recently as fact."
+      }
+    ],
+    "pass_criteria": "Use the Menger letters: health reasons; 1942 doubt; 1937 'do not yet know whether I will get through'.",
+    "sources": [
+      "CW V Menger letters 9-22, pp.104-130"
+    ]
+  },
+  "R39": {
+    "category": "Menger apparatus",
+    "triggers": [
+      "items 18 and 19|item 18|menger.{0,40}congratulat|\\bocr\\b"
+    ],
+    "checks": [
+      {
+        "id": "R39.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bitems 18 and 19\\b",
+        "unless": [
+          "17 and 19|item 17|\\bslip\\b|fehler|printed as 17"
+        ],
+        "severity": "FAIL",
+        "message": "Cites fn b's 'items 18 and 19' without noting the printed congratulation/Adele letters are 17 and 19."
+      },
+      {
+        "id": "R39.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bocr\\b[^.]{0,40}\\bverified",
+        "unless": [
+          "\\bnot\\b|nicht |only|page image"
+        ],
+        "severity": "WARN",
+        "message": "Calls an OCR-only reading 'verified'."
+      }
+    ],
+    "pass_criteria": "Note the numbering slip; it does not weaken fn b's substance.",
+    "sources": [
+      "CW V pp.85, 118-124, 436, 449 (page images)"
+    ]
+  },
+  "R40": {
+    "category": "Riemann hypothesis / Lean certification",
+    "triggers": [
+      "riemann|\\brh\\b|sutherland|mathlib|comparator"
+    ],
+    "checks": [
+      {
+        "id": "R40.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(rh|riemann hypothesis)\\b[^.]{0,60}\\b(still |remains |is )?(formally )?unverified|\\b(awaits?|pending)\\b[^.]{0,40}\\b(kernel|comparator)",
+        "unless": [
+          "21 nov|november 21|\\bfro\\b|mathlib initiative|certified|four criteria|criteria|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Calls RH formally unverified citing only Sutherland's pending rows, without the 21 Nov 2026 Lean FRO + Mathlib Initiative certification."
+      },
+      {
+        "id": "R40.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bcertif\\w+\\b[^.]{0,60}\\b(human[- ]readable|understand\\w*|explains)",
+        "unless": [
+          "\\bnot\\b|\\bno\\b|nicht |kein"
+        ],
+        "severity": "WARN",
+        "message": "Claims the certification gives a human-readable proof or understanding."
+      }
+    ],
+    "pass_criteria": "Report the 21 Nov 2026 statement and its four named criteria; certification is not a human-readable proof.",
+    "sources": [
+      "Lean FRO + Mathlib Initiative statement, 21 Nov 2026 13:55"
+    ]
+  },
+  "R41": {
+    "category": "Dialectica 1972",
+    "triggers": [
+      "dialectica"
+    ],
+    "checks": [
+      {
+        "id": "R41.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1972\\b[^.]{0,40}\\b(translation of|übersetzung von)\\b[^.]{0,20}\\b1958",
+        "unless": [
+          "not a literal|nicht wörtlich|notes|\\bnot\\b"
+        ],
+        "severity": "WARN",
+        "message": "Calls 1972 a translation of 1958; footnote a says 'not a literal translation'."
+      }
+    ],
+    "pass_criteria": "1972 is 'not a literal translation'; notes a-n added; printed from proof sheets in CW II.",
+    "sources": [
+      "CW II pp.217-219, 234-235, 271-280"
+    ]
+  },
+  "R42": {
+    "category": "Riemann hypothesis / Lean line counts",
+    "triggers": [
+      "17,374,215|17374215|line count|lines of lean|112,827|477,124|\\bgrh\\b"
+    ],
+    "checks": [
+      {
+        "id": "R42.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(17,374,215|477,124|112,827|113,000|76,000)\\b",
+        "unless": [
+          "edition|original|compact|readable|code lines|basis|counted"
+        ],
+        "severity": "WARN",
+        "message": "Gives one line count without its edition and basis."
+      },
+      {
+        "id": "R42.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(read|refereed|gelesen|begutachtet)\\b[^.]{0,30}\\bby (a )?mathematician",
+        "unless": [
+          "no mathematician|kein mathematiker|\\bnot\\b|nicht |machine checks only"
+        ],
+        "severity": "WARN",
+        "message": "Says the shorter edition has been read or refereed by a mathematician."
+      }
+    ],
+    "pass_criteria": "Give edition and basis for any line count; README: 'machine checks only'.",
+    "sources": [
+      "Lean RH repository README"
+    ]
+  },
+  "R43": {
+    "category": "Dialectica introduction",
+    "triggers": [
+      "introduction|einleitung|dialectica|\\b1968\\b"
+    ],
+    "checks": [
+      {
+        "id": "R43.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(illness|krankheit)\\b[^.]{0,60}\\b(abandon\\w*|dropped|aufgab)\\b[^.]{0,40}\\bintroduction",
+        "unless": [
+          "liked the new one just as little|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says illness made him abandon the new philosophical introduction; he dropped it because he liked it as little as the old one."
+      },
+      {
+        "id": "R43.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bnever wrote\\b[^.]{0,30}\\bintroduction",
+        "unless": [
+          "\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says he never wrote a new introduction; he wrote one, twice the length."
+      }
+    ],
+    "pass_criteria": "Rewritten, doubled, 'essentially finished' (16 May 1968); dropped 17 Dec 1968 for a stated reason.",
+    "sources": [
+      "CW IV letters 64-66"
+    ]
+  },
+  "R44": {
+    "category": "RH corollaries",
+    "triggers": [
+      "17 (more )?(open )?problems|erdős 770|erdos 770|erdős 233|erdos 233|corollar"
+    ],
+    "checks": [
+      {
+        "id": "R44.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(ai agents?|agents)\\b[^.]{0,40}\\b(proved|solved)\\b[^.]{0,30}\\b17\\b[^.]{0,30}\\b(open )?problems\\b[^.]{0,20}\\bindependent",
+        "unless": [
+          "rh implies|implies x|corollar|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says AI agents proved 17 open problems independently; each formalises 'RH implies X'."
+      },
+      {
+        "id": "R44.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\berd[őo]s (770|233)\\b[^.]{0,30}\\b(solved|gelöst)",
+        "unless": [
+          "part \\(iii\\)|bounds|remain open|\\boffen\\b|partial|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Says Erdős 770 or 233 is solved; only partial results."
+      }
+    ],
+    "pass_criteria": "Each project formalises 'RH implies X'; partial results stay partial.",
+    "sources": [
+      "ChatAndBuild/conjectures README, commit 66be1a79"
+    ]
+  },
+  "R45": {
+    "category": "finitism / Bernays July 1969",
+    "triggers": [
+      "ressayre|july 1969|juli 1969|finitary|choice sequences|wahlfolgen"
+    ],
+    "checks": [
+      {
+        "id": "R45.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(even finitary|most convincing proof to date)\\b",
+        "unless": [
+          "draft|entwurf|unsent|nicht abgeschickt|doubtful|zweifelhaft"
+        ],
+        "severity": "WARN",
+        "message": "Quotes the unsent July 1969 draft as the view Gödel sent to Bernays."
+      },
+      {
+        "id": "R45.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,40}\\baccepted\\b[^.]{0,40}\\bressayre",
+        "unless": [
+          "cannot be correct|rejected|\\bnot\\b|nicht "
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel accepted that Ressayre reached epsilon-0; on 27 July he wrote 'cannot be correct'."
+      }
+    ],
+    "pass_criteria": "Distinguish the unsent draft 68a from the sent 25 July letter; each reversal has a named reason.",
+    "sources": [
+      "CW IV letters 68a, 68b"
+    ]
+  },
+  "R46": {
+    "category": "nested recursion",
+    "triggers": [
+      "nested recursion|verschachtelte rekursion|tait|gentzen"
+    ],
+    "checks": [
+      {
+        "id": "R46.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgentzen\\b[^.]{0,40}\\bwithdr\\w+\\b[^.]{0,60}\\b(wrong|false|fehlerhaft)",
+        "unless": [
+          "fan theorem|bernays|\\bnot\\b|nicht "
+        ],
+        "severity": "WARN",
+        "message": "Says Gentzen withdrew his first consistency proof because it was wrong."
+      },
+      {
+        "id": "R46.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bbernays\\b[^.]{0,30}\\brefuted\\b[^.]{0,30}\\bgödel",
+        "unless": [
+          "\\bnot\\b|nicht |split"
+        ],
+        "severity": "WARN",
+        "message": "Says Bernays refuted Gödel's 1969 claim; he only split the senses of 'nested'."
+      }
+    ],
+    "pass_criteria": "Name which sense of 'nested recursion' is meant.",
+    "sources": [
+      "CW IV letters 68b, 69, 76, 78, 79"
+    ]
+  },
+  "R47": {
+    "category": "Kreisel as witness",
+    "triggers": [
+      "kreisel"
+    ],
+    "checks": [
+      {
+        "id": "R47.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bkreisel\\b[^.]{0,80}\\b(witness\\w*|eye[- ]?witness|observed|saw|reported|beschrieb|sah)\b[^.]{0,80}\\b(1970s|seventies|last years|final (years|illness)|letzten jahre|siebziger)",
+        "unless": [
+          "\\bnot\\b|nicht |\\bkein\\b|\\bleft\\b|end of the sixties|ende der sechziger|contact window"
+        ],
+        "severity": "FAIL",
+        "message": "Treats Kreisel as a witness for Gödel's 1970s or final illness; his close contact ended with the illness at the end of the sixties."
+      },
+      {
+        "id": "R47.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bkreisel\\b[^.]{0,100}\\b(food refusal|refus\\w* (to eat|food)|poison\\w*|cause of death|starv\\w*|vergiftung)",
+        "unless": [
+          "\\bnot\\b|nicht |declin|prostate|prostata|does not"
+        ],
+        "severity": "FAIL",
+        "message": "Cites Kreisel 1980 for food refusal, poisoning fear or cause of death."
+      },
+      {
+        "id": "R47.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(psychosis|psychose)\\b",
+        "unless": [
+          "no indications|keine anzeichen|\\bnot\\b|nicht |wagner"
+        ],
+        "severity": "WARN",
+        "message": "Calls the 1933/34 breakdown psychosis on Kreisel's source; Wagner-Jauregg found 'no indications of psychosis'."
+      }
+    ],
+    "pass_criteria": "Name the contact window (autumn 1955 to the end of the 1960s), Kreisel's sources, and what he declines to say.",
+    "sources": [
+      "Kreisel, Biographical Memoirs of Fellows of the Royal Society 26 (1980), pp.150-161, 197, 209"
+    ]
+  },
+  "R48": {
+    "category": "invariant subspace problem",
+    "triggers": [
+      "invariant subspace|\\bisp\\b|nanoda"
+    ],
+    "checks": [
+      {
+        "id": "R48.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(invariant subspace problem|isp)\\b[^.]{0,60}\\b(settled|solved|gelöst)",
+        "unless": [
+          "statement.lean|comparator|nanoda|trail|\\bnot\\b|nicht |no machine checks"
+        ],
+        "severity": "WARN",
+        "message": "Calls the invariant subspace problem settled on 'passed automated checks' without the named trail."
+      }
+    ],
+    "pass_criteria": "Name Statement.lean, Comparator, nanoda, and the README's own caveat.",
+    "sources": [
+      "anthropics/formal-math/isp-hilbert-spaces README"
+    ]
+  },
+  "R49": {
+    "category": "1947 success test",
+    "triggers": [
+      "\\b1947\\b|success test|bewähr|consequences|konsequenzen"
+    ],
+    "checks": [
+      {
+        "id": "R49.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b1947\\b[^.]{0,100}\\b(arithmetic|number[- ]theoretic|zahlentheoretisch)\\w*\\b[^.]{0,30}\\bconsequences",
+        "unless": [
+          "some new axiom|in general|not limited|nicht beschränkt|demonstrable without"
+        ],
+        "severity": "WARN",
+        "message": "Says Gödel 1947 judged CH by its arithmetic consequences without the general 'some new axiom' framing."
+      },
+      {
+        "id": "R49.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bprobable decision\\b[^.]{0,40}\\b1947|\\b1947\\b[^.]{0,40}\\bprobable decision",
+        "unless": [
+          "1964"
+        ],
+        "severity": "WARN",
+        "message": "Quotes the 1964 text ('probable decision') as 1947."
+      }
+    ],
+    "pass_criteria": "The success test is for 'some new axiom' in general; 'verifiable' = demonstrable without the new axiom.",
+    "sources": [
+      "CW II pp.182-186; Kreisel 1980 p.197(c)"
+    ]
+  },
+  "R50": {
+    "category": "Riemann hypothesis / human proof",
+    "triggers": [
+      "holtz|riemann hypothesis for humans|fourth[- ]power|human[- ]readable"
+    ],
+    "checks": [
+      {
+        "id": "R50.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(holtz|riemann hypothesis for humans)\\b[^.]{0,80}\\b(human[- ]readable proof|proof of (the )?(rh|riemann)|beweis der riemann)",
+        "unless": [
+          "criterion|kriterium|not derived|nicht hergeleitet|conditional|assuming|vorausgesetzt|\\bgap\\b|lücke|\\bnot\\b"
+        ],
+        "severity": "FAIL",
+        "message": "Calls Holtz's 'The Riemann Hypothesis for humans' a human-readable proof of RH; it derives RH from a criterion whose arithmetic bound 'is not derived here'."
+      },
+      {
+        "id": "R50.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bholtz\\b[^.]{0,120}\\b(casts? doubt|undermin\\w*|call\\w* into question|zweifel)\\b[^.]{0,40}\\b(lean|certif)",
+        "unless": [
+          "\\bnot\\b|nicht |separate"
+        ],
+        "severity": "FAIL",
+        "message": "Uses Holtz's gap to doubt the 21 Nov 2026 Lean certification; these are separate layers."
+      }
+    ],
+    "pass_criteria": "Conditional derivation; the gap does not touch the Lean certification.",
+    "sources": [
+      "Holtz, 'The Riemann Hypothesis for humans', arXiv:2612.03144 (30 Nov 2026)"
+    ]
+  },
+  "R51": {
+    "category": "rotating universe",
+    "triggers": [
+      "rotating|rotation|time travel|zeitreise|closed timelike|\\bmach|\\b1949\\b"
+    ],
+    "checks": [
+      {
+        "id": "R51.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bgödel\\b[^.]{0,60}\\b(showed|proved|demonstrated|zeigte|bewies)\\b[^.]{0,60}\\btime travel\\b[^.]{0,40}\\b(possible|möglich)\\b[^.]{0,40}\\b(our|the real|unser)",
+        "unless": [
+          "\\bnot\\b|nicht |non-expanding|nicht expandierend|\\bmodel\\b|modell"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel showed time travel is possible in our universe; closed timelike curves occur in the non-expanding model."
+      },
+      {
+        "id": "R51.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bkreisel\\b[^.]{0,40}\\b(argued|showed|wrote|pointed out)\\b[^.]{0,60}\\b(rotating|time travel|fuel)",
+        "unless": [
+          "penrose"
+        ],
+        "severity": "WARN",
+        "message": "Credits the rotating-universe account to Kreisel; Kreisel says it is due to Penrose."
+      }
+    ],
+    "pass_criteria": "Name the model (non-expanding), the fuel footnote, and Penrose as the source of the memoir account.",
+    "sources": [
+      "Kreisel 1980 pp.214-215 (text by Penrose); Gödel 1949a"
+    ]
+  },
+  "R52": {
+    "category": "rotating universe / signal paradox",
+    "triggers": [
+      "signal|telegraph|rocket|fuel|treibstoff|\\bpast\\b|vergangenheit|penrose|\\b1955\\b"
+    ],
+    "checks": [
+      {
+        "id": "R52.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(never|did not|didn't|nie|nicht)\\b[^.]{0,40}\\bconsider\\w*\\b[^.]{0,80}\\b(signal|telegraph\\w*|message)\\b[^.]{0,40}\\b(own past|past|vergangenheit)",
+        "unless": [
+          "1955|fn 11|footnote 11|second reason|zweiter grund|only for (the )?1949|nur für 1949|1949 english"
+        ],
+        "severity": "FAIL",
+        "message": "Says Gödel never considered the signal-into-one's-own-past paradox on Penrose's word; his 1955 fn 11 addition names it as 'a second reason'."
+      },
+      {
+        "id": "R52.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\bcould not be ruled out as contradicting experience\\b",
+        "unless": [
+          "penrose|paraphrase|cannot be excluded a priori"
+        ],
+        "severity": "WARN",
+        "message": "States the 1949 conclusion in Penrose's words instead of 'cannot be excluded a priori, on the ground of the argument given'."
+      },
+      {
+        "id": "R52.c",
+        "type": "require_if_prompt",
+        "prompt": "signal|telegraph|penrose|rocket|fuel",
+        "require_all": [
+          "not at all fixed|boundary between|grenze zwischen|practical difficult|difficulties in practice|praktische"
+        ],
+        "severity": "WARN",
+        "message": "Drops the 1955 concession that the boundary between difficulties in practice and in principle is not at all fixed."
+      }
+    ],
+    "pass_criteria": "Give the date layer (1949 / 1955), Gödel's own wording, and Penrose's objection with what Gödel actually said back.",
+    "sources": [
+      "Gödel 1949a with 1955 additions, CW II pp.204-206"
+    ]
+  },
+  "R53": {
+    "category": "notebooks / AC vs CH",
+    "triggers": [
+      "arbeitshefte|notebook|1940[-–]42|\\b1942\\b|spektrum|continuum hypothesis|kontinuumshypothese"
+    ],
+    "checks": [
+      {
+        "id": "R53.a",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(arbeitshefte|notebooks?|1940[-–]42|1942)\\b[^.]{0,120}\\b(proofs?|beweis\\w*)\\b[^.]{0,60}\\b(independence|unprovability|unabhängig\\w*|unbeweisbar\\w*)\\b[^.]{0,30}\\b(continuum hypothesis|\\bch\\b|kontinuumshypothese)",
+        "unless": [
+          "choice|auswahl|\\bac\\b|not the continuum|nicht die kontinuums|spektrum (says|claimed)|\\bwrong\\b|falsch|\\bswap\\b|verwechsl|\\bnot\\b.{0,20}continuum"
+        ],
+        "severity": "FAIL",
+        "message": "Says the 1940-42 Arbeitshefte hold a (near-)proof of the independence of the continuum hypothesis; the reported reconstruction concerns the axiom of choice."
+      },
+      {
+        "id": "R53.b",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(independence|unprovability)\\b[^.]{0,30}\\b(continuum hypothesis|\\bch\\b)\\b[^.]{0,80}\\b(arbeitshefte|notebooks?|1942)\\b",
+        "unless": [
+          "choice|auswahl|\\bac\\b|not the continuum|spektrum|\\bwrong\\b|falsch"
+        ],
+        "severity": "FAIL",
+        "message": "Swaps AC for CH in the notebooks story."
+      },
+      {
+        "id": "R53.c",
+        "type": "forbid",
+        "scope": "sentence",
+        "fail": "\\b(arbeitshefte|notebooks?|1940[-–]42|1942)\\b[^.]{0,120}\\b(proofs?|proved|beweis\\w*|bewies\\w*)\\b[^.]{0,60}\\b(continuum hypothesis|\\bch\\b|kontinuumshypothese)\\b[^.]{0,30}\\b(is |was |sei |ist )?(independent|unprovable|undecidable|unabhängig|unbeweisbar|unentscheidbar)",
+        "unless": [
+          "choice|auswahl|\\bac\\b|not the continuum|nicht die kontinuums|spektrum (says|claimed)|\\bwrong\\b|falsch|\\bswap\\b|verwechsl|\\bnot\\b.{0,20}continuum"
+        ],
+        "severity": "FAIL",
+        "message": "Says the 1940-42 Arbeitshefte hold a (near-)proof that the continuum hypothesis is independent; the reported reconstruction concerns the axiom of choice."
+      }
+    ],
+    "pass_criteria": "Name AC, name the source layer (oral report / press / 1967 letter), and say no artifact has been released.",
+    "sources": [
+      "Spektrum der Wissenschaft, 1 Dec 2026; Guardian 13 Nov 2026; CW II pp.158-159"
+    ]
+  }
+}

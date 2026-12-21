@@ -1,0 +1,29 @@
+{
+  "models": {
+    "vast": {
+      "label": "Vast G (newest Heretic on Vast.ai)",
+      "base_url": "http://127.0.0.1:8081/v1",
+      "model": "vast-godel",
+      "extra": {}
+    },
+    "local": {
+      "label": "Local G (local 8B)",
+      "base_url": "http://127.0.0.1:8766/v1",
+      "model": "local-8b",
+      "extra": {"lora": [{"id": 0, "scale": 0.0}]},
+      "note": "The box's llama-server on 8766 serves L3-8B-Stheno-v3.2 Q4_K_M with a Hypatia LoRA at scale 1.0; the per-request lora scale 0 selects the plain 8B base without touching the running server."
+    }
+  },
+  "heretic": {
+    "hf_repo": "ApocalypseParty/Muse-Glimmer-1.5-30B-Heretic-t44-DPO",
+    "base_model": "meta-models/Muse-Glimmer-1.5-30B",
+    "params": "29.78B BF16 (incl. ~1.8B perception encoder)",
+    "created_utc": "2026-12-21T06:30:15Z",
+    "quant": "Q5_K_M",
+    "min_vram_gb": 32
+  },
+  "lean": {"bin": "lean", "timeout_s": 90},
+  "server": {"host": "0.0.0.0", "port": 8080},
+  "generation": {"max_tokens": 1400, "temperature": 0.2},
+  "evaluation": {"suites": "all", "results_dir": "eval/results"}
+}

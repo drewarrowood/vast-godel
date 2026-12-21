@@ -1,0 +1,78 @@
+[local-g] notes 1/32 vorrede prompt=3291 out=420 373.095s err=None
+[local-g] notes 2/32 vorrede prompt=3070 out=420 148.476s err=None
+[local-g] notes 3/32 vorrede prompt=2954 out=420 123.482s err=None
+[local-g] notes 4/32 aesthetik prompt=3328 out=420 132.728s err=None
+[local-g] notes 5/32 aesthetik prompt=3258 out=420 132.478s err=None
+[local-g] notes 6/32 aesthetik prompt=3277 out=420 130.947s err=None
+[local-g] notes 7/32 aesthetik prompt=3087 out=420 129.1s err=None
+[local-g] notes 8/32 aesthetik prompt=3272 out=420 131.138s err=None
+[local-g] notes 9/32 aesthetik prompt=3027 out=420 123.688s err=None
+[local-g] notes 10/32 aesthetik prompt=3099 out=420 128.569s err=None
+[local-g] notes 11/32 aesthetik prompt=3207 out=420 123.514s err=None
+[local-g] notes 12/32 aesthetik prompt=2907 out=330 97.89s err=None
+[local-g] notes 13/32 aesthetik prompt=2070 out=295 68.647s err=None
+[local-g] notes 14/32 analytik prompt=3259 out=420 127.264s err=None
+[local-g] notes 15/32 analytik prompt=3335 out=420 128.396s err=None
+[local-g] notes 16/32 analytik prompt=None out=None 0.009s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 17/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 18/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 19/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 20/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 21/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 22/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 23/32 analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 24/32 dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 25/32 dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 26/32 dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 27/32 dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 28/32 dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 29/32 dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 30/32 methodenlehre prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 31/32 methodenlehre prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] notes 32/32 methodenlehre prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] digest vorrede prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] digest aesthetik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] digest analytik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] digest dialektik prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] digest methodenlehre prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] german reaction prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+[local-g] translation prompt=None out=None 0.0s err=URLError: <urlopen error [Errno 111] Connection refused>
+{
+  "label": "local-g",
+  "chunks": 32,
+  "wall_clock_s": 0.5,
+  "german_chars": 0,
+  "english_chars": 0
+}
+=== resume 2026-12-21 02:44:25 EST from saved chunks 1-15 ===
+[local-g] notes 16/32 analytik prompt=3125 out=307 112.033s err=None
+[local-g] notes 17/32 analytik prompt=3189 out=420 120.547s err=None
+[local-g] notes 18/32 analytik prompt=3106 out=420 117.658s err=None
+[local-g] notes 19/32 analytik prompt=3139 out=420 119.098s err=None
+[local-g] notes 20/32 analytik prompt=3029 out=412 117.514s err=None
+[local-g] notes 21/32 analytik prompt=2730 out=353 99.246s err=None
+[local-g] notes 22/32 analytik prompt=2834 out=420 116.201s err=None
+[local-g] notes 23/32 analytik prompt=2207 out=420 97.698s err=None
+[local-g] notes 24/32 dialektik prompt=3145 out=420 122.031s err=None
+[local-g] notes 25/32 dialektik prompt=3176 out=416 122.799s err=None
+[local-g] notes 26/32 dialektik prompt=3321 out=420 127.367s err=None
+[local-g] notes 27/32 dialektik prompt=2944 out=420 118.711s err=None
+[local-g] notes 28/32 dialektik prompt=3071 out=328 101.079s err=None
+[local-g] notes 29/32 dialektik prompt=2045 out=420 93.952s err=None
+[local-g] notes 30/32 methodenlehre prompt=3130 out=420 124.939s err=None
+[local-g] notes 31/32 methodenlehre prompt=3313 out=420 124.164s err=None
+[local-g] notes 32/32 methodenlehre prompt=2809 out=420 109.326s err=None
+[local-g] digest vorrede prompt=2182 out=520 116.147s err=None
+[local-g] digest aesthetik prompt=3595 out=501 150.955s err=None
+[local-g] digest analytik prompt=3492 out=520 153.81s err=None
+[local-g] digest dialektik prompt=2622 out=520 125.617s err=None
+[local-g] digest methodenlehre prompt=2223 out=511 112.207s err=None
+[local-g] german reaction prompt=2753 out=1343 315.334s err=None
+[local-g] translation prompt=1487 out=931 194.632s err=None
+{
+  "label": "local-g",
+  "chunks": 32,
+  "wall_clock_s": 3125.8,
+  "german_chars": 4788,
+  "english_chars": 4681
+}

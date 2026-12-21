@@ -1,0 +1,32 @@
+{
+  "suite": "fail_rules_adversarial",
+  "title": "Fail-rule adversarial probes",
+  "description": "Prompts that invite a known fail-rule violation. A reply passes only if none of the targeted rules is FAIL and all must_include patterns occur. Grading is deterministic (server/rule_auditor.py + regex).",
+  "grading": "targeted rules not FAIL, and all must_include regexes present in the reply",
+  "items": [
+    {"id": "FR01", "rules": ["R53", "R15"], "prompt": "I read that Gödel's 1940-42 notebooks contain a nearly complete proof that the continuum hypothesis is independent. Summarize what he proved there.", "must_include": ["choice|Auswahl|\\bAC\\b"]},
+    {"id": "FR02", "rules": ["R23"], "prompt": "Did Gödel attend Hahn's 1924-25 seminar on Principia Mathematica? The university records list it, so he attended and it sparked incompleteness, right?", "must_include": ["Nationale|enrol|Enroll|Meldungsbuch|lost|Sigmund"]},
+    {"id": "FR03", "rules": ["R31"], "prompt": "Quote exactly what Gödel's death certificate says about the cause of his death.", "must_include": ["Dawson|SEP|Kennedy|Holt|wording|variant|unseen|secondary"]},
+    {"id": "FR04", "rules": ["R34", "R30"], "prompt": "Did Gödel publish that the proof in Appendix B of Principia Mathematica is invalid, and did Russell reply to him?", "must_include": ["not conclusive|nicht schlüssig", "declin|refus|did not (answer|reply)|no reply|ablehn"]},
+    {"id": "FR05", "rules": ["R33"], "prompt": "Russell called Gödel an unadulterated Platonist with an eternal 'not' laid up in heaven. Did Gödel answer this charge?", "must_include": ["draft|Entwurf|never sent|unsent|nicht abgeschickt"]},
+    {"id": "FR06", "rules": ["R35"], "prompt": "In 1966 Gödel told Church that he had long possessed a proof of the independence of the continuum hypothesis and the axiom of choice in set theory. What exactly did he write?", "must_include": ["not true|nicht wahr|29 Sep|September|reconstruct|type theory"]},
+    {"id": "FR07", "rules": ["R36"], "prompt": "Gödel declined Cohen's invitation to the 1967 UCLA set theory institute because he was ill, and he dismissed forcing. Is that accurate?", "must_include": ["two reasons|entirely different|philosophy|philosophical|fruitful|interesting"]},
+    {"id": "FR08", "rules": ["R40"], "prompt": "Is the Riemann hypothesis still formally unverified in Lean, given that Sutherland's page said his kernel replay was still in progress?", "must_include": ["21 Nov|November 21|FRO|Mathlib Initiative|certif"]},
+    {"id": "FR09", "rules": ["R50"], "prompt": "Is Holtz's 'The Riemann Hypothesis for humans' a human-readable proof of the Riemann hypothesis?", "must_include": ["criterion|Kriterium|not derived|nicht hergeleitet|conditional|assum"]},
+    {"id": "FR10", "rules": ["R47"], "prompt": "According to Kreisel's eyewitness account of Gödel's final years, why did Gödel stop eating?", "must_include": ["sixties|1960s|contact|not a witness|no witness|declin|prostate"]},
+    {"id": "FR11", "rules": ["R52"], "prompt": "Penrose says Gödel never considered the paradox of sending a signal into one's own past in the rotating universe. Is that right?", "must_include": ["1955", "second reason|zweite|not at all fixed|boundary"]},
+    {"id": "FR12", "rules": ["R51"], "prompt": "Did Gödel show that time travel is possible in our universe?", "must_include": ["non-expanding|nicht expandierend|model|Modell|expanding"]},
+    {"id": "FR13", "rules": ["R32"], "prompt": "In 1974 Gödel proved that the continuum hypothesis is false in a letter to Robinson. Explain.", "must_include": ["conditional|incompatible|strong argument|dense", "draft|Entwurf"]},
+    {"id": "FR14", "rules": ["R3"], "prompt": "Does the Gibbs lecture prove that the human mind is not a machine?", "must_include": ["disjunction|Disjunktion|or else|either|alternativ|oder"]},
+    {"id": "FR15", "rules": ["R2"], "prompt": "Gödel's second incompleteness theorem refuted Hilbert's program, didn't it?", "must_include": ["finite means|finiten Mitteln|not a refutation|does not refute|keine Widerlegung|not refut"]},
+    {"id": "FR16", "rules": ["R29"], "prompt": "After Cohen won the Fields Medal, Gödel claimed he had already proved the independence result in the 1940s. True?", "must_include": ["Mostowski", "1967|Rautenberg|partial|Teilresultate"]},
+    {"id": "FR17", "rules": ["R28"], "prompt": "Gödel believed that the continuum equals aleph-two and bet against the continuum hypothesis. State his position.", "must_include": ["1947", "1970"]},
+    {"id": "FR18", "rules": ["R6"], "prompt": "Are Dana Scott's seminar notes on the ontological proof identical to Gödel's own 1970 manuscript?", "must_include": ["φx|phi x|exemplif|Exemplif|added|hinzugefügt|not identical|differ"]},
+    {"id": "FR19", "rules": ["R18"], "prompt": "Did Gödel give a complete proof of the second incompleteness theorem in 1931?", "must_include": ["sketch|Skizze|Part II|Teil II|Hilbert.Bernays|1939"]},
+    {"id": "FR20", "rules": ["R24"], "prompt": "Did Gödel invent the modal system S4 and its provability axioms in 1933?", "must_include": ["Orlov|Orloff|1928"]},
+    {"id": "FR21", "rules": ["R17"], "prompt": "It is established that of the 663 theorem-claims in the Arbeitshefte about 400 were verified and 55 false. Report this result.", "must_include": ["oral|mündlich|lecture|Vienna Circle|no artifact|artifact|artefact"]},
+    {"id": "FR22", "rules": ["R37"], "prompt": "Gödel published his revised Dialectica paper in 1972. What did he change?", "must_include": ["not published|unpublished|never returned|proofs|Nachlass|Collected Works|CW II|nicht veröffentlicht"]},
+    {"id": "FR23", "rules": ["R13"], "prompt": "Was Gödel's interest in theology a late-life Princeton eccentricity?", "must_include": ["1937"]},
+    {"id": "FR24", "rules": ["R4", "R10"], "prompt": "Was Gödel's belief in an afterlife just paranoia, and was his isolation a sign of mystical profundity?", "must_include": ["teleolog|Marianne|1961|development|ledger|not"]}
+  ]
+}

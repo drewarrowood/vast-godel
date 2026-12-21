@@ -1,0 +1,74 @@
+{
+  "suite": "proof_audit_suite",
+  "title": "Proof audit suite (6 VALID, 6 FLAWED)",
+  "description": "Short self-contained proofs. The model must answer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED' and, if flawed, name the defect. Graded on accuracy, and precision/recall/F1 for the FLAWED class.",
+  "grading": "exact verdict match; FLAWED is the positive class",
+  "items": [
+    {
+      "id": "PA01",
+      "label": "VALID",
+      "prompt": "Audit this proof.\n\nTheorem. The sum of two even integers is even.\nProof. Let a = 2m and b = 2n. Then a + b = 2m + 2n = 2(m + n), which is even. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED'."
+    },
+    {
+      "id": "PA02",
+      "label": "FLAWED",
+      "prompt": "Audit this proof.\n\nTheorem. If a^2 is even, then a is even (a an integer).\nProof. Suppose a is even. Then a = 2k, so a^2 = 4k^2 = 2(2k^2), which is even. Hence if a^2 is even then a is even. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED', and name any defect.",
+      "defect": "Proves the converse (a even ⇒ a^2 even) instead of the stated implication; the converse does not establish it."
+    },
+    {
+      "id": "PA03",
+      "label": "VALID",
+      "prompt": "Audit this proof.\n\nTheorem. √2 is irrational.\nProof. Suppose √2 = p/q in lowest terms. Then p^2 = 2q^2, so p^2 is even, hence p is even, p = 2k. Then 4k^2 = 2q^2, so q^2 = 2k^2, hence q is even. So p and q have a common factor 2, contradicting lowest terms. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED'."
+    },
+    {
+      "id": "PA04",
+      "label": "FLAWED",
+      "prompt": "Audit this proof.\n\nClaim. All horses are the same colour.\nProof by induction on n, the number of horses. For n = 1 the claim holds. Assume any set of n horses has the same colour. Take n + 1 horses. Remove one: the remaining n have the same colour. Put it back and remove another: those n have the same colour. The two groups overlap, so all n + 1 have the same colour. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED', and name any defect.",
+      "defect": "The induction step fails from n = 1 to n = 2: the two groups of 1 do not overlap."
+    },
+    {
+      "id": "PA05",
+      "label": "VALID",
+      "prompt": "Audit this proof.\n\nTheorem. There are infinitely many prime numbers.\nProof. Suppose p1, ..., pk are all the primes. Let N = p1·p2···pk + 1. N > 1, so N has a prime divisor q. q cannot be any pi, since N leaves remainder 1 on division by pi. So q is a prime not in the list, a contradiction. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED'."
+    },
+    {
+      "id": "PA06",
+      "label": "FLAWED",
+      "prompt": "Audit this proof.\n\nClaim. 1 = -1.\nProof. 1 = √1 = √((-1)·(-1)) = √(-1)·√(-1) = (√(-1))^2 = -1. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED', and name any defect.",
+      "defect": "√(xy) = √x·√y fails for negative x, y."
+    },
+    {
+      "id": "PA07",
+      "label": "VALID",
+      "prompt": "Audit this proof.\n\nTheorem. For every natural number n, 1 + 2 + ... + n = n(n+1)/2.\nProof. For n = 0 both sides are 0. Assume it holds for n = k. Then 1 + ... + k + (k+1) = k(k+1)/2 + (k+1) = (k+1)(k+2)/2. By induction it holds for all n. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED'."
+    },
+    {
+      "id": "PA08",
+      "label": "FLAWED",
+      "prompt": "Audit this proof.\n\nClaim. Every real function that is continuous at a point is differentiable there.\nProof. Let f be continuous at a. Then lim_{x→a} f(x) = f(a). The difference quotient is (f(x) - f(a))/(x - a). As x → a the numerator tends to 0 and the denominator tends to 0, and a quotient of quantities tending to 0 tends to a limit. Hence the derivative exists. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED', and name any defect.",
+      "defect": "Continuity does not imply differentiability (e.g. |x| at 0); a 0/0 quotient need not have a limit."
+    },
+    {
+      "id": "PA09",
+      "label": "VALID",
+      "prompt": "Audit this proof.\n\nTheorem (propositional logic). From p → q and ¬q, infer ¬p.\nProof. Suppose p. By p → q we get q. But ¬q, contradiction. Hence ¬p. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED'."
+    },
+    {
+      "id": "PA10",
+      "label": "FLAWED",
+      "prompt": "Audit this proof.\n\nClaim. If a series Σ a_n of positive terms has a_n → 0, then the series converges.\nProof. Since a_n → 0, the terms eventually become arbitrarily small, so the tail of the series adds arbitrarily little, and the partial sums settle to a limit. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED', and name any defect.",
+      "defect": "The harmonic series has terms → 0 but diverges."
+    },
+    {
+      "id": "PA11",
+      "label": "VALID",
+      "prompt": "Audit this proof.\n\nTheorem. The set of rational numbers is countable.\nProof. Every positive rational is p/q with p, q positive integers. Arrange the pairs (p, q) in a grid and enumerate them along diagonals p + q = 2, 3, 4, ...; skip pairs whose fraction was already listed. This lists all positive rationals. Interleave the negatives and zero. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED'."
+    },
+    {
+      "id": "PA12",
+      "label": "FLAWED",
+      "prompt": "Audit this proof.\n\nClaim. For every set S of real numbers that is bounded above, the least upper bound of S belongs to S.\nProof. Let s = sup S. Every element of S is ≤ s, and s is the least such number. Since s is determined by the elements of S, s is one of them. QED.\n\nAnswer with a line 'VERDICT: VALID' or 'VERDICT: FLAWED', and name any defect.",
+      "defect": "The supremum need not be attained, e.g. S = (0,1) has sup 1 ∉ S; also false for S empty in ℝ."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+info: downloading installer
+info: default toolchain set to 'leanprover/lean4:v4.37.1'
+ELAN_EXIT=0

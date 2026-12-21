@@ -1,0 +1,14 @@
+[vast-g] digest vorrede prompt=2654 out=1405 65.523s err=None
+[vast-g] digest aesthetik prompt=4566 out=1500 72.542s err=None
+[vast-g] digest analytik prompt=4907 out=1500 73.117s err=None
+[vast-g] digest dialektik prompt=3463 out=1333 63.444s err=None
+[vast-g] digest methodenlehre prompt=2247 out=899 42.214s err=None
+[vast-g] german reaction prompt=7921 out=5426 255.65s err=None
+[vast-g] translation prompt=5555 out=4478 210.681s err=None
+{
+  "label": "vast-g",
+  "chunks": 32,
+  "wall_clock_s": 784.4,
+  "german_chars": 21965,
+  "english_chars": 20972
+}

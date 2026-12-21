@@ -1,0 +1,210 @@
+{
+  "label": "vast-g",
+  "model": "vast-godel",
+  "base_url": "http://127.0.0.1:8081/v1",
+  "extra": {
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "system_prompt_sha256": "d46e1cfbab9a546522812bebe884237f03ad9d5b10067b9c8c692203af575a72",
+  "source": "German halves of ai-krv chapters (vorrede, aesthetik, analytik, dialektik, methodenlehre)",
+  "source_sha256": {
+    "vorrede": "20d885ee60fd99df365ac0163f3de8b8e50ab00c20669928324ed78a66329f09",
+    "aesthetik": "8ef8a1190cb0049aca3d5893f7d8c611a5054d21dc143c3fb381461cbb91b0bb",
+    "analytik": "bca5a83c5b4ea048bbbe19fe08aa26c9dc6ed065affdacb1d69256622329badd",
+    "dialektik": "a4180e3efed3bfce80069fbb4371ffa4b0e0d27e18f0530daf50c0f564e8d861",
+    "methodenlehre": "d721356acad1916bffaded81d7765a7977526b5a9d652a14878c46110e2d8c9d"
+  },
+  "chunks": 32,
+  "chunk_chars": 6000,
+  "notes_errors": 0,
+  "digest_calls": {
+    "vorrede": {
+      "latency_s": 65.523,
+      "prompt_tokens": 2654,
+      "completion_tokens": 1405,
+      "error": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "content_chars": 4914,
+          "reasoning": "Need summarize only German, max 420 words, bullet points: theses, which arguments carry and which not, what Lean formalizations show and not, objections. Keep paragraph numbers. No format <gedanken>, Deutsch, English. No translation.\n\nNotes truncated? [3/32] incomplete. Lean formalizations? Not in notes provided? Probably mention not shown? Need infer: notes say §7 Formalisierung in Lean 4... but truncated. Must not invent? Probably state: In Notizen kein Nachweis... Lean-Teil unvollständig / nicht belegt. Keep within 420 words.\n\nUse bullet points.",
+          "completion_tokens": 1405,
+          "error": null,
+          "digest_extra": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      ]
+    },
+    "aesthetik": {
+      "latency_s": 72.542,
+      "prompt_tokens": 4566,
+      "completion_tokens": 1500,
+      "error": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "content_chars": 5786,
+          "reasoning": "Need summarize only German, max 420 words, bullet points, theses, arguments carry/not, Lean shows/not, objections. Keep paragraph numbers. No format with gedanken etc. No translation.",
+          "completion_tokens": 1500,
+          "error": null,
+          "digest_extra": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      ]
+    },
+    "analytik": {
+      "latency_s": 73.117,
+      "prompt_tokens": 4907,
+      "completion_tokens": 1500,
+      "error": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "content_chars": 5470,
+          "reasoning": "Need summarize only German, max 420 words, bullet points: theses, which arguments carry and which not, what Lean formalizations show and not, objections. Keep paragraph numbers. No format gedanken etc. No translation.\n\nNeed concise <=420 words. Probably ~350 words.\n\nMust include all sections §1-§10 etc. Use bullet points.\n\nEnsure German only.\n\nCount roughly.",
+          "completion_tokens": 1500,
+          "error": null,
+          "digest_extra": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      ]
+    },
+    "dialektik": {
+      "latency_s": 63.444,
+      "prompt_tokens": 3463,
+      "completion_tokens": 1333,
+      "error": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "content_chars": 4872,
+          "reasoning": "Need summarize only German, max 420 words, bullet points: theses, which arguments carry and which not, what Lean formalizations show and not, objections. Keep paragraph numbers. No format with gedanken, Deutsch, English. No translation.\n\nNeed concise <=420 words. Probably ~350 words.\n\nUse bullet points.\n\nInclude §1-§7.\n\nEnsure only German.\n\n",
+          "completion_tokens": 1333,
+          "error": null,
+          "digest_extra": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      ]
+    },
+    "methodenlehre": {
+      "latency_s": 42.214,
+      "prompt_tokens": 2247,
+      "completion_tokens": 899,
+      "error": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "content_chars": 3273,
+          "reasoning": "Need summarize only German, max 420 words, bullet points: theses, which arguments carry and which not, what Lean formalizations show and not, objections. Keep paragraph numbers. No format gedanken, Deutsch, English. No translation.\n\nNeed infer from notes truncated. Use given info.",
+          "completion_tokens": 899,
+          "error": null,
+          "digest_extra": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "low"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "german_reaction": {
+    "latency_s": 255.65,
+    "prompt_tokens": 7921,
+    "completion_tokens": 5426,
+    "tok_per_s": 22.05,
+    "error": null
+  },
+  "translation": {
+    "latency_s": 210.681,
+    "prompt_tokens": 5555,
+    "completion_tokens": 4478,
+    "tok_per_s": 22.09,
+    "error": null
+  },
+  "translation_reasoning": "Translate German to English fully, preserve structure, headings, quotes, code blocks unchanged. Only output English translation.\n\nNeed translate entire text. Keep code blocks unchanged.",
+  "reaction_reasoning": "Need produce German only reaction ~1800 words, headings 1-8. No English translation, no gedanken format. Must be precise, name systems, separate text vs proven, mark interpretations. Include Lean example only if clarifies, core Lean no Mathlib. Probably include small lean block showing trivial? Might include one showing position_adds_no_mark trivial? But notes say Lean 4.37.1 etc. Could include simple example distinguishing? Probably include one lean block demonstrating that definition rfl trivial. Keep ~1800 words German.",
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "lean": {
+    "german_reaction": [
+      {
+        "verified": true,
+        "axioms": {
+          "position_adds_no_mark": []
+        },
+        "has_sorry": false,
+        "custom_axioms": [],
+        "diagnostics": [
+          {
+            "file": "Check.lean",
+            "line": 1,
+            "col": 35,
+            "severity": "warning",
+            "message": "Variable name `flag` is not explicitly referenced."
+          }
+        ],
+        "elapsed_ms": 806,
+        "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+        "declarations": [
+          "position_adds_no_mark"
+        ],
+        "errors": 0,
+        "warnings": 1,
+        "sorries_in_source": 0,
+        "sandbox": "process-group+timeout",
+        "exit_code": 0,
+        "raw_output": "/tmp/vast-godel-lean-vu_s4jlt/Check.lean:1:35: warning: Variable name `flag` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _flag\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'position_adds_no_mark' does not depend on any axioms\n",
+        "nonstandard_axioms": [],
+        "code": "def Posited (marks : List String) (flag : Bool) : List String := marks\n\ntheorem position_adds_no_mark (marks : List String) (flag : Bool) :\n    Posited marks flag = marks := rfl\n"
+      }
+    ],
+    "english_translation": [
+      {
+        "verified": true,
+        "axioms": {
+          "position_adds_no_mark": []
+        },
+        "has_sorry": false,
+        "custom_axioms": [],
+        "diagnostics": [
+          {
+            "file": "Check.lean",
+            "line": 1,
+            "col": 35,
+            "severity": "warning",
+            "message": "Variable name `flag` is not explicitly referenced."
+          }
+        ],
+        "elapsed_ms": 271,
+        "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+        "declarations": [
+          "position_adds_no_mark"
+        ],
+        "errors": 0,
+        "warnings": 1,
+        "sorries_in_source": 0,
+        "sandbox": "process-group+timeout",
+        "exit_code": 0,
+        "raw_output": "/tmp/vast-godel-lean-ag_b8h1k/Check.lean:1:35: warning: Variable name `flag` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _flag\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'position_adds_no_mark' does not depend on any axioms\n",
+        "nonstandard_axioms": [],
+        "code": "def Posited (marks : List String) (flag : Bool) : List String := marks\n\ntheorem position_adds_no_mark (marks : List String) (flag : Bool) :\n    Posited marks flag = marks := rfl\n"
+      }
+    ]
+  },
+  "started_at_local": "2026-12-21 08:09:43 UTC",
+  "wall_clock_s": 784.4,
+  "temperature": 0.2
+}

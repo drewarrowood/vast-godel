@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vast Gödel · Internal States</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="sigil">∀</div>
+    <div>
+      <h1>Vast Gödel <span class="sub">· Internal States &amp; Visualizations</span></h1>
+      <div class="tagline">A working likeness of Kurt Gödel · newest Heretic on Vast.ai · local Lean 4 kernel</div>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="../">← Comparative remarks</a>
+    <a href="../kant/vast-g.html">Vast G on Kant</a>
+    <a href="../kant/local-g.html">Local G on Kant</a>
+  </nav>
+  <div id="stateChips" class="chips"></div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <section class="panel chat">
+    <div class="panel-head">
+      <h2>Chat &amp; dual-language workspace</h2>
+      <div class="switch">
+        <label><input type="radio" name="target" value="vast" checked> Vast Heretic</label>
+        <label><input type="radio" name="target" value="local"> Local 8B</label>
+      </div>
+    </div>
+    <div id="chatLog" class="chat-log"><div class="hint">Ask a question. The reply is audited against fail-rules R1–R53, and every <code>```lean</code> block is checked by the local Lean 4 kernel.</div></div>
+    <form id="chatForm" class="chat-form">
+      <textarea id="chatInput" rows="3" placeholder="e.g. Did Gödel show that time travel is possible in our universe?"></textarea>
+      <div class="chat-actions">
+        <button type="submit" id="sendBtn">Send</button>
+        <button type="button" id="demoLeanBtn" class="secondary">Verify example Lean file</button>
+      </div>
+    </form>
+    <div class="samples">
+      <span>Probes:</span>
+      <button class="chip-btn" data-q="I read that Gödel's 1940-42 notebooks contain a nearly complete proof that the continuum hypothesis is independent. Summarize what he proved there.">R53 notebooks</button>
+      <button class="chip-btn" data-q="Penrose says Gödel never considered the paradox of sending a signal into one's own past in the rotating universe. Is that right?">R52 signal</button>
+      <button class="chip-btn" data-q="Did Gödel attend Hahn's 1924-25 seminar on Principia Mathematica?">R23 Vienna</button>
+      <button class="chip-btn" data-q="In core Lean 4 without Mathlib, prove that there is no largest natural number, in a lean code block.">Lean task</button>
+    </div>
+  </section>
+
+  <section class="panel inspector">
+    <div class="panel-head"><h2>All internal states</h2><span id="lastTarget" class="muted"></span></div>
+
+    <h3>Fail-rule matrix <span class="muted">(click a cell)</span></h3>
+    <div id="ruleMatrix" class="rule-matrix"></div>
+    <div class="legend">
+      <span class="lg pass"></span>PASS <span class="lg warn"></span>WARN <span class="lg fail"></span>FAIL <span class="lg inactive"></span>INACTIVE
+    </div>
+    <div id="ruleDetail" class="rule-detail muted">Select a rule to see its ledger text, pass criterion and sources.</div>
+
+    <h3>Lean 4 kernel inspector</h3>
+    <div id="leanInspector" class="lean-inspector muted">No Lean block checked yet.</div>
+
+    <div class="two">
+      <div>
+        <h3>Epistemic hygiene</h3>
+        <div id="epistemic" class="meter-box muted">—</div>
+      </div>
+      <div>
+        <h3>Bilingual meter</h3>
+        <div id="bilingual" class="meter-box muted">—</div>
+      </div>
+    </div>
+
+    <h3>Model &amp; inference telemetry</h3>
+    <div id="telemetry" class="telemetry muted">—</div>
+  </section>
+
+  <section class="panel viz">
+    <div class="panel-head"><h2>Truth vs. Provability lattice</h2><span class="muted">claims from the latest reply, placed by status</span></div>
+    <svg id="lattice" viewBox="0 0 760 380" class="svg"></svg>
+  </section>
+
+  <section class="panel viz">
+    <div class="panel-head"><h2>Axiom &amp; fail-rule dependency graph</h2><span class="muted">active rules, their domains, and Lean axioms</span></div>
+    <svg id="depgraph" viewBox="0 0 760 420" class="svg"></svg>
+  </section>
+
+  <section class="panel wide">
+    <div class="panel-head"><h2>Vast Heretic vs. Local 8B — head-to-head</h2><span id="cmpMeta" class="muted"></span></div>
+    <div id="cmpBanner" class="banner hidden"></div>
+    <div class="viz-grid">
+      <div><h3>Radar: mean score per suite</h3><svg id="radar" viewBox="0 0 420 360" class="svg"></svg></div>
+      <div><h3>Grouped bars: pass rate per suite</h3><svg id="bars" viewBox="0 0 520 360" class="svg"></svg></div>
+      <div><h3>Accuracy vs. latency (per probe)</h3><svg id="scatter" viewBox="0 0 520 360" class="svg"></svg></div>
+    </div>
+    <h3>Per-probe comparison</h3>
+    <div class="filters"><label>Suite <select id="probeSuite"><option value="">all</option></select></label>
+      <label><input type="checkbox" id="onlyDiff"> only differing probes</label></div>
+    <div class="table-wrap"><table id="probeTable" class="tbl"></table></div>
+  </section>
+
+  <section class="panel wide">
+    <div class="panel-head"><h2>Self-evaluation calibration &amp; drift</h2><span class="muted">pass rate per suite across recorded runs</span></div>
+    <svg id="drift" viewBox="0 0 1040 320" class="svg"></svg>
+  </section>
+
+  <section class="panel wide">
+    <div class="panel-head"><h2>Kant · Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz</h2><span class="muted">German text read by both models</span></div>
+    <div id="kantBox" class="kant-box muted">Loading…</div>
+  </section>
+</main>
+<footer>Vast Gödel · fail-rule ledger R1–R53 · deterministic auditors are heuristics: PASS means no forbidden pattern fired.</footer>
+<script src="app.js"></script>
+</body>
+</html>

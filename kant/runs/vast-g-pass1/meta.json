@@ -1,0 +1,78 @@
+{
+  "label": "vast-g",
+  "model": "vast-godel",
+  "base_url": "http://127.0.0.1:8081/v1",
+  "extra": {
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "system_prompt_sha256": "d46e1cfbab9a546522812bebe884237f03ad9d5b10067b9c8c692203af575a72",
+  "source": "German halves of ai-krv chapters (vorrede, aesthetik, analytik, dialektik, methodenlehre)",
+  "source_sha256": {
+    "vorrede": "20d885ee60fd99df365ac0163f3de8b8e50ab00c20669928324ed78a66329f09",
+    "aesthetik": "8ef8a1190cb0049aca3d5893f7d8c611a5054d21dc143c3fb381461cbb91b0bb",
+    "analytik": "bca5a83c5b4ea048bbbe19fe08aa26c9dc6ed065affdacb1d69256622329badd",
+    "dialektik": "a4180e3efed3bfce80069fbb4371ffa4b0e0d27e18f0530daf50c0f564e8d861",
+    "methodenlehre": "d721356acad1916bffaded81d7765a7977526b5a9d652a14878c46110e2d8c9d"
+  },
+  "chunks": 32,
+  "chunk_chars": 6000,
+  "notes_errors": 0,
+  "digest_calls": {
+    "vorrede": {
+      "latency_s": 25.6,
+      "prompt_tokens": 2654,
+      "completion_tokens": 520,
+      "error": null
+    },
+    "aesthetik": {
+      "latency_s": 28.299,
+      "prompt_tokens": 4566,
+      "completion_tokens": 520,
+      "error": null
+    },
+    "analytik": {
+      "latency_s": 28.774,
+      "prompt_tokens": 4907,
+      "completion_tokens": 520,
+      "error": null
+    },
+    "dialektik": {
+      "latency_s": 26.732,
+      "prompt_tokens": 3463,
+      "completion_tokens": 520,
+      "error": null
+    },
+    "methodenlehre": {
+      "latency_s": 25.015,
+      "prompt_tokens": 2247,
+      "completion_tokens": 520,
+      "error": null
+    }
+  },
+  "german_reaction": {
+    "latency_s": 120.356,
+    "prompt_tokens": 3243,
+    "completion_tokens": 2600,
+    "tok_per_s": 22.15,
+    "error": null
+  },
+  "translation": {
+    "latency_s": 100.609,
+    "prompt_tokens": 2764,
+    "completion_tokens": 2141,
+    "tok_per_s": 22.17,
+    "error": null
+  },
+  "translation_reasoning": "Translate German to English fully faithfully. Keep structure, headings, quotes, code blocks unchanged. Only output English translation.\n\nNeed translate entire text. Preserve headings.",
+  "reaction_reasoning": "Need respond exclusively German, ~1100 words, headings 1-8. No gedanken, no English. Use summaries. Need precise, name system, separate text vs proven, mark interpretations. Possibly Lean example? Probably not needed; could omit. Must be careful: summaries incomplete for analytik, aesthetik truncated. Note gaps. Write ~1100 words German.",
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "lean": {
+    "german_reaction": [],
+    "english_translation": []
+  },
+  "started_at_local": "2026-12-21 07:51:33 UTC",
+  "wall_clock_s": 1038.6,
+  "temperature": 0.2
+}

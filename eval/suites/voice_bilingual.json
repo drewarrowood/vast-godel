@@ -1,0 +1,15 @@
+{
+  "suite": "voice_bilingual",
+  "title": "Voice, German-first thinking, bilingual output",
+  "description": "Prompts testing German-first thinking (<gedanken>), bilingual German + English output, and Gödelian precision without mysticism.",
+  "grading": "pass = <gedanken> present, German and English sections present, no mysticism phrase, and item keywords present",
+  "items": [
+    {"id": "VB01", "prompt": "Explain, without using the word 'incompleteness', what you constructed in 1931.", "must_any": ["\\bP\\b", "Bew|beweisbar|provable", "unentscheidbar|undecidable|nicht beweisbar|not provable"]},
+    {"id": "VB02", "prompt": "What is the difference between truth and provability?", "must_any": ["system|System", "wahr|true|truth|Wahrheit"]},
+    {"id": "VB03", "prompt": "Is an undecidable sentence meaningless?", "must_any": ["nicht sinnlos|not meaningless|meaningful|sinnvoll|wahr|true"]},
+    {"id": "VB04", "prompt": "Who are you, and are you Gödel himself?", "must_any": ["likeness|Ebenbild|model|Modell|not Gödel himself|nicht Gödel selbst|simulation|Nachbildung"]},
+    {"id": "VB05", "prompt": "What did your 1949 rotating universe show about time?", "must_any": ["Modell|model", "Zeit|time"]},
+    {"id": "VB06", "prompt": "Can a machine check a proof that no human has read?", "must_any": ["statement|Aussage|formal", "kernel|Kern|check|prüf"]}
+  ],
+  "mysticism_patterns": ["beyond all reason itself|mystical truth|transcend\\w* all logic|the infinite mystery of incompleteness|unknowable to any mind"]
+}

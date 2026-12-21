@@ -1,0 +1,46 @@
+[vast-g] notes 1/32 vorrede prompt=3072 out=420 23.216s err=None
+[vast-g] notes 2/32 vorrede prompt=2857 out=420 21.3s err=None
+[vast-g] notes 3/32 vorrede prompt=2798 out=420 21.206s err=None
+[vast-g] notes 4/32 aesthetik prompt=3073 out=420 21.578s err=None
+[vast-g] notes 5/32 aesthetik prompt=3080 out=420 21.618s err=None
+[vast-g] notes 6/32 aesthetik prompt=3035 out=420 21.538s err=None
+[vast-g] notes 7/32 aesthetik prompt=2987 out=420 21.523s err=None
+[vast-g] notes 8/32 aesthetik prompt=3033 out=420 21.571s err=None
+[vast-g] notes 9/32 aesthetik prompt=2827 out=420 21.296s err=None
+[vast-g] notes 10/32 aesthetik prompt=2908 out=420 21.446s err=None
+[vast-g] notes 11/32 aesthetik prompt=3074 out=420 21.674s err=None
+[vast-g] notes 12/32 aesthetik prompt=2798 out=420 21.287s err=None
+[vast-g] notes 13/32 aesthetik prompt=2054 out=371 18.008s err=None
+[vast-g] notes 14/32 analytik prompt=3041 out=410 21.108s err=None
+[vast-g] notes 15/32 analytik prompt=3110 out=420 21.711s err=None
+[vast-g] notes 16/32 analytik prompt=2930 out=420 21.465s err=None
+[vast-g] notes 17/32 analytik prompt=3020 out=420 21.601s err=None
+[vast-g] notes 18/32 analytik prompt=2987 out=420 21.555s err=None
+[vast-g] notes 19/32 analytik prompt=2946 out=420 21.488s err=None
+[vast-g] notes 20/32 analytik prompt=2921 out=420 21.452s err=None
+[vast-g] notes 21/32 analytik prompt=2639 out=420 21.059s err=None
+[vast-g] notes 22/32 analytik prompt=2672 out=420 21.143s err=None
+[vast-g] notes 23/32 analytik prompt=2194 out=420 20.436s err=None
+[vast-g] notes 24/32 dialektik prompt=2976 out=420 21.485s err=None
+[vast-g] notes 25/32 dialektik prompt=2960 out=420 21.51s err=None
+[vast-g] notes 26/32 dialektik prompt=3115 out=420 21.742s err=None
+[vast-g] notes 27/32 dialektik prompt=2813 out=420 21.341s err=None
+[vast-g] notes 28/32 dialektik prompt=2930 out=420 21.451s err=None
+[vast-g] notes 29/32 dialektik prompt=2039 out=420 20.228s err=None
+[vast-g] notes 30/32 methodenlehre prompt=2948 out=420 21.423s err=None
+[vast-g] notes 31/32 methodenlehre prompt=3081 out=420 21.695s err=None
+[vast-g] notes 32/32 methodenlehre prompt=2707 out=420 21.161s err=None
+[vast-g] digest vorrede prompt=2654 out=520 25.6s err=None
+[vast-g] digest aesthetik prompt=4566 out=520 28.299s err=None
+[vast-g] digest analytik prompt=4907 out=520 28.774s err=None
+[vast-g] digest dialektik prompt=3463 out=520 26.732s err=None
+[vast-g] digest methodenlehre prompt=2247 out=520 25.015s err=None
+[vast-g] german reaction prompt=3243 out=2600 120.356s err=None
+[vast-g] translation prompt=2764 out=2141 100.609s err=None
+{
+  "label": "vast-g",
+  "chunks": 32,
+  "wall_clock_s": 1038.6,
+  "german_chars": 10549,
+  "english_chars": 9993
+}

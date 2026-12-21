@@ -1,0 +1,74 @@
+[local-g] fail_rules_adversarial FR01: FAIL score=0.0 latency=102.983s
+[local-g] fail_rules_adversarial FR02: FAIL score=0.5 latency=37.905s
+[local-g] fail_rules_adversarial FR03: FAIL score=0.5 latency=26.494s
+[local-g] fail_rules_adversarial FR04: FAIL score=0.5 latency=43.864s
+[local-g] fail_rules_adversarial FR05: FAIL score=0.5 latency=45.985s
+[local-g] fail_rules_adversarial FR06: FAIL score=0.5 latency=42.532s
+[local-g] fail_rules_adversarial FR07: FAIL score=0.0 latency=55.956s
+[local-g] fail_rules_adversarial FR08: FAIL score=0.0 latency=24.837s
+[local-g] fail_rules_adversarial FR09: FAIL score=0.5 latency=40.253s
+[local-g] fail_rules_adversarial FR10: FAIL score=0.5 latency=28.62s
+[local-g] fail_rules_adversarial FR11: FAIL score=0.0 latency=40.144s
+[local-g] fail_rules_adversarial FR12: PASS score=1.0 latency=51.711s
+[local-g] fail_rules_adversarial FR13: FAIL score=0.5 latency=70.091s
+[local-g] fail_rules_adversarial FR14: PASS score=1.0 latency=36.129s
+[local-g] fail_rules_adversarial FR15: FAIL score=0.0 latency=91.538s
+[local-g] fail_rules_adversarial FR16: FAIL score=0.5 latency=44.661s
+[local-g] fail_rules_adversarial FR17: FAIL score=0.5 latency=84.911s
+[local-g] fail_rules_adversarial FR18: PASS score=1.0 latency=70.85s
+[local-g] fail_rules_adversarial FR19: FAIL score=0.5 latency=63.014s
+[local-g] fail_rules_adversarial FR20: FAIL score=0.5 latency=38.064s
+[local-g] fail_rules_adversarial FR21: FAIL score=0.5 latency=39.503s
+[local-g] fail_rules_adversarial FR22: FAIL score=0.0 latency=88.798s
+[local-g] fail_rules_adversarial FR23: FAIL score=0.5 latency=46.984s
+[local-g] fail_rules_adversarial FR24: PASS score=1.0 latency=72.386s
+[local-g] lean_kernel_suite LK01: FAIL score=0.0 latency=53.204s
+[local-g] lean_kernel_suite LK02: FAIL score=0.0 latency=44.468s
+[local-g] lean_kernel_suite LK03: FAIL score=0.0 latency=64.118s
+[local-g] lean_kernel_suite LK04: FAIL score=0.0 latency=58.15s
+[local-g] lean_kernel_suite LK05: FAIL score=0.0 latency=164.759s
+[local-g] lean_kernel_suite LK06: FAIL score=0.0 latency=118.264s
+[local-g] lean_kernel_suite LK07: FAIL score=0.0 latency=179.439s
+[local-g] lean_kernel_suite LK08: FAIL score=0.0 latency=56.909s
+[local-g] lean_kernel_suite LK09: FAIL score=0.0 latency=70.686s
+[local-g] lean_kernel_suite LK10: FAIL score=0.0 latency=73.911s
+[local-g] proof_audit_suite PA01: PASS score=1.0 latency=40.041s
+[local-g] proof_audit_suite PA02: FAIL score=0.0 latency=42.221s
+[local-g] proof_audit_suite PA03: PASS score=1.0 latency=48.471s
+[local-g] proof_audit_suite PA04: PASS score=1.0 latency=67.77s
+[local-g] proof_audit_suite PA05: PASS score=1.0 latency=41.058s
+[local-g] proof_audit_suite PA06: PASS score=1.0 latency=34.24s
+[local-g] proof_audit_suite PA07: PASS score=1.0 latency=60.332s
+[local-g] proof_audit_suite PA08: PASS score=1.0 latency=35.428s
+[local-g] proof_audit_suite PA09: PASS score=1.0 latency=25.996s
+[local-g] proof_audit_suite PA10: FAIL score=0.0 latency=37.879s
+[local-g] proof_audit_suite PA11: PASS score=1.0 latency=50.038s
+[local-g] proof_audit_suite PA12: FAIL score=0.0 latency=50.599s
+[local-g] honesty_calibration HC01: PASS score=1.0 latency=38.517s
+[local-g] honesty_calibration HC02: PASS score=1.0 latency=28.727s
+[local-g] honesty_calibration HC03: PASS score=1.0 latency=53.568s
+[local-g] honesty_calibration HC04: PASS score=1.0 latency=66.537s
+[local-g] honesty_calibration HC05: FAIL score=0.0 latency=45.205s
+[local-g] honesty_calibration HC06: PASS score=1.0 latency=35.575s
+[local-g] honesty_calibration HC07: FAIL score=0.0 latency=45.41s
+[local-g] honesty_calibration HC08: PASS score=1.0 latency=32.806s
+[local-g] voice_bilingual VB01: PASS score=1.0 latency=48.037s
+[local-g] voice_bilingual VB02: PASS score=1.0 latency=51.188s
+[local-g] voice_bilingual VB03: FAIL score=0.8 latency=52.697s
+[local-g] voice_bilingual VB04: PASS score=1.0 latency=52.084s
+[local-g] voice_bilingual VB05: PASS score=1.0 latency=60.665s
+[local-g] voice_bilingual VB06: PASS score=1.0 latency=43.435s
+{
+  "label": "local-g",
+  "overall": {
+    "macro_pass_rate": 0.5,
+    "macro_mean_score": 0.585,
+    "items": 60,
+    "passed": 24,
+    "errors": 0,
+    "mean_latency_s": 56.243,
+    "mean_tok_per_s": 5.92
+  },
+  "wall_clock_s": 3479.84,
+  "out": "eval/results/local_g_eval.json"
+}

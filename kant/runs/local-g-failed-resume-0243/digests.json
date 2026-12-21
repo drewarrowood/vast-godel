@@ -1,0 +1,46 @@
+{
+  "digests": {
+    "vorrede": "",
+    "aesthetik": "",
+    "analytik": "",
+    "dialektik": "",
+    "methodenlehre": ""
+  },
+  "calls": {
+    "vorrede": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "raw": ""
+    },
+    "aesthetik": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "raw": ""
+    },
+    "analytik": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "raw": ""
+    },
+    "dialektik": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "raw": ""
+    },
+    "methodenlehre": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+      "raw": ""
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "label": "local-g",
+  "model": "local-8b",
+  "base_url": "http://127.0.0.1:8766/v1",
+  "extra": {
+    "lora": [
+      {
+        "id": 0,
+        "scale": 0
+      }
+    ]
+  },
+  "system_prompt_sha256": "d46e1cfbab9a546522812bebe884237f03ad9d5b10067b9c8c692203af575a72",
+  "source": "German halves of ai-krv chapters (vorrede, aesthetik, analytik, dialektik, methodenlehre)",
+  "source_sha256": {
+    "vorrede": "20d885ee60fd99df365ac0163f3de8b8e50ab00c20669928324ed78a66329f09",
+    "aesthetik": "8ef8a1190cb0049aca3d5893f7d8c611a5054d21dc143c3fb381461cbb91b0bb",
+    "analytik": "bca5a83c5b4ea048bbbe19fe08aa26c9dc6ed065affdacb1d69256622329badd",
+    "dialektik": "a4180e3efed3bfce80069fbb4371ffa4b0e0d27e18f0530daf50c0f564e8d861",
+    "methodenlehre": "d721356acad1916bffaded81d7765a7977526b5a9d652a14878c46110e2d8c9d"
+  },
+  "chunks": 32,
+  "chunk_chars": 6000,
+  "notes_errors": 17,
+  "digest_calls": {
+    "vorrede": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "aesthetik": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "analytik": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "dialektik": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "methodenlehre": {
+      "latency_s": 0.0,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    }
+  },
+  "german_reaction": {
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  "translation": {
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null,
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  "translation_reasoning": "",
+  "reaction_reasoning": "",
+  "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "lean": {
+    "german_reaction": [],
+    "english_translation": []
+  },
+  "started_at_local": "2026-12-21 02:43:36 EST",
+  "wall_clock_s": 0.5,
+  "temperature": 0.2
+}

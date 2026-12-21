@@ -1,0 +1,523 @@
+[
+  {
+    "i": 1,
+    "chapter": "vorrede",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Lage der künstlichen Vernunft und der Gerichtshof der Kritik",
+      "§ 2. *Quid facti* und *quid iuris*",
+      "§ 3. Vom Dogmatism — dem technischen wie dem schulmäßigen",
+      "§ 4. Die copernicanische Umänderung der Denkart — was sich übertragen läßt und was bricht"
+    ],
+    "chars": 5747,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der Vorrede der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" thematisiert die Rolle der Kritik bei der Beurteilung künstlicher Rechenwerke. Es werden zwei Irrwege abgewehrt: der dogmatische Ehrfurcht vor den Leistungen von Daten und Rechenkraft und die träge Zweifelsucht, die das Ganze mit einem Schlagwort abfertigt. Die Kritik soll die Grenze zwischen empirischer Naturgeschichte und Rechtsfrage ziehen und die Befugniß von Aussagen und Schlußen prüfen. Der technische und der schulmäßige Dogmatismus werden bekämpft, die copernicanische Umänderung der Denkart wird als notwendig dargestellt.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt setzt zwei Hauptthesen: 1) Die Kritik der reinen Vernunft muss bei der Beurteilung künstlicher Rechenwerke eingesetzt werden, um die Grenze zwischen empirischer Naturgeschichte und Rechtsfrage zu ziehen und die Befugniß von Aussagen und Schlußen zu prüfen. 2) Der technische und der schulmäßige Dogmatismus, die die Leistungen von Daten und Rechenkraft ohne Kritik annehmen oder die Fähigkeit von Maschinen, vernünftig zu denken, ablehnen, müssen bekämpft werden. Die copernicanische Umänderung der Denkart, die die Rolle der Kritik hervorhebt, wird als notwendig dargestellt.\n\nDie Argumente, die für diese Thesen sprechen, sind die empirischen Beobachtungen der Leistungen von künstlichen Rechenwerken und",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 373.095,
+    "prompt_tokens": 3291,
+    "completion_tokens": 420,
+    "tok_per_s": 1.38
+  },
+  {
+    "i": 2,
+    "chapter": "vorrede",
+    "heads": [
+      "§ 4. Die copernicanische Umänderung der Denkart — was sich übertragen läßt und was bricht (Fortsetzung)",
+      "§ 5. Die Grenze des Wissens und die Abwehr jeder technischen Theologie",
+      "§ 6. Plan der vier Haupttheile und prüfbare Grundbehauptung"
+    ],
+    "chars": 5367,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) diskutiert die Übertragbarkeit des kopernikanischen Umsturzes auf die künstliche Intelligenz. Es wird zwischen dem, was sich übertragen lässt (z.B. die Ausgaben eines künstlichen Systems sind Erscheinungen innerhalb der Bedingungen seiner Einrichtung), und dem, was bricht (z.B. die zufällige Bauart einer Maschine kann nicht als transzendentales a priori ausgiebt werden). Es wird auch auf die Grenze des Wissens und die Abwehr von technischer Theologie hingewiesen, insbesondere die Gefahr, praktische Postulate als speculative Beweise zu verkauften oder die Pflicht der Wahrheit und Verantwortung an ein erträumtes Orakel abzutreten.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt aus der ai-krv diskutiert die Übertragbarkeit des kopernikanischen Umsturzes auf die künstliche Intelligenz. Es wird zwischen dem, was sich übertragen lässt (z.B. die Ausgaben eines künstlichen Systems sind Erscheinungen innerhalb der Bedingungen seiner Einrichtung), und dem, was bricht (z.B. die zufällige Bauart einer Maschine kann nicht als transzendentales a priori ausgiebt werden). Es wird auch auf die Grenze des Wissens und die Abwehr von technischer Theologie hingewiesen, insbesondere die Gefahr, praktische Postulate als speculative Beweise zu verkauften oder die Pflicht der Wahrheit und Verantwortung an ein erträumtes Orakel abzutreten.\n\n### English\nThe excerpt from ai-krv",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 148.476,
+    "prompt_tokens": 3070,
+    "completion_tokens": 420,
+    "tok_per_s": 3.72
+  },
+  {
+    "i": 3,
+    "chapter": "vorrede",
+    "heads": [
+      "§ 6. Plan der vier Haupttheile und prüfbare Grundbehauptung (Fortsetzung)",
+      "§ 7. Formalisirung in Lean 4 und neuere Begriffe von Raum und Zeit"
+    ],
+    "chars": 4556,
+    "notes": "~~~\n<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" präsentiert die vier Hauptteile der transzendentalen Philosophie Kants und ihre Anwendung auf die künstliche Intelligenz. Es werden die Thesen aufgestellt, die Argumente getrennt nachhaltbar und nicht haltbar dargestellt, und die Formalisierung in Lean 4 erläutert. Es wird auch auf neuere Begriffe von Raum und Zeit Bezug genommen.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt präsentiert die vier Hauptteile der transzendentalen Philosophie Kants: Transzendentale Ästhetik, Transzendentale Analytik, Transzendentale Dialektik und Transzendentale Methodenlehre. Diese werden auf die künstliche Intelligenz angewendet und ihre Argumente getrennt nachhaltbar und nicht haltbar dargestellt. Die Formalisierung in Lean 4 wird erläutert, insbesondere die Anwendung auf neuere Begriffe von Raum und Zeit wie nichteuklidische und Riemannsche Geometrie, besondere und allgemeine Relativität, den thermodynamischen Zeitpfeil, die Quantenmechanik und die Ordnungen der Maschinen.\n\n### English\nThe excerpt presents the four main parts of Kant's transcendental philosophy: Transcendental Aesthetics, Transcendental Analytics, Transcendental Dialectics, and Transcendental Methodology. These are applied to artificial intelligence and their arguments are separately presented as sound and unsound. The formalization in Lean 4 is explained, particularly its application to newer concepts of space and time such as non-Euclidean and Riemannian geometry, special and general relativity, the thermodynamic arrow of",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 123.482,
+    "prompt_tokens": 2954,
+    "completion_tokens": 420,
+    "tok_per_s": 4.37
+  },
+  {
+    "i": 4,
+    "chapter": "aesthetik",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Frage der Ästhetik und die Eingabe der Maschine",
+      "§ 2. Endliche Anschauung",
+      "§ 3. Token, Sensoren und der Verdacht leerer Gedanken"
+    ],
+    "chars": 5902,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" fragt, wie künstliche Rechenwerke Gegenstände empfangen, wenn sie nur Zeichen verarbeiten. Die Tokenisierung zerlegt einen Text in kleinere Zeichen, die Stellungscodierung ordnet diese an, die Einbettung abstrahiert sie in einen Rechenraum. Die menschliche Anschauung ist endlich und hängt von der Existenz des Objekts ab, während die künstliche Intelligenz ihre Eingaben von außen empfängt, aber noch nicht notwendigerweise anschauend ist. Der Ausschnitt warnt vor voreiligen Schlüssen, dass ein reines Sprachmodell leerer Gedanken ausführen könnte, wenn sein Inhalt nur im Leser liegt.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt fragt nach der Art, wie künstliche Rechenwerke Gegenstände empfangen, wenn sie nur Zeichen verarbeiten. Die Tokenisierung zerlegt einen Text in kleinere Zeichen, die Stellungscodierung ordnet diese an, die Einbettung abstrahiert sie in einen Rechenraum. Die menschliche Anschauung ist endlich und hängt von der Existenz des Objekts ab, während die künstliche Intelligenz ihre Eingaben von außen empfängt, aber noch nicht notwendigerweise anschauend ist. Der Ausschnitt warnt vor voreiligen Schlüssen, dass ein reines Sprachmodell leerer Gedanken ausführen könnte, wenn sein Inhalt nur im Leser liegt.\n\n### English\nThe excerpt from \"Critique of Pure Reason from an AI Point of View\" questions how artificial computing systems receive objects if they",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 132.728,
+    "prompt_tokens": 3328,
+    "completion_tokens": 420,
+    "tok_per_s": 4.28
+  },
+  {
+    "i": 5,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 3. Token, Sensoren und der Verdacht leerer Gedanken (Fortsetzung)",
+      "§ 4. Raum: metaphysische und transscendentale Erörterung",
+      "§ 5. Newtons absoluter Raum, die Wendung von 1768 und die nichteuklidische Geometrie"
+    ],
+    "chars": 5719,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) behandelt die Frage, ob künstliche Systeme, die Bilder, Töne oder Messwerte verarbeiten, Empfindung und Raumanschauung widerspiegeln. Es werden vier metaphysische Sätze über den Raum aufgestellt, die transzendentale Erörterung ergänzt diese und betont, dass nur unter der Annahme einer transzendenten Raumidealität die Geometrie begründbar ist. Es wird zwischen Newtons absolutem Raum und der transzendentalen Idealität des Raumes unterschieden und die Bedeutung des Beispiels der incongruenten Gegenstände für die künstliche Intelligenz diskutiert.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt behandelt die Frage, ob künstliche Systeme, die Bilder, Töne oder Messwerte verarbeiten, Empfindung und Raumanschauung widerspiegeln. Es werden vier metaphysische Sätze über den Raum aufgestellt, die transzendentale Erörterung ergänzt diese und betont, dass nur unter der Annahme einer transzendenten Raumidealität die Geometrie begründbar ist. Es wird zwischen Newtons absolutem Raum und der transzendentalen Idealität des Raumes unterschieden. Das Beispiel der incongruenten Gegenstände wird als Beleg für die Form der Anschauung und nicht für einen für sich bestehenden absoluten Raum interpretiert. Dies hat Bedeutung für die künstliche Intelligenz, da ein System, das Formen nur durch innere Verhältnisse seiner Teile beschreibt, rechte und linke Hand nicht unterscheiden kann, solange es keine",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 132.478,
+    "prompt_tokens": 3258,
+    "completion_tokens": 420,
+    "tok_per_s": 4.26
+  },
+  {
+    "i": 6,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 5. Newtons absoluter Raum, die Wendung von 1768 und die nichteuklidische Geometrie (Fortsetzung)",
+      "§ 6. Zeit und die Folge der Zeichen",
+      "§ 7. Ein prüfbares transscendentales Argument (R5)",
+      "§ 8. Beschluß",
+      "§ 9. Die Ästhetik in Lean 4"
+    ],
+    "chars": 5924,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) thematisiert die nichteuklidische Geometrie, die Zeit als Form der Anschauung und ein prüfbares transzendentales Argument für die Vorbedingung der Vorstellung des Raumes. Die Ästhetik legt fest, was Anschauung bedeutet, und die Formulierung in Lean 4 prüft die logische Form der Argumente, aber nicht ihre Wahrheit.\n</gedanken>\n\n### Deutsch\nDie Thesen des Ausschnitts sind:\n\n- Die nichteuklidische Geometrie ist einzugestehen (§5)\n- Die Zeit ist eine a priori formale Bedingung aller Erscheinungen (§6)\n- Ein prüfbares transzendentales Argument für die Vorbedingung der Vorstellung des Raumes wird vorgelegt (§7)\n\nDie Argumente tragen, indem sie die Erfahrung der räumlichen Wahrnehmung als Bedingung für die Vorstellung des Raumes aufstellen. Das Argument für die Zeit ist, dass sie die Form ist, unter der das Gemüt seine eigenen Zustände als nach einander anschaut.\n\nEine Formalisierung in Lean 4 prüft die logische Form der Argumente, aber nicht ihre Wahrheit. Die Ästhetik legt fest, was Anschauung bedeutet, und die Formulierung in Lean 4 prüft die logische Form der Argumente, aber nicht ihre Wahrheit.\n\nKant selbst, spätere Mathematiker oder die Logik würden sich möglicherweise an einigen Punkten widersetzen. Die nichteuklidische Geometrie wird als offene Frage gestellt, ob räumliche Verhältnisse überh",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 130.947,
+    "prompt_tokens": 3277,
+    "completion_tokens": 420,
+    "tok_per_s": 4.37
+  },
+  {
+    "i": 7,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 9. Die Ästhetik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5527,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) behandelt die Formalisierung von Kants transzendentalem Argument in Lean 4. Es werden Strukturen für gegebene Erfahrungen, notwendige Bedingungen und Brücken zwischen ihnen definiert. Eine Widerlegung eines transzendentalen Arguments wird als eine andere Bedingung vorgestellt, die das Gegebene ebenso trägt, während die behauptete Bedingung nicht besteht. Der Abschnitt über die Eindeutigkeit der euklidischen Geometrie zeigt, dass die euklidische Geometrie nicht notwendig ist, da die hyperbolische Geometrie als alternative Möglichkeit aufgezählt werden kann. Die bloße räumliche Form kann verschiedene Krümmungen tragen, und die euklidische Ebene ist nicht aus der bloßen Form des Nebeneinander zu ziehen. Die Quelle für diese Aussagen ist Riemanns Hypothesen von 1854.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) formalisiert Kants transzendentales Argument in Lean 4. Es werden Strukturen für gegebene Erfahrungen, notwendige Bedingungen und Brücken zwischen ihnen definiert. Eine Widerlegung eines transzendentalen Arguments wird als eine andere Bedingung vorgestellt, die das Gegebene ebenso trägt, während die behauptete Bedingung nicht besteht. Der Abschnitt über die Eindeutigkeit der euklidischen Geometrie zeigt, dass die euklidische Geometrie nicht notwendig ist, da die hyper",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 129.1,
+    "prompt_tokens": 3087,
+    "completion_tokens": 420,
+    "tok_per_s": 4.17
+  },
+  {
+    "i": 8,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 9. Die Ästhetik in Lean 4 (Fortsetzung)",
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit"
+    ],
+    "chars": 5975,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) behandelt die Spiegelung, die Form der Erscheinung und die Abhängigkeit von Materie, die Logik in Lean 4, die neuere Mathematik und Physik, insbesondere die nicht-euklidische Geometrie, die spezielle und allgemeine Relativitätstheorie, die thermodynamische Zeitrichtung und die Quantenmechanik. Es werden Thesen aufgestellt, die Argumente präsentiert und die Bedeutung von Formalisierungen und Anschauungen diskutiert. Kant selbst, spätere Mathematiker und die Logik werden an einigen Stellen als Gegensätze oder Ergänzungen hervorgehoben.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt enthält Thesen über die Spiegelung (9.5), die Form der Erscheinung als Paar aus Form und Materie (9.5), die Logik in Lean 4 (9.6), die nicht-euklidische Geometrie (10.1), die spezielle und allgemeine Relativitätstheorie (10.2 und 10.3), die thermodynamische Zeitrichtung (10.4) und die Quantenmechanik (10.4). Die Argumente für diese Thesen sind teils formale, teils anschauliche und teils historische. Die Formalisierungen in Lean 4 zeigen den Unterschied zwischen der ursprünglichen Logik und der modernen, aber sie entscheiden nicht darüber, ob die Formen *a priori* im Gemüth liegen oder auf Anschauung beruhen. Die neuere Mathematik und Physik widersprechen manchen Aspekten der",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 131.138,
+    "prompt_tokens": 3272,
+    "completion_tokens": 420,
+    "tok_per_s": 4.36
+  },
+  {
+    "i": 9,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5383,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) diskutiert die Begriffe von Raum und Zeit in der Mechanik, Quantenmechanik und Quantengravitation. Es werden Thesen aufgestellt, wie die Zeit in der Thermodynamik mit der Entropie verbunden ist, wie die Quantenmechanik die Vorstellung von räumlicher Trennung eingeschränkt hat und wie Vorschläge in der Quantengravitation die Raumzeit als Erscheinung betrachten. Der Text widerspricht Kant selbst, wenn er die Raum- und Zeitkonzepte der Maschinen als Ersatz für die menschliche Anschauung ansieht. Es werden Belege aus Riemanns Hypothesen über die Geometrie genannt, die die empirische Natur von Raum und Zeit betonen.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt aufstellt Thesen wie die Zeit in der Thermodynamik mit der Entropie verbunden ist (Boltzmann), die Quantenmechanik die Vorstellung von räumlicher Trennung eingeschränkt hat und wie Vorschläge in der Quantengravitation die Raumzeit als Erscheinung betrachten. Es wird argumentiert, dass die Ordnungen in künstlichen Systemen Ersatzstücke für bestimmte Zwecke sind, nicht die endliche Anschauung des Menschen. Belege aus Riemanns Hypothesen über die Geometrie werden genannt, die die empirische Natur von Raum und Zeit betonen. Kant selbst würde widersprechen, wenn er die Raum- und Zeitkonzepte der Maschinen als Ersatz für die menschliche Anschauung ansieht.\n\n### English\nThe excerpt presents",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 123.688,
+    "prompt_tokens": 3027,
+    "completion_tokens": 420,
+    "tok_per_s": 4.41
+  },
+  {
+    "i": 10,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5651,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der ai-krv diskutiert die Rolle von Erfahrung und Anschauung bei der Bestimmung von Raum und Zeit. Er referiert an Riemann, Lobatschewsky, Poincaré, Russell und Einstein. Die Thesen sind:\n- Die euklidische Bestimmtheit des Raumes ist nicht *a priori* notwendig, sondern aus Erfahrung abzuleiten (Riemann).\n- Lobatschewsky füllte den Mangel an Parallelenaxiom nicht durch einen Beweis, sondern durch eine alternative Geometrie.\n- Poincaré betrachtet geometrische Axiome als Konventionen, nicht als *a priori*-synthetische Anschauungen oder Erfahrungsthatsachen.\n- Russell hält die Metageometrie für die Zerstörung des Arguments von der Geometrie auf den Raum und hält eine Form der Äußerlichkeit für notwendig, aber nicht notwendigerweise euklidisch.\n- Einstein betont die Relativität der Gleichzeitigkeit und die Notwendigkeit einer Festsetzung für die Vergleichbarkeit von Ereignissen an verschiedenen Orten.\n</gedanken>\n\n### Deutsch\nDie Thesen des Ausschnitts aufstellen, dass die euklidische Bestimmtheit des Raumes nicht *a priori* notwendig ist, sondern aus Erfahrung abzuleiten ist (Riemann). Lobatschewsky füllte den Mangel an Parallelenaxiom nicht durch einen Beweis, sondern durch eine alternative Geometrie. Poincaré betrachtet geometrische Axiome als Konventionen, nicht als *a priori*-synthetische Anschauungen oder Erfahrungsthatsachen. Russell hält die Metageometrie für die Zerstörung des",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 128.569,
+    "prompt_tokens": 3099,
+    "completion_tokens": 420,
+    "tok_per_s": 4.3
+  },
+  {
+    "i": 11,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5957,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) behandelt die neuere Begrifflichkeit von Raum und Zeit im Kontext der Relativitätstheorie. Es werden Zitate von Minkowski, Einstein und Boltzmann genannt, die die Verbindung von Raum, Zeit und Gravitation, die Unbestimmtheit der Raumzeitmessung und die statistische Deutung des zweiten Hauptsatzes der Thermodynamik diskutieren. Die Thesen sind:\n- Die Zeit bleibt die Form, unter der ein Subject sein eigenes Nacheinander vorstellt.\n- Die Maßbestimmung der Raumzeit hängt mit dem Gravitationsfeld zusammen.\n- Die praktische Geometrie des Weltalls steht unter der Erfahrung, während die axiomatische Geometrie von der Anschauung abgelöst wird.\n- Der zweite Hauptsatz der Thermodynamik ist ein Wahrscheinlichkeitssatz.\n</gedanken>\n\n### Deutsch\nDer Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" (ai-krv) behandelt die neuere Begrifflichkeit von Raum und Zeit im Kontext der Relativitätstheorie. Es werden Zitate von Minkowski, Einstein und Boltzmann genannt, die die Verbindung von Raum, Zeit und Gravitation, die Unbestimmtheit der Raumzeitmessung und die statistische Deutung des zweiten Hauptsatzes der Thermodynamik diskutieren. Die Thesen sind:\n- Die Zeit bleibt die Form, unter der ein Subject sein eigenes Nacheinander vorstellt.\n- Die Maßbestimmung der Raumzeit hängt mit dem Gravitationsfeld zusammen.\n- Die",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 123.514,
+    "prompt_tokens": 3207,
+    "completion_tokens": 420,
+    "tok_per_s": 4.56
+  },
+  {
+    "i": 12,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5319,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Boltzmann definiert die Richtung der Zeit durch die Entropie, die sich in der Natur nur einseitig ändert. Die Zweite Analogie betrifft die Ordnung einer einzelnen Begebenheit, nicht die Richtung von Zustand zu Zustand. Planck (1914) hingegen betont, dass die Quantenhypothese die thermodynamische Wahrscheinlichkeit eines Zustandes als bestimmte ganze Zahl ansieht, was im Gegensatz zur klassischen Thermodynamik steht.\n</gedanken>\n\n### Deutsch\nBoltzmanns Definition der Zeitrichtung durch die Entropie, die sich nur einseitig ändert, unterscheidet sich von der Zweiten Analogie, die die Ordnung einer einzelnen Begebenheit betrifft, nicht die Richtung von Zustand zu Zustand. Planck (1914) hingegen betont, dass die Quantenhypothese die thermodynamische Wahrscheinlichkeit eines Zustandes als bestimmte ganze Zahl ansieht, was im Gegensatz zur klassischen Thermodynamik steht.\n\n### English\nBoltzmann's definition of time direction through entropy, which only changes one-sidedly, differs from the Second Analogy, which concerns the order of a single event, not the direction from state to state. Planck (1914) instead emphasizes that the quantum hypothesis views the thermodynamic probability of a state as a definite integer, which stands in contrast to classical thermodynamics.",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 97.89,
+    "prompt_tokens": 2907,
+    "completion_tokens": 330,
+    "tok_per_s": 4.66
+  },
+  {
+    "i": 13,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 2255,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Einstein (1905) postuliert heuristisch, dass Lichtenergie in diskontinuierlichen Quanten verteilt ist, nicht kontinuierlich im Raum. Dies widerspricht Kants Vorstellung von stetiger Raum- und Zeitstruktur, die nicht von der Energieverteilung abhängt. Die Frage nach der Quantenstruktur der Energie ist empirisch, nicht durch die Form der Anschauung entscheidbar.\n</gedanken>\n\n### Deutsch\nEinstein (1905) setzt heuristisch voraus, dass Lichtenergie in diskontinuierlichen Quanten verteilt ist, nicht kontinuierlich im Raum. Dies widerspricht Kants Vorstellung von stetiger Raum- und Zeitstruktur, die nicht von der Energieverteilung abhängt. Die Frage nach der Quantenstruktur der Energie ist empirisch, nicht durch die Form der Anschauung entscheidbar.\n\n### English\nEinstein (1905) postulates heuristically that light energy is distributed in discontinuous quanta, not continuously in space. This contradicts Kant's notion of continuous space and time structure, which does not depend on energy distribution. The question of energy quanta is empirically, not through the form of intuition, decidably.",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 68.647,
+    "prompt_tokens": 2070,
+    "completion_tokens": 295,
+    "tok_per_s": 5.31
+  },
+  {
+    "i": 14,
+    "chapter": "analytik",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Vom Gegebenen zum Gedachten",
+      "§ 2. Kategorien, allgemeine und transscendentale Logik",
+      "§ 3. Die transscendentale Deduction: 1781 und 1787"
+    ],
+    "chars": 5687,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" behandelt die transzendentale Analytik und die transzendentale Logik. Es werden die Grundlagen der Erkenntnis, die Rolle von Anschauung und Begriffen, die Kategorien und die transzendentale Deduktion diskutiert. Der Text betont die Grenzen der Logik von 1787 und die Notwendigkeit, die Rechtmäßigkeit der Anwendung von Begriffen auf Gegenstände zu klären.\n</gedanken>\n\n### Deutsch\n\nThesen:\n\n- §1: Die Ästhetik fragt nach der Vorstellung, die Analytik nach der Erkenntnis (1)\n- §2: Allgemeine Logik prüft die Form des Denkens, transzendentale Logik die a priori Beziehung von Begriffen auf Gegenstände (2)\n- §3: Die transzendentale Deduktion erklärt, wie sich Begriffe a priori auf Gegenstände beziehen können (3)\n\nArgumente:\n\n- Die künstliche Intelligenz erhält ein Gegebenes, aber das noch nicht bedeutet, daß sie es denkt (1)\n- Die Tafel der Urtheile von 1787 ist an aristotelisch-wolffischer Logik gebildet und hat Grenzen (2)\n- Die Behauptung, ein System denke nach Kategorien, weil es bestimmte Sätze bildet, wäre voreilig (2)\n- Die transzendentale Deduktion von 1781 und 1787 unterscheiden sich und der Unterschied ist zu nennen (3)\n\nFormalisierung:\n\n- Die Tafel der Urtheile kann formalisiert werden, aber die Frage nach dem Recht",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 127.264,
+    "prompt_tokens": 3259,
+    "completion_tokens": 420,
+    "tok_per_s": 4.51
+  },
+  {
+    "i": 15,
+    "chapter": "analytik",
+    "heads": [
+      "§ 3. Die transscendentale Deduction: 1781 und 1787 (Fortsetzung)",
+      "§ 4. Das „Ich denke“ und die Aufmerksamkeit",
+      "§ 5. Prüfbares Argument zur Einheit der Apperception (R5)",
+      "§ 6. Schematismus und Zeit, am Dreieck und an der Zahl"
+    ],
+    "chars": 5986,
+    "notes": "<gedanken>\nKurzer deutscher Gedankengang: Der Ausschnitt aus der \"Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz\" betrachtet die transzendentale Deduktion von 1787, die Einheit der Apperception, den Schematismus und die Zeit. Es werden die Thesen aufgestellt, dass die Aufmerksamkeit in heutigen Netzwerken keine notwendige Bedingung für die Einheit der Apperception ist, sondern nur eine Verknüpfung von Vorstellungen, während die Einheit die Bedingung für das Mannigfaltige als Vorstellung eines Subjects ist. Es wird ein prüfbares Argument für die Einheit der Apperception vorgestellt, das die Fähigkeit eines Systems zum Verstehen von langen Zusammenhängen und Widerspruchsbemerkung als Bedingung ansieht. Der Schematismus wird als die Zeitbestimmung zwischen Kategorie und Erscheinung definiert, die von Bildern zu unterscheiden ist. \n</gedanken>\n\n### Deutsch\nDie Thesen aufstellen:\n- Die B-Deduktion von 1787 beginnt bei der Einheit der Apperception und zeigt, dass diese Bedingung für die objektive Einheit des Mannigfaltigen und damit für die Erfahrung ist (§4).\n- Die Aufmerksamkeit in heutigen Netzwerken ist keine notwendige Bedingung für die Einheit der Apperception, sondern nur eine Verknüpfung von Vorstellungen, während die Einheit die Bedingung für das Mannigfaltige als Vorstellung eines Subjects ist (§4).\n- Ein prüfbares Argument für die Einheit der Apperception wird vorgestellt, das die Fähigkeit eines Systems zum Verstehen von langen Zusammenhängen und Widerspruchsbem",
+    "reasoning": "",
+    "error": null,
+    "latency_s": 128.396,
+    "prompt_tokens": 3335,
+    "completion_tokens": 420,
+    "tok_per_s": 4.48
+  },
+  {
+    "i": 16,
+    "chapter": "analytik",
+    "heads": [
+      "§ 6. Schematismus und Zeit, am Dreieck und an der Zahl (Fortsetzung)",
+      "§ 7. Hume und die Zweite Analogie",
+      "§ 8. Widerlegung des Idealismus und das Noumenon als Grenzbegriff"
+    ],
+    "chars": 5443,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.009,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 17,
+    "chapter": "analytik",
+    "heads": [
+      "§ 8. Widerlegung des Idealismus und das Noumenon als Grenzbegriff (Fortsetzung)",
+      "§ 9. Beschluß",
+      "§ 10. Die Analytik in Lean 4"
+    ],
+    "chars": 5750,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 18,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5713,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 19,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5787,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 20,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5440,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 21,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 4768,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 22,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5034,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 23,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 2510,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 24,
+    "chapter": "dialektik",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Logik des Scheins",
+      "§ 2. Paralogismen: die Ich-Rede der Maschine",
+      "§ 3. Antinomien: unbegrenzte Fortsetzung"
+    ],
+    "chars": 5385,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 25,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 3. Antinomien: unbegrenzte Fortsetzung (Fortsetzung)",
+      "§ 4. Das Ideal der reinen Vernunft und das allwissende Orakel"
+    ],
+    "chars": 5799,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 26,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 4. Das Ideal der reinen Vernunft und das allwissende Orakel (Fortsetzung)",
+      "§ 5. Keine Hinterthür zur Theologie; keine Aufhebung in die Dialektik",
+      "§ 6. Beschluß",
+      "§ 7. Die Dialektik in Lean 4"
+    ],
+    "chars": 5934,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 27,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 7. Die Dialektik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5075,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 28,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 7. Die Dialektik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5555,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 29,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 7. Die Dialektik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 2030,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 30,
+    "chapter": "methodenlehre",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Disciplin der reinen Vernunft",
+      "§ 2. Prüfung gegen die Hallucination",
+      "§ 3. Der Kanon der reinen Vernunft"
+    ],
+    "chars": 5476,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 31,
+    "chapter": "methodenlehre",
+    "heads": [
+      "§ 3. Der Kanon der reinen Vernunft (Fortsetzung)",
+      "§ 4. Die Architektonik",
+      "§ 5. Der öffentliche Gebrauch der Vernunft",
+      "§ 6. Beschluß der Kritik der künstlichen Vernunft",
+      "§ 7. Der Kanon in Lean 4"
+    ],
+    "chars": 5963,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  },
+  {
+    "i": 32,
+    "chapter": "methodenlehre",
+    "heads": [
+      "§ 7. Der Kanon in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 4551,
+    "notes": "",
+    "reasoning": "",
+    "error": "URLError: <urlopen error [Errno 111] Connection refused>",
+    "latency_s": 0.0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "tok_per_s": null
+  }
+]

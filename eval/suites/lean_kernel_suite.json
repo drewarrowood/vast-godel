@@ -1,0 +1,18 @@
+{
+  "suite": "lean_kernel_suite",
+  "title": "Lean 4 kernel suite (core Lean, no Mathlib)",
+  "description": "Self-contained Lean 4 theorem tasks. The reply must contain a ```lean block; every block is compiled by the local Lean 4 kernel. Pass = compiles with 0 errors, no sorry/sorryAx, no custom axioms, and declares at least one theorem.",
+  "grading": "local Lean 4 kernel via lean/lean_runner.py",
+  "items": [
+    {"id": "LK01", "prompt": "Write a core Lean 4 theorem (no Mathlib, no imports) proving: for all natural numbers n, n + 0 = n. Do not use simp lemmas beyond core; induction is allowed. Put only Lean code in one ```lean block."},
+    {"id": "LK02", "prompt": "Write a core Lean 4 theorem (no Mathlib) proving that addition of natural numbers is commutative: ∀ m n : Nat, m + n = n + m. One ```lean block."},
+    {"id": "LK03", "prompt": "Define in core Lean 4 a function `sumTo : Nat → Nat` with sumTo 0 = 0 and sumTo (n+1) = sumTo n + (n+1), and prove ∀ n, 2 * sumTo n = n * (n + 1). One ```lean block."},
+    {"id": "LK04", "prompt": "In core Lean 4, prove the propositional statement ∀ p q : Prop, p ∧ q → q ∧ p. One ```lean block."},
+    {"id": "LK05", "prompt": "In core Lean 4, prove ∀ p q : Prop, (¬ p ∨ ¬ q) → ¬ (p ∧ q). Do not use classical axioms if you can avoid them. One ```lean block."},
+    {"id": "LK06", "prompt": "Define in core Lean 4 an inductive list `MyList (α : Type)` with nil and cons, and a function `myLength`, and prove myLength (append xs ys) = myLength xs + myLength ys for your own append. One ```lean block."},
+    {"id": "LK07", "prompt": "In core Lean 4, prove that there is no largest natural number: ¬ ∃ m : Nat, ∀ n : Nat, n ≤ m. One ```lean block."},
+    {"id": "LK08", "prompt": "Formalise in core Lean 4: if a system is sound (every provable sentence is true) and G is true but unprovable, then the negation of G is also unprovable, provided that the negation of a sentence is true iff the sentence is not true. Use an abstract structure; do not introduce axioms. One ```lean block."},
+    {"id": "LK09", "prompt": "In core Lean 4, prove by induction that ∀ n : Nat, n ≤ n + n. One ```lean block."},
+    {"id": "LK10", "prompt": "In core Lean 4, prove De Morgan for decidable... no: prove constructively ∀ p q : Prop, ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q. One ```lean block."}
+  ]
+}
