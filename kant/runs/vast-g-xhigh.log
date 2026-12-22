@@ -1,0 +1,70 @@
+[vast-g-xhigh] notes 1/32 vorrede prompt=3072 out=2590 fr=stop 44.409s err=None
+[vast-g-xhigh] notes 4/32 aesthetik prompt=3073 out=2684 fr=stop 46.607s err=None
+[vast-g-xhigh] notes 3/32 vorrede prompt=2798 out=3006 fr=stop 52.534s err=None
+[vast-g-xhigh] notes 2/32 vorrede prompt=2857 out=3072 fr=length 54.215s err=None
+[vast-g-xhigh] notes 5/32 aesthetik prompt=3080 out=3072 fr=length 53.056s err=None
+[vast-g-xhigh] notes 6/32 aesthetik prompt=3035 out=3072 fr=length 52.989s err=None
+[vast-g-xhigh] notes 7/32 aesthetik prompt=2987 out=2906 fr=stop 50.223s err=None
+[vast-g-xhigh] notes 8/32 aesthetik prompt=3033 out=3072 fr=length 52.983s err=None
+[vast-g-xhigh] notes 11/32 aesthetik prompt=3074 out=2384 fr=stop 40.305s err=None
+[vast-g-xhigh] notes 10/32 aesthetik prompt=2908 out=2841 fr=stop 48.759s err=None
+[vast-g-xhigh] notes 12/32 aesthetik prompt=2798 out=2528 fr=stop 43.071s err=None
+[vast-g-xhigh] notes 9/32 aesthetik prompt=2827 out=3072 fr=length 54.364s err=None
+[vast-g-xhigh] notes 13/32 aesthetik prompt=2054 out=2740 fr=stop 47.283s err=None
+[vast-g-xhigh] notes 14/32 analytik prompt=3041 out=2866 fr=stop 49.67s err=None
+[vast-g-xhigh] notes 15/32 analytik prompt=3110 out=3072 fr=length 53.071s err=None
+[vast-g-xhigh] notes 16/32 analytik prompt=2930 out=3072 fr=length 53.032s err=None
+[vast-g-xhigh] notes 17/32 analytik prompt=3020 out=2777 fr=stop 48.252s err=None
+[vast-g-xhigh] notes 19/32 analytik prompt=2946 out=2612 fr=stop 44.76s err=None
+[vast-g-xhigh] notes 18/32 analytik prompt=2987 out=3072 fr=length 53.454s err=None
+[vast-g-xhigh] notes 20/32 analytik prompt=2921 out=2930 fr=stop 50.308s err=None
+[vast-g-xhigh] notes 21/32 analytik prompt=2639 out=3072 fr=length 52.572s err=None
+[vast-g-xhigh] notes 22/32 analytik prompt=2672 out=2809 fr=stop 48.285s err=None
+[vast-g-xhigh] notes 23/32 analytik prompt=2194 out=3072 fr=length 52.748s err=None
+[vast-g-xhigh] notes 24/32 dialektik prompt=2976 out=3072 fr=length 52.945s err=None
+[vast-g-xhigh] notes 25/32 dialektik prompt=2960 out=3072 fr=length 53.071s err=None
+[vast-g-xhigh] notes 26/32 dialektik prompt=3115 out=3072 fr=length 52.829s err=None
+[vast-g-xhigh] notes 27/32 dialektik prompt=2813 out=3072 fr=length 52.767s err=None
+[vast-g-xhigh] notes 28/32 dialektik prompt=2930 out=3072 fr=length 52.833s err=None
+[vast-g-xhigh] notes 29/32 dialektik prompt=2039 out=3072 fr=length 52.678s err=None
+[vast-g-xhigh] notes 30/32 methodenlehre prompt=2948 out=3072 fr=length 54.263s err=None
+[vast-g-xhigh] notes 31/32 methodenlehre prompt=3081 out=3072 fr=length 54.848s err=None
+[vast-g-xhigh] notes 32/32 methodenlehre prompt=2707 out=3072 fr=length 53.81s err=None
+[vast-g-xhigh] digest vorrede attempt 1 returned empty content; retrying
+[vast-g-xhigh] digest vorrede attempt 2 returned empty content; retrying
+[vast-g-xhigh] notes 2/32 vorrede prompt=2857 out=3966 fr=stop 68.93s err=None
+[vast-g-xhigh] notes 6/32 aesthetik prompt=3035 out=4628 fr=stop 80.623s err=None
+[vast-g-xhigh] notes 8/32 aesthetik prompt=3033 out=6564 fr=stop 114.116s err=None
+[vast-g-xhigh] notes 5/32 aesthetik prompt=3080 out=6631 fr=stop 115.689s err=None
+[vast-g-xhigh] notes 9/32 aesthetik prompt=2827 out=3480 fr=stop 60.918s err=None
+[vast-g-xhigh] notes 21/32 analytik prompt=2639 out=2385 fr=stop 40.372s err=None
+[vast-g-xhigh] notes 15/32 analytik prompt=3110 out=5568 fr=stop 96.06s err=None
+[vast-g-xhigh] notes 18/32 analytik prompt=2987 out=3643 fr=stop 62.905s err=None
+[vast-g-xhigh] notes 23/32 analytik prompt=2194 out=2954 fr=stop 51.115s err=None
+[vast-g-xhigh] notes 24/32 dialektik prompt=2976 out=4449 fr=stop 76.984s err=None
+[vast-g-xhigh] notes 16/32 analytik prompt=2930 out=8326 fr=stop 144.296s err=None
+[vast-g-xhigh] notes 26/32 dialektik prompt=3115 out=3070 fr=stop 53.915s err=None
+[vast-g-xhigh] notes 29/32 dialektik prompt=2039 out=2491 fr=stop 42.431s err=None
+[vast-g-xhigh] notes 28/32 dialektik prompt=2930 out=3617 fr=stop 62.436s err=None
+[vast-g-xhigh] notes 25/32 dialektik prompt=2960 out=8708 fr=stop 150.797s err=None
+[vast-g-xhigh] notes 27/32 dialektik prompt=2813 out=5409 fr=stop 94.096s err=None
+[vast-g-xhigh] notes 32/32 methodenlehre prompt=2707 out=2676 fr=stop 74.44s err=None
+[vast-g-xhigh] notes 30/32 methodenlehre prompt=2948 out=3592 fr=stop 91.695s err=None
+[vast-g-xhigh] notes 31/32 methodenlehre prompt=3081 out=4022 fr=stop 96.941s err=None
+[vast-g-xhigh] digest vorrede attempt 1 returned empty content; retrying
+[vast-g-xhigh] digest vorrede prompt=2732 out=7269 105.247s err=None
+[vast-g-xhigh] digest aesthetik prompt=5433 out=10832 160.146s err=None
+[vast-g-xhigh] digest analytik attempt 1 returned empty content; retrying
+[vast-g-xhigh] digest analytik prompt=5138 out=4930 71.697s err=None
+[vast-g-xhigh] digest dialektik prompt=3734 out=6058 88.507s err=None
+[vast-g-xhigh] digest methodenlehre attempt 1 returned empty content; retrying
+[vast-g-xhigh] digest methodenlehre prompt=2613 out=9893 143.841s err=None
+[vast-g-xhigh] german reaction prompt=5263 out=3621 53.672s err=None
+[vast-g-xhigh] translation prompt=2330 out=8902 129.775s err=None
+{
+  "label": "vast-g-xhigh",
+  "chunks": 32,
+  "wall_clock_s": 1789.5,
+  "german_chars": 8567,
+  "english_chars": 8308
+}

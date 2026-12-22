@@ -17,6 +17,7 @@ import re
 import statistics
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -149,22 +150,26 @@ def run(args) -> dict:
         "started_at_local": time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(started)),
         "system_prompt_sha256": __import__("hashlib").sha256(system.encode()).hexdigest(),
         "lean_version": lean_runner.lean_version(),
+        "extra": json.loads(args.extra) if args.extra else None,
+        "max_tokens": args.max_tokens,
         "suites": {},
     }
+    extra_dict = json.loads(args.extra) if args.extra else None
+    workers = max(1, int(getattr(args, "workers", 1) or 1))
     for sname in suites:
         suite = load_suite(sname)
-        items_out = []
-        for item in suite["items"]:
-            if args.limit and len(items_out) >= args.limit:
-                break
+        suite_items = suite["items"][:args.limit] if args.limit else suite["items"]
+
+        def _eval_one(item):
             if args.mock_baseline:
                 resp = {"content": mock_responder(sname, item), "reasoning": "", "error": None,
-                        "latency_s": 0.0, "ttft_s": None, "completion_tokens": None, "tok_per_s": None}
+                        "latency_s": 0.0, "ttft_s": None, "completion_tokens": None, "tok_per_s": None,
+                        "finish_reason": "stop"}
             else:
                 msgs = [{"role": "system", "content": system}, {"role": "user", "content": item["prompt"]}]
                 resp = model_client.chat(args.base_url, args.model, msgs, max_tokens=args.max_tokens,
                                          temperature=args.temperature, timeout=args.timeout,
-                                         extra=json.loads(args.extra) if args.extra else None)
+                                         extra=extra_dict)
             content = _norm_gedanken(resp.get("content") or "", resp.get("reasoning") or "")
             if resp.get("error"):
                 grade = {"passed": False, "score": 0.0, "error": resp["error"]}
@@ -179,14 +184,26 @@ def run(args) -> dict:
             else:
                 grade = grade_voice(item, content, auditor, suite.get("mysticism_patterns", []))
             rec = {"id": item["id"], "prompt": item["prompt"], "response": content,
+                   "reasoning": resp.get("reasoning") or "",
+                   "finish_reason": resp.get("finish_reason"),
                    "error": resp.get("error"), "latency_s": resp.get("latency_s"),
                    "ttft_s": resp.get("ttft_s"), "completion_tokens": resp.get("completion_tokens"),
                    "prompt_tokens": resp.get("prompt_tokens"), "tok_per_s": resp.get("tok_per_s"),
                    "grade": grade}
-            items_out.append(rec)
             print(f"[{args.label}] {sname} {item['id']}: {'PASS' if grade.get('passed') else 'FAIL'} "
-                  f"score={grade.get('score')} latency={resp.get('latency_s')}s"
+                  f"score={grade.get('score')} tok={resp.get('completion_tokens')} fr={resp.get('finish_reason')} latency={resp.get('latency_s')}s"
                   + (f" ERROR {resp['error']}" if resp.get("error") else ""), flush=True)
+            return rec
+
+        if workers == 1 or args.mock_baseline:
+            items_out = [_eval_one(it) for it in suite_items]
+        else:
+            results_map = {}
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = {ex.submit(_eval_one, it): idx for idx, it in enumerate(suite_items)}
+                for fut in as_completed(futs):
+                    results_map[futs[fut]] = fut.result()
+            items_out = [results_map[i] for i in range(len(suite_items))]
         out["suites"][sname] = summarize_suite(sname, items_out)
     out["wall_clock_s"] = round(time.time() - started, 2)
     out["overall"] = overall(out["suites"])
@@ -256,6 +273,7 @@ def main():
     ap.add_argument("--lean-timeout", type=float, default=90.0)
     ap.add_argument("--limit", type=int, default=0, help="max items per suite (0 = all)")
     ap.add_argument("--extra", default="", help="extra JSON merged into the request body, e.g. '{\"lora\":[{\"id\":0,\"scale\":0}]}'")
+    ap.add_argument("--workers", type=int, default=1, help="concurrent request workers (match llama-server -np)")
     ap.add_argument("--mock-baseline", action="store_true", help="pipeline test with canned replies (marked is_mock)")
     args = ap.parse_args()
     res = run(args)

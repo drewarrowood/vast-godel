@@ -23,6 +23,7 @@ import json
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -177,6 +178,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=1800)
     ap.add_argument("--system", default=str(ROOT / "rules" / "system_prompt.md"))
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--translate-tokens", type=int, default=0)
     args = ap.parse_args()
     extra = json.loads(args.extra) if args.extra else None
     out = Path(args.out)
@@ -192,25 +195,42 @@ def main():
     done = {x["i"] for x in notes if not x.get("error")}
     notes = [x for x in notes if x["i"] in done]
     t_start = time.time()
-    for c in chunks:
-        if c["i"] in done:
-            continue
+    workers = max(1, int(args.workers or 1))
+    todo_chunks = [c for c in chunks if c["i"] not in done]
+
+    def _run_chunk(c):
         user = NOTES_INSTR.format(i=c["i"], n=n, chap=c["chapter"], heads="; ".join(c["heads"]),
                                   words=args.notes_words, text=c["text"])
         r = call(args, system, user, args.notes_tokens, extra)
         rec = {"i": c["i"], "chapter": c["chapter"], "heads": c["heads"], "chars": len(c["text"]),
                "notes": (r.get("content") or "").strip(), "reasoning": r.get("reasoning") or "",
+               "finish_reason": r.get("finish_reason"),
                "error": r.get("error"), "latency_s": r.get("latency_s"), "prompt_tokens": r.get("prompt_tokens"),
                "completion_tokens": r.get("completion_tokens"), "tok_per_s": r.get("tok_per_s")}
-        if rec["error"] and not rec["notes"]:
-            # endpoint unreachable or failed: stop instead of writing empty notes over the checkpoint
-            print(f"[{args.label}] stopping at chunk {c['i']}/{n}: {rec['error']}", flush=True)
-            sys.exit(3)
-        notes = [x for x in notes if x["i"] != c["i"]] + [rec]
-        notes.sort(key=lambda x: x["i"])
-        notes_path.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"[{args.label}] notes {c['i']}/{n} {c['chapter']} prompt={r.get('prompt_tokens')} "
-              f"out={r.get('completion_tokens')} {r.get('latency_s')}s err={r.get('error')}", flush=True)
+              f"out={r.get('completion_tokens')} fr={r.get('finish_reason')} {r.get('latency_s')}s err={r.get('error')}", flush=True)
+        return rec
+
+    if workers == 1:
+        for c in todo_chunks:
+            rec = _run_chunk(c)
+            if rec["error"] and not rec["notes"]:
+                print(f"[{args.label}] stopping at chunk {c['i']}/{n}: {rec['error']}", flush=True)
+                sys.exit(3)
+            notes = [x for x in notes if x["i"] != c["i"]] + [rec]
+            notes.sort(key=lambda x: x["i"])
+            notes_path.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = [ex.submit(_run_chunk, c) for c in todo_chunks]
+            for fut in as_completed(futs):
+                rec = fut.result()
+                if rec["error"] and not rec["notes"]:
+                    print(f"[{args.label}] chunk {rec['i']}/{n} failed: {rec['error']}", flush=True)
+                    sys.exit(3)
+                notes = [x for x in notes if x["i"] != rec["i"]] + [rec]
+                notes.sort(key=lambda x: x["i"])
+                notes_path.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     notes_text = "\n\n".join(f"[{x['i']}/{n}] {x['chapter']} — {'; '.join(x['heads'])}\n{german_part(x['notes'])}" for x in notes)
     (out / "notes.md").write_text(notes_text + "\n", encoding="utf-8")
@@ -287,8 +307,8 @@ def main():
         "chunks": n, "chunk_chars": args.chunk_chars,
         "notes_errors": sum(1 for x in notes if x.get("error")),
         "digest_calls": {k: {kk: vv for kk, vv in v.items() if kk != "raw"} for k, v in digest_calls.items()},
-        "german_reaction": {k: rr.get(k) for k in ("latency_s", "prompt_tokens", "completion_tokens", "tok_per_s", "error")},
-        "translation": {k: tr.get(k) for k in ("latency_s", "prompt_tokens", "completion_tokens", "tok_per_s", "error")},
+        "german_reaction": {k: rr.get(k) for k in ("latency_s", "prompt_tokens", "completion_tokens", "tok_per_s", "finish_reason", "error")},
+        "translation": {k: tr.get(k) for k in ("latency_s", "prompt_tokens", "completion_tokens", "tok_per_s", "finish_reason", "error")},
         "translation_reasoning": tr.get("reasoning") or "",
         "reaction_reasoning": rr.get("reasoning") or "",
         "lean_version": lean_runner.lean_version(),

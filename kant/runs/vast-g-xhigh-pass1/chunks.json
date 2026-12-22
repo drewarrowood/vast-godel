@@ -1,0 +1,331 @@
+[
+  {
+    "i": 1,
+    "chapter": "vorrede",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Lage der künstlichen Vernunft und der Gerichtshof der Kritik",
+      "§ 2. *Quid facti* und *quid iuris*",
+      "§ 3. Vom Dogmatism — dem technischen wie dem schulmäßigen",
+      "§ 4. Die copernicanische Umänderung der Denkart — was sich übertragen läßt und was bricht"
+    ],
+    "chars": 5747,
+    "sha256": "9490f12a6b96a4cc3a9edb3b7fe806bb832a5dc27a57021023b80317afcdeede"
+  },
+  {
+    "i": 2,
+    "chapter": "vorrede",
+    "heads": [
+      "§ 4. Die copernicanische Umänderung der Denkart — was sich übertragen läßt und was bricht (Fortsetzung)",
+      "§ 5. Die Grenze des Wissens und die Abwehr jeder technischen Theologie",
+      "§ 6. Plan der vier Haupttheile und prüfbare Grundbehauptung"
+    ],
+    "chars": 5367,
+    "sha256": "9f1dcfc37511eed8a471c49ab4498cb3b5e52b9de969b7bba97019c8ef07ddf5"
+  },
+  {
+    "i": 3,
+    "chapter": "vorrede",
+    "heads": [
+      "§ 6. Plan der vier Haupttheile und prüfbare Grundbehauptung (Fortsetzung)",
+      "§ 7. Formalisirung in Lean 4 und neuere Begriffe von Raum und Zeit"
+    ],
+    "chars": 4556,
+    "sha256": "71a714654233dc9806a4619d0ff5f3d651e4d1634eb541b111e781ebc8028005"
+  },
+  {
+    "i": 4,
+    "chapter": "aesthetik",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Frage der Ästhetik und die Eingabe der Maschine",
+      "§ 2. Endliche Anschauung",
+      "§ 3. Token, Sensoren und der Verdacht leerer Gedanken"
+    ],
+    "chars": 5902,
+    "sha256": "1ce557d6fa9321023e19def9eb936c20e5ae4f63305d5d246583acd714e33176"
+  },
+  {
+    "i": 5,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 3. Token, Sensoren und der Verdacht leerer Gedanken (Fortsetzung)",
+      "§ 4. Raum: metaphysische und transscendentale Erörterung",
+      "§ 5. Newtons absoluter Raum, die Wendung von 1768 und die nichteuklidische Geometrie"
+    ],
+    "chars": 5719,
+    "sha256": "4ff0d3a4b69474ec5922316a263575748e8400ba68edb7838e44ed395f499d1c"
+  },
+  {
+    "i": 6,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 5. Newtons absoluter Raum, die Wendung von 1768 und die nichteuklidische Geometrie (Fortsetzung)",
+      "§ 6. Zeit und die Folge der Zeichen",
+      "§ 7. Ein prüfbares transscendentales Argument (R5)",
+      "§ 8. Beschluß",
+      "§ 9. Die Ästhetik in Lean 4"
+    ],
+    "chars": 5924,
+    "sha256": "1ee9441a2d10e82d9f034846cd0b5729d81a37d1b9537173937aeb14f7114cb0"
+  },
+  {
+    "i": 7,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 9. Die Ästhetik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5527,
+    "sha256": "a6c02c0247622aea5ff1407750996d867b8e95461edbc4707d8f2c52d3ec12ff"
+  },
+  {
+    "i": 8,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 9. Die Ästhetik in Lean 4 (Fortsetzung)",
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit"
+    ],
+    "chars": 5975,
+    "sha256": "8f8f4a68d62c5c201bdcbe24189ba8803c9c993726dd24ae80e1645e85afea9a"
+  },
+  {
+    "i": 9,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5383,
+    "sha256": "de2d355b441140ac66a95a21be0d68fc1c847cf67eff5bfa0d8ecc37fd2d6aaa"
+  },
+  {
+    "i": 10,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5651,
+    "sha256": "a1926b9762b9e20a0227e4b025c0c514032392e13572c79f667cc08592514ff5"
+  },
+  {
+    "i": 11,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5957,
+    "sha256": "fd7b0a90610af207035c86c92536d2ac0ca5983dd542f27f6bec7cb5d513e9f5"
+  },
+  {
+    "i": 12,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 5319,
+    "sha256": "12813eb485a41da0b08a3bbd7c6ae48d5d51263ff23d49fd7b5f6b3f7c36b0d0"
+  },
+  {
+    "i": 13,
+    "chapter": "aesthetik",
+    "heads": [
+      "§ 10. Anmerkung über neuere Begriffe von Raum und Zeit (Fortsetzung)"
+    ],
+    "chars": 2255,
+    "sha256": "63d02a986f5f00583222d2707c1f02e514e7e83365f043fe66cf8dd06fbfac33"
+  },
+  {
+    "i": 14,
+    "chapter": "analytik",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Vom Gegebenen zum Gedachten",
+      "§ 2. Kategorien, allgemeine und transscendentale Logik",
+      "§ 3. Die transscendentale Deduction: 1781 und 1787"
+    ],
+    "chars": 5687,
+    "sha256": "dbfef987aa3dc81bb291773b9d500a3b710ab78525f1aa95e535d833e887a3de"
+  },
+  {
+    "i": 15,
+    "chapter": "analytik",
+    "heads": [
+      "§ 3. Die transscendentale Deduction: 1781 und 1787 (Fortsetzung)",
+      "§ 4. Das „Ich denke“ und die Aufmerksamkeit",
+      "§ 5. Prüfbares Argument zur Einheit der Apperception (R5)",
+      "§ 6. Schematismus und Zeit, am Dreieck und an der Zahl"
+    ],
+    "chars": 5986,
+    "sha256": "ba35ab9d2ddab72f2852d1f907ea74604e2e143bf5dabaa349d4e9bae3928e21"
+  },
+  {
+    "i": 16,
+    "chapter": "analytik",
+    "heads": [
+      "§ 6. Schematismus und Zeit, am Dreieck und an der Zahl (Fortsetzung)",
+      "§ 7. Hume und die Zweite Analogie",
+      "§ 8. Widerlegung des Idealismus und das Noumenon als Grenzbegriff"
+    ],
+    "chars": 5443,
+    "sha256": "598756e717ca9db690d2cb783b0c5b0ce7517f9cf018ebbe0cd1c42b01a1ffb1"
+  },
+  {
+    "i": 17,
+    "chapter": "analytik",
+    "heads": [
+      "§ 8. Widerlegung des Idealismus und das Noumenon als Grenzbegriff (Fortsetzung)",
+      "§ 9. Beschluß",
+      "§ 10. Die Analytik in Lean 4"
+    ],
+    "chars": 5750,
+    "sha256": "ee6fc36045adb6f655d28c8597735bb60897b107e1b4c359724a60e59c335964"
+  },
+  {
+    "i": 18,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5713,
+    "sha256": "79e4382b80c38469627d6744b209459b44ff116ac80544c0e8555eb5da6ec142"
+  },
+  {
+    "i": 19,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5787,
+    "sha256": "4393a25e9811510996362cedeb0de6f8a44d810a0a9be7ee52b4b1e1ae5ff138"
+  },
+  {
+    "i": 20,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5440,
+    "sha256": "dc569f55470c908e6532ae6ab8300375b61140d0d24010273e89e784c39f7d68"
+  },
+  {
+    "i": 21,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 4768,
+    "sha256": "073f39c727c7c861c0ee0e111b5e3c319e1e2390a3b222a54059ef10d21e5a80"
+  },
+  {
+    "i": 22,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5034,
+    "sha256": "e09741d1fa6eb7cc89780461444c17b59a6c0c5fc2b6be5312fa3efb63b7c58e"
+  },
+  {
+    "i": 23,
+    "chapter": "analytik",
+    "heads": [
+      "§ 10. Die Analytik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 2510,
+    "sha256": "87f557ec2bb983e0d152798ce38848f8445d7acd834002520f5787a4b15236f5"
+  },
+  {
+    "i": 24,
+    "chapter": "dialektik",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Logik des Scheins",
+      "§ 2. Paralogismen: die Ich-Rede der Maschine",
+      "§ 3. Antinomien: unbegrenzte Fortsetzung"
+    ],
+    "chars": 5385,
+    "sha256": "f5c13009d08af3a67ae59182a5586530631414f04fb134db594e1cb08dfa9d27"
+  },
+  {
+    "i": 25,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 3. Antinomien: unbegrenzte Fortsetzung (Fortsetzung)",
+      "§ 4. Das Ideal der reinen Vernunft und das allwissende Orakel"
+    ],
+    "chars": 5799,
+    "sha256": "12e0d7dc287a2dbe2e61a9c4ddc688da31f1f5ee27abb394476d0a6ad708c915"
+  },
+  {
+    "i": 26,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 4. Das Ideal der reinen Vernunft und das allwissende Orakel (Fortsetzung)",
+      "§ 5. Keine Hinterthür zur Theologie; keine Aufhebung in die Dialektik",
+      "§ 6. Beschluß",
+      "§ 7. Die Dialektik in Lean 4"
+    ],
+    "chars": 5934,
+    "sha256": "fc669949e3350abb81182431f483f22540f7153deeb0ccfd0e2b06890f49a52b"
+  },
+  {
+    "i": 27,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 7. Die Dialektik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5075,
+    "sha256": "d8814210a0e77363811c4d6163b74767a7d7f04517067180963169662623a959"
+  },
+  {
+    "i": 28,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 7. Die Dialektik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 5555,
+    "sha256": "ce6a77b7c34166513e25a1db75e3c1d77e2e15fdd10a9ad1be3cb22346e2a38d"
+  },
+  {
+    "i": 29,
+    "chapter": "dialektik",
+    "heads": [
+      "§ 7. Die Dialektik in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 2030,
+    "sha256": "6a4fc2deb6111f1130f5718f342ad0a8a92606bfcec5c17f44bdbee63ba241c3"
+  },
+  {
+    "i": 30,
+    "chapter": "methodenlehre",
+    "heads": [
+      "(Kapitelanfang)",
+      "§ 1. Die Disciplin der reinen Vernunft",
+      "§ 2. Prüfung gegen die Hallucination",
+      "§ 3. Der Kanon der reinen Vernunft"
+    ],
+    "chars": 5476,
+    "sha256": "65f03632719fe95cb7fdced835f616506f069db54a0e267413321b404e0e59f0"
+  },
+  {
+    "i": 31,
+    "chapter": "methodenlehre",
+    "heads": [
+      "§ 3. Der Kanon der reinen Vernunft (Fortsetzung)",
+      "§ 4. Die Architektonik",
+      "§ 5. Der öffentliche Gebrauch der Vernunft",
+      "§ 6. Beschluß der Kritik der künstlichen Vernunft",
+      "§ 7. Der Kanon in Lean 4"
+    ],
+    "chars": 5963,
+    "sha256": "a85cb286279a03c39b05c3acc8933b014473b2debbc8e4271417132f6ba8cb8c"
+  },
+  {
+    "i": 32,
+    "chapter": "methodenlehre",
+    "heads": [
+      "§ 7. Der Kanon in Lean 4 (Fortsetzung)"
+    ],
+    "chars": 4551,
+    "sha256": "5e645af453cbde44a2a4dc3ac1558255363e8516eba9b2250e25e8243271d896"
+  }
+]

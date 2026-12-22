@@ -385,7 +385,7 @@
     let h = await getJSON(["/api/eval/history"]);
     if (!h) {
       const runs = [];
-      for (const [f, label] of [["../eval/results/vast_g_eval.json", "vast-g"], ["../eval/results/local_g_eval.json", "local-g"]]) {
+      for (const [f, label] of [["../eval/results/vast_g_eval.json", "vast-g (low)"], ["../eval/results/vast_g_xhigh_eval.json", "vast-g (xhigh)"], ["../eval/results/local_g_eval.json", "local-g"]]) {
         const d = await getJSON([f]);
         if (d && d.suites) runs.push({ file: f, label: d.label || label, model: d.model, started_at_local: d.started_at_local, is_mock: d.is_mock, overall: d.overall,
           suites: Object.fromEntries(Object.entries(d.suites).map(([k, v]) => [k, { pass_rate: v.pass_rate, mean_score: v.mean_score }])) });
@@ -429,7 +429,37 @@
     if (!local) local = await fetch("../kant/local-g.md").then((r) => r.ok ? r.text() : null).catch(() => null);
     if (!vast && !local) { box.textContent = "No Kant reactions recorded yet."; return; }
     box.classList.remove("muted");
-    box.innerHTML = `<div class="col"><b>Vast G</b> · <a href="../kant/vast-g.html">page</a>\n\n${esc(vast || "—")}</div><div class="col"><b>Local G</b> · <a href="../kant/local-g.html">page</a>\n\n${esc(local || "—")}</div>`;
+    const xhigh = (k && k["vast-g-xhigh"]) || await fetch("../kant/vast-g-xhigh.md").then((r) => r.ok ? r.text() : null).catch(() => null);
+    box.innerHTML = `<div class="col"><b>Vast G (low)</b> · <a href="../kant/vast-g.html">page</a>\n\n${esc(vast || "—")}</div><div class="col"><b>Vast G (xhigh)</b> · <a href="../kant/vast-g-xhigh.html">page</a>\n\n${esc(xhigh || "—")}</div><div class="col"><b>Local G</b> · <a href="../kant/local-g.html">page</a>\n\n${esc(local || "—")}</div>`;
+  }
+
+
+  // ------------------------------------------------------------------ three-way
+  async function loadThreeWay() {
+    const box = $("#threeWay"); if (!box) return;
+    const c = await getJSON(["../eval/results/comparison_3way.json"]);
+    if (!c || !c.runs) { box.textContent = "No three-way comparison recorded."; return; }
+    const names = [["local_g", "Local G"], ["vast_g_low", "Vast G (low)"], ["vast_g_xhigh", "Vast G (xhigh)"]];
+    const suites = Object.keys(c.runs.local_g.suites);
+    let h = "<table><thead><tr><th>suite</th>" + names.map((n) => `<th>${n[1]}</th>`).join("") + "</tr></thead><tbody>";
+    suites.forEach((s) => { h += `<tr><td>${esc(SUITE_SHORT[s] || s)}</td>` + names.map(([k]) => { const v = c.runs[k].suites[s]; return `<td>${v.passed}/${v.n} (${fmt(v.pass_rate, 4)})</td>`; }).join("") + "</tr>"; });
+    h += "<tr><td><b>total</b></td>" + names.map(([k]) => { const o = c.runs[k].overall; return `<td><b>${o.passed}/${o.items}</b>, macro ${fmt(o.macro_pass_rate, 4)}</td>`; }).join("") + "</tr>";
+    h += "<tr><td>mean &lt;gedanken&gt; chars</td>" + names.map(([k]) => `<td>${c.runs[k].gedanken_chars_mean}</td>`).join("") + "</tr>";
+    h += "<tr><td>mean reasoning chars (server)</td>" + names.map(([k]) => `<td>${c.runs[k].reasoning_field_chars_mean ?? "not recorded"}</td>`).join("") + "</tr>";
+    h += "<tr><td>mean completion tokens</td>" + names.map(([k]) => `<td>${c.runs[k].completion_tokens_mean}</td>`).join("") + "</tr></tbody></table>";
+    const P = c.paired;
+    h += `<p>Paired by score — xhigh vs low: xhigh ${P.xhigh_vs_low.total.a_wins}, low ${P.xhigh_vs_low.total.b_wins}, ties ${P.xhigh_vs_low.total.ties}, p = ${P.xhigh_vs_low.total.sign_test_p}. ` +
+      `xhigh vs Local G: xhigh ${P.xhigh_vs_local.total.a_wins}, Local G ${P.xhigh_vs_local.total.b_wins}, ties ${P.xhigh_vs_local.total.ties}, p = ${P.xhigh_vs_local.total.sign_test_p}.</p>`;
+    const F = c.flips_xhigh_vs_low;
+    h += `<p>xhigh vs low — passed where low failed: ${esc(F.pass_gained.join(", "))}; failed where low passed: ${esc(F.pass_lost.join(", "))}.</p>`;
+    h += "<details><summary>Probe table (scores)</summary><table><thead><tr><th>suite</th><th>probe</th><th>Local G</th><th>Vast G (low)</th><th>Vast G (xhigh)</th><th>xhigh finish</th><th>replies</th></tr></thead><tbody>";
+    c.probes.forEach((p) => {
+      h += `<tr><td>${esc(SUITE_SHORT[p.suite] || p.suite)}</td><td title="${esc(p.prompt)}">${esc(p.id)}</td><td>${fmt(p.local_g_score, 2)}</td><td>${fmt(p.vast_g_low_score, 2)}</td><td>${fmt(p.vast_g_xhigh_score, 2)}</td><td>${esc(p.vast_g_xhigh_finish_reason || "")}</td>` +
+        `<td><details><summary>show</summary><b>prompt</b><pre>${esc(p.prompt)}</pre><b>Vast G (low)</b><pre>${esc(p.vast_g_low_response || "")}</pre><b>Vast G (xhigh)</b><pre>${esc(p.vast_g_xhigh_response || "")}</pre><b>Local G</b><pre>${esc(p.local_g_response || "")}</pre></details></td></tr>`;
+    });
+    h += "</tbody></table></details><p class='muted'>" + esc(c.note || "") + "</p>";
+    box.classList.remove("muted");
+    box.innerHTML = h;
   }
 
   // ------------------------------------------------------------------ init
@@ -438,6 +468,6 @@
     $("#demoLeanBtn").onclick = verifyExample;
     document.querySelectorAll(".chip-btn").forEach((b) => { b.onclick = () => { $("#chatInput").value = b.dataset.q; }; });
     loadState().then(() => { drawLattice(null); drawDepGraph(null); });
-    loadComparison(); loadHistory(); loadKant();
+    loadComparison(); loadHistory(); loadKant(); loadThreeWay();
   });
 })();

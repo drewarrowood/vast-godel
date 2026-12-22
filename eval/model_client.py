@@ -43,6 +43,7 @@ def chat(base_url: str, model: str, messages: list[dict], max_tokens: int = 1024
     content, reasoning = [], []
     usage = {}
     timings = {}
+    finish_reason = None
     try:
         with _post(url, body, timeout, api_key) as r:
             for raw in r:
@@ -61,6 +62,8 @@ def chat(base_url: str, model: str, messages: list[dict], max_tokens: int = 1024
                 if ev.get("timings"):
                     timings = ev["timings"]
                 for ch in ev.get("choices", []) or []:
+                    if ch.get("finish_reason"):
+                        finish_reason = ch.get("finish_reason")
                     delta = ch.get("delta") or {}
                     piece = delta.get("content") or ""
                     rpiece = delta.get("reasoning_content") or ""
@@ -98,6 +101,7 @@ def chat(base_url: str, model: str, messages: list[dict], max_tokens: int = 1024
         "prompt_tokens": usage.get("prompt_tokens") or timings.get("prompt_n"),
         "completion_tokens": completion_tokens,
         "tok_per_s": tok_s,
+        "finish_reason": finish_reason,
         "usage": usage,
     }
 
@@ -116,10 +120,12 @@ def chat_nostream(base_url, model, messages, max_tokens=1024, temperature=0.2, t
         return {"content": "", "reasoning": "", "error": f"{type(e).__name__}: {e}",
                 "latency_s": round(time.time() - t0, 3), "ttft_s": None, "usage": {}}
     latency = time.time() - t0
-    msg = (d.get("choices") or [{}])[0].get("message", {})
+    choice0 = (d.get("choices") or [{}])[0]
+    msg = choice0.get("message", {})
+    finish_reason = choice0.get("finish_reason")
     usage = d.get("usage") or {}
     ct = usage.get("completion_tokens")
     return {"content": msg.get("content") or "", "reasoning": msg.get("reasoning_content") or "",
             "error": None, "latency_s": round(latency, 3), "ttft_s": None,
             "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": ct,
-            "tok_per_s": round(ct / latency, 2) if ct and latency > 0 else None, "usage": usage}
+            "tok_per_s": round(ct / latency, 2) if ct and latency > 0 else None, "finish_reason": finish_reason, "usage": usage}
