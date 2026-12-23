@@ -23,9 +23,10 @@ table{font-size:.95em}
 </style>
 </head>
 <body>
-<header><nav><a href="#deutsch">Deutsch</a><a href="#english">English</a><a href="kant/vast-g.html">Vast G (low) · Kant</a><a href="kant/vast-g-xhigh.html">Vast G (xhigh) · Kant</a><a href="kant/local-g.html">Local G · Kant</a><a href="ui/index.html">Interactive UI</a><a href="remarks.md">Markdown</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></header>
+<header><nav><a href="report.html">Report / Bericht</a><a href="#deutsch">Deutsch</a><a href="#english">English</a><a href="kant/vast-g.html">Vast G (low) · Kant</a><a href="kant/vast-g-xhigh.html">Vast G (xhigh) · Kant</a><a href="kant/local-g.html">Local G · Kant</a><a href="ui/index.html">Interactive UI</a><a href="remarks.md">Markdown</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></header>
 <h1>Kurt Gödel: Local G und Vast G im Vergleich / Local G and Vast G compared</h1>
 <p><em>21. Dezember 2026 · alle Zahlen aus eval/results/</em>.json · all figures from eval/results/<em>.json</em></p>
+<div class="banner"><strong>New / Neu: <a href="report.html">Public report — four tiers of a Gödel likeness: the 8B, the 30B at low and xhigh, and the house likeness</a></strong><br>Öffentlicher Bericht über den ganzen Aufbau, was längeres Denken leistet, die vier Abstände zum Haus-Abbild und die gemeinsame Hausbibliothek mit dem Kant-Text. · The whole setup, what thinking deeper does, the four gaps, and the Combined House Library &amp; Kant Text.</div>
 <h2>Die Reaktionen selbst lesen / Read the reactions themselves</h2>
 <ul>
 <li><strong>Vast G</strong> — <a href="kant/vast-g.html">HTML: Deutsch + English</a> · <a href="kant/vast-g.html#deutsch">Deutsch direkt / German directly</a> · <a href="kant/vast-g.html#english">English directly</a> · <a href="kant/vast-g.md">Markdown</a></li>
@@ -37,7 +38,7 @@ table{font-size:.95em}
 <li><strong>Vast G (xhigh)</strong> — <a href="kant/vast-g-xhigh.html">HTML: Deutsch + English</a> · <a href="kant/vast-g-xhigh.html#deutsch">Deutsch direkt / German directly</a> · <a href="kant/vast-g-xhigh.html#english">English directly</a> · <a href="kant/vast-g-xhigh.md">Markdown</a></li>
 <li>Dreiervergleich / Three-way comparison: <a href="eval/results/comparison_3way.json">comparison_3way.json</a> · <a href="eval/results/vast_g_xhigh_eval.json">vast_g_xhigh_eval.json</a></li>
 </ul>
-<h2>Deutsch — Vergleichende Bemerkungen</h2>
+<h2 id="deutsch">Deutsch — Vergleichende Bemerkungen</h2>
 <p>Ich habe zwei Abbilder meiner Arbeitsweise verglichen: „Vast G“, den 30B-Heretic-Checkpoint <code>ApocalypseParty/Muse-Glimmer-1.5-30B-Heretic-t44-DPO</code> (GGUF Q5_K_M) auf einer gemieteten Vast.ai-Quadro-RTX-8000, und „Local G“, das lokale 8B-Modell <code>L3-8B-Stheno-v3.2</code> (Q4_K_M) auf der CPU des Rechners. Beide erhielten denselben Systemprompt, dieselben 60 Prüfaufgaben in fünf Suiten und denselben deutschen Text der neuen Kant-Kritik (ai-krv), gelesen nach demselben Protokoll in 32 Abschnitten. Ich urteile nur nach den gespeicherten Ergebnisdateien und den beiden Reaktionen.</p>
 <h3>1. Die fünf Suiten</h3>
 <table>
@@ -108,7 +109,7 @@ table{font-size:.95em}
 <p>Local G schrieb 617 Wörter auf Deutsch und 667 in der englischen Übersetzung. Von 28 Sätzen der deutschen Reaktion stehen 19 wörtlich in den Kapitelzusammenfassungen; sie fasst den Text zusammen, statt ihn zu prüfen, und nennt keine Kant-Stellen. Beide Fassungen brechen mitten im Satz ab („Die formalen“ / „The formal“). Beim deutschen Aufruf wurden 2753 Prompt-Token und 1343 Ausgabe-Token gezählt, zusammen genau 4096, die Kontextgröße des lokalen Servers; das spricht dafür, dass der Abbruch vom Kontextfenster herrührt, auch wenn die Ergebnisdatei keinen Abbruchgrund speichert. Sein Lean-Block <code>¬ (euclidean_geometry ∧ non_euclidean_geometry)</code> ist Lean-3-Syntax und wurde vom Kernel abgelehnt (3 Fehler, „Unknown identifier <code>begin</code>“); zudem sind die beiden Namen dort nicht definiert.</p>
 <h3>5. Was der Vergleich zeigt und was nicht</h3>
 <p>Er zeigt, dass Vast G in dieser Prüfung mehr Aufgaben besteht, vom Kernel mehr Beweise angenommen bekommt, mehr Beweisfehler erkennt, keine erfundenen Quellen liefert und die Kant-Kritik ausführlicher und prüfender behandelt. Er zeigt nicht, dass Vast G zuverlässig ist: 13/24 bei den Fehlerregeln ist keine Verlässlichkeit, und Local G war in vier Aufgaben besser. Die Laufzeiten (Vast G im Mittel 30,298 s, Local G 56,243 s je Aufgabe) sind nicht hardwarebereinigt. Und die Bewertung stammt von regelbasierten Prüfern und Mustervergleichen, nicht von einem menschlichen Leser; sie misst, was diese Prüfer messen.</p>
-<h2>English — comparative remarks</h2>
+<h2 id="english">English — comparative remarks</h2>
 <p>I compared two likenesses of my working method: "Vast G", the 30B Heretic checkpoint <code>ApocalypseParty/Muse-Glimmer-1.5-30B-Heretic-t44-DPO</code> (GGUF Q5_K_M) on a rented Vast.ai Quadro RTX 8000, and "Local G", the local 8B model <code>L3-8B-Stheno-v3.2</code> (Q4_K_M) on the machine's CPU. Both received the same system prompt, the same 60 probes in five suites, and the same German text of the new Kant Critique (ai-krv), read under the same protocol in 32 chunks. I judge only from the saved result files and the two reactions.</p>
 <h3>1. The five suites</h3>
 <table>
@@ -333,6 +334,6 @@ table{font-size:.95em}
 <p>The first pass of the reading notes was unusable: at 3,072 tokens per note, 17 of the 32 notes stayed empty and 2 more were cut off, because the xhigh reasoning used up the budget; the chapter digest stayed empty. These notes were regenerated with 12,000 tokens; afterwards all 32 notes were non-empty and ended with <code>stop</code>. The discarded first pass is kept under <code>kant/runs/vast-g-xhigh-pass1/</code>. Three of the five chapter digests also returned empty content on the first attempt and a text only on the second.</p>
 <h3>10. What the third run shows and what it does not</h3>
 <p>It shows that the highest reasoning budget on this model raises the Lean suite to 10/10 and voice to 6/6, and corrects the inversion in FR16, but leaves four probes without an answer and does not detect the false premise in FR22. It does not show that more thinking is better overall: 48 against 47, paired 6 against 6. And it shows that a passed keyword check (FR22) does not exclude a substantively false answer.</p>
-<footer><nav><a href="#deutsch">Deutsch</a><a href="#english">English</a><a href="kant/vast-g.html">Vast G (low) · Kant</a><a href="kant/vast-g-xhigh.html">Vast G (xhigh) · Kant</a><a href="kant/local-g.html">Local G · Kant</a><a href="ui/index.html">Interactive UI</a><a href="remarks.md">Markdown</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></footer>
+<footer><nav><a href="report.html">Report / Bericht</a><a href="#deutsch">Deutsch</a><a href="#english">English</a><a href="kant/vast-g.html">Vast G (low) · Kant</a><a href="kant/vast-g-xhigh.html">Vast G (xhigh) · Kant</a><a href="kant/local-g.html">Local G · Kant</a><a href="ui/index.html">Interactive UI</a><a href="remarks.md">Markdown</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></footer>
 </body>
 </html>

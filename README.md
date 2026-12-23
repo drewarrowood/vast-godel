@@ -7,6 +7,7 @@ head-to-head against a local 8B model ("Local G").
 
 Live pages (GitHub Pages):
 
+- Public report (four tiers: 8B, 30B low, 30B xhigh, house likeness; house library and Kant text): <https://drewarrowood.github.io/vast-godel/report.html>
 - Comparative remarks: <https://drewarrowood.github.io/vast-godel/>
 - Vast G on the new Kant 1st Critique (German reaction, then English): <https://drewarrowood.github.io/vast-godel/kant/vast-g.html>
 - Local G on the new Kant 1st Critique (German reaction, then English): <https://drewarrowood.github.io/vast-godel/kant/local-g.html>
