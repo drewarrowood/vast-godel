@@ -25,7 +25,9 @@ def load_results():
     res = []
     rdir = HERE / "results"
     if rdir.exists():
-        for p in sorted(rdir.glob("*_v2.json")):
+        order = ["stheno_8b_v2.json", "gemma3_12b_v2.json", "inkling_2_mini_v2.json", "muse_glimmer_30b_v2.json"]
+        paths = sorted(rdir.glob("*_v2.json"), key=lambda p: (order.index(p.name) if p.name in order else len(order), p.name))
+        for p in paths:
             try:
                 d = json.loads(p.read_text(encoding="utf-8"))
                 if d.get("schema") == "vast-godel.eval.v2" and "overall" in d:
@@ -62,6 +64,8 @@ def build_markdown(suites, results) -> str:
             def sc(k):
                 return f"{s[k]['passed']}/{s[k]['n']}" if k in s else "—"
             lines.append(f"| `{d['label']}` | **{ov['passed']}/{ov['n']}** ({ov['pass_rate']*100:.1f}%) | {sc('fail_rules_v2')} | {sc('lean_kernel_v2')} | {sc('proof_audit_v2')} | {sc('calibration_antiloop_v2')} | {sc('voice_epistemic_v2')} | {ov['looped_or_truncated']} |")
+        lines.append("")
+        lines.append("Elapsed wall-clock time: " + "; ".join(f"`{d['label']}` {d.get('elapsed_s')} s (max_tokens {d.get('max_tokens')})" for _, d in results) + ". Token budgets differ between runs. Full comparison: [comparison_v2.md](results/comparison_v2.md). Kant exercise on the new model: [Inkling 2 Mini · Kant ai-krv](../../kant/inkling-2-mini.html).")
         lines.append("")
 
     for key, title, data in suites:
@@ -148,6 +152,7 @@ def build_html(suites, results) -> str:
                 f"<td><a href=\"eval/v2/results/{html.escape(fname)}\">{html.escape(fname)}</a></td></tr>"
             )
         parts.append("</tbody></table>")
+        parts.append('<p class="small">Elapsed wall-clock time: ' + '; '.join(f"{html.escape(d['label'])} {d.get('elapsed_s')} s (max_tokens {d.get('max_tokens')}{', reasoning_effort=xhigh' if ((d.get('extra') or {}).get('chat_template_kwargs') or {}).get('reasoning_effort') == 'xhigh' else ''})" for _, d in results) + '. Token budgets differ between runs, so elapsed times and truncation counts are not on one budget. Full comparison: <a href="eval/v2/results/comparison_v2.md">comparison_v2.md</a> · <a href="eval/v2/results/comparison_v2.json">comparison_v2.json</a>. Kant exercise on the new model: <a href="kant/inkling-2-mini.html">Inkling 2 Mini · Kant ai-krv</a>.</p>')
     else:
         parts.append("<div class=\"meta\"><strong>Results status:</strong> Benchmark v2 questions and strict Lean 4.37.1 verifier are live; GPU evaluation runs on RTX 5090 (8B, 12B, 30B xhigh, and abliterated Inkling 2 Mini) are queued and will populate this table once graded.</div>")
 

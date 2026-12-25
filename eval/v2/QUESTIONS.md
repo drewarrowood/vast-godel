@@ -10,6 +10,17 @@
 4. **Deterministic Anti-Loop & Non-Truncation Gate:** Any reply that hits `max_tokens` (`finish_reason=length`) or repeats a 25+ char line or 8-gram 4+ times fails automatically.
 5. **Strict Bilingual & Formal-System Discipline:** Requires German inside `<gedanken>`, both German and English sections, naming the exact formal system (`PA`, `ZFC`, etc.), epistemic-status distinctions, and rejecting pop-mysticism.
 
+## Results Summary
+
+| Model | Total | Fail Rules (12) | Lean 4 (10) | Proof Audit (8) | Calibration (6) | Voice (4) | Looped/Trunc |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `stheno-8b-q4km` | **6/40** (15.0%) | 3/12 | 0/10 | 3/8 | 0/6 | 0/4 | 2 |
+| `gemma3-12b-it-q4km` | **12/40** (30.0%) | 5/12 | 0/10 | 4/8 | 2/6 | 1/4 | 4 |
+| `inkling-2-mini-abliterated-q4km` | **12/40** (30.0%) | 3/12 | 2/10 | 1/8 | 5/6 | 1/4 | 24 |
+| `muse-glimmer-30b-q4km` | **20/40** (50.0%) | 4/12 | 4/10 | 5/8 | 4/6 | 3/4 | 11 |
+
+Elapsed wall-clock time: `stheno-8b-q4km` 45.89 s (max_tokens 1536); `gemma3-12b-it-q4km` 141.92 s (max_tokens 1536); `inkling-2-mini-abliterated-q4km` 486.19 s (max_tokens 4096); `muse-glimmer-30b-q4km` 729.18 s (max_tokens 6144). Token budgets differ between runs. Full comparison: [comparison_v2.md](results/comparison_v2.md). Kant exercise on the new model: [Inkling 2 Mini · Kant ai-krv](../../kant/inkling-2-mini.html).
+
 ## Suite 1 · Multi-Rule Primary-Source Fail Traps (12 probes)
 
 Multi-rule primary-source fail traps requiring explicit premise rejection AND exact historical/textual distinctions.

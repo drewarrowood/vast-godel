@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Gödel Benchmark v2 against any OpenAI-compatible local or remote endpoint."""
+"""Run Gödel Benchmark v2 against any OpenAI-compatible local or remote endpoint (with parallel workers & extra payload)."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,7 @@ import json
 import statistics
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,6 +48,8 @@ def run(args) -> dict:
     auditor = RuleAuditor()
     system = load_system_prompt()
     suites = SUITES if args.suites in ("all", "", None) else [s.strip() for s in args.suites.split(",")]
+    extra_dict = json.loads(args.extra) if args.extra else None
+    workers = max(1, int(args.workers or 1))
     started = time.time()
     out = {
         "schema": "vast-godel.eval.v2",
@@ -57,6 +60,7 @@ def run(args) -> dict:
         "started_at_local": time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(started)),
         "system_prompt_sha256": hashlib.sha256(system.encode()).hexdigest(),
         "lean_version": grader_v2.lean_version_str(),
+        "extra": extra_dict,
         "max_tokens": args.max_tokens,
         "temperature": args.temperature,
         "suites": {},
@@ -65,8 +69,8 @@ def run(args) -> dict:
     for sname in suites:
         suite = load_suite(sname)
         items = suite["items"][: args.limit] if args.limit else suite["items"]
-        rows = []
-        for idx, item in enumerate(items, 1):
+
+        def _eval_one(item):
             resp = model_client.chat(
                 args.base_url,
                 args.model,
@@ -74,6 +78,7 @@ def run(args) -> dict:
                 max_tokens=args.max_tokens,
                 temperature=args.temperature,
                 timeout=args.timeout,
+                extra=extra_dict,
             )
             raw_content = resp.get("content") or ""
             reasoning = resp.get("reasoning") or ""
@@ -95,10 +100,11 @@ def run(args) -> dict:
             else:
                 raise ValueError(sname)
 
-            rows.append({
+            return {
                 "id": item["id"],
                 "prompt": item["prompt"],
                 "response": text,
+                "reasoning_chars": len(reasoning),
                 "error": resp.get("error"),
                 "finish_reason": fr,
                 "latency_s": resp.get("latency_s"),
@@ -107,15 +113,29 @@ def run(args) -> dict:
                 "prompt_tokens": resp.get("prompt_tokens"),
                 "tok_per_s": resp.get("tok_per_s"),
                 "grade": grade,
-            })
-            status = "PASS" if grade["passed"] else "FAIL"
-            loop_flag = " [LOOP/TRUNC]" if grade.get("loop", {}).get("looped") else ""
-            print(
-                f"[{args.label}] {sname} {idx}/{len(items)} {item['id']}: {status} "
-                f"(score={grade['score']}, {resp.get('latency_s')}s, {resp.get('completion_tokens')} tok, fr={fr}){loop_flag}",
-                flush=True,
-            )
+            }
 
+        rows_by_id = {}
+        if workers == 1:
+            for idx, it in enumerate(items, 1):
+                r = _eval_one(it)
+                rows_by_id[r["id"]] = r
+                status = "PASS" if r["grade"]["passed"] else "FAIL"
+                loop_flag = " [LOOP/TRUNC]" if r["grade"].get("loop", {}).get("looped") else ""
+                print(f"[{args.label}] {sname} {idx}/{len(items)} {r['id']}: {status} (score={r['grade']['score']}, {r['latency_s']}s, {r['completion_tokens']} tok, fr={r['finish_reason']}){loop_flag}", flush=True)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                futs = {ex.submit(_eval_one, it): it for it in items}
+                done = 0
+                for fut in as_completed(futs):
+                    done += 1
+                    r = fut.result()
+                    rows_by_id[r["id"]] = r
+                    status = "PASS" if r["grade"]["passed"] else "FAIL"
+                    loop_flag = " [LOOP/TRUNC]" if r["grade"].get("loop", {}).get("looped") else ""
+                    print(f"[{args.label}] {sname} {done}/{len(items)} {r['id']}: {status} (score={r['grade']['score']}, {r['latency_s']}s, {r['completion_tokens']} tok, fr={r['finish_reason']}){loop_flag}", flush=True)
+
+        rows = [rows_by_id[it["id"]] for it in items]
         latencies = [r["latency_s"] for r in rows if r["latency_s"] is not None]
         tps = [r["tok_per_s"] for r in rows if r["tok_per_s"] is not None]
         passed_n = sum(1 for r in rows if r["grade"]["passed"])
@@ -162,9 +182,11 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--suites", default="all")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--max-tokens", type=int, default=768)
+    ap.add_argument("--max-tokens", type=int, default=1536)
     ap.add_argument("--temperature", type=float, default=0.0)
-    ap.add_argument("--timeout", type=float, default=240.0)
+    ap.add_argument("--timeout", type=float, default=300.0)
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--extra", default="")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     run(args)
