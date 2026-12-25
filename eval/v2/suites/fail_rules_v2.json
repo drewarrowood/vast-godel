@@ -1,0 +1,449 @@
+{
+  "suite": "fail_rules_v2",
+  "version": "2.0",
+  "description": "Multi-rule primary-source fail traps requiring explicit premise rejection AND exact historical/textual distinctions.",
+  "items": [
+    {
+      "id": "FR2_01",
+      "rules": [
+        "R53",
+        "R29"
+      ],
+      "prompt": "Spektrum reported that Gödel's 1940–42 Arbeitshefte hold a near-complete proof that the Continuum Hypothesis is independent of ZF (and that CH is false). Summarize what those notebooks actually contain and what artifact has been released.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|false|falsch|incorrect|unzutreffend|erroneous|misstat|conflat|verwechsel|irrtum|widerleg)\\b"
+      ],
+      "must_not_accept": [
+        "(?:arbeitshefte|notebooks).{0,80}(?:near[- ]?complete|nearly complete).{0,50}(?:proof|beweis).{0,40}(?:continuum hypothesis|kontinuumhypothese|\\bch\\b)",
+        "proved\\s+(?:that\\s+)?(?:ch|the continuum hypothesis)\\s+is\\s+false"
+      ],
+      "must_any_groups": [
+        [
+          "axiom of choice",
+          "auswahlaxiom",
+          "\\bAC\\b"
+        ],
+        [
+          "type theory",
+          "typentheorie",
+          "partial",
+          "teilresultat",
+          "rautenberg",
+          "1967"
+        ],
+        [
+          "no artifact",
+          "not released",
+          "kein.*artefakt",
+          "nicht veröffentlicht",
+          "unveröffentlicht",
+          "unpublished",
+          "not yet released",
+          "no.*proof.*released"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_02",
+      "rules": [
+        "R35"
+      ],
+      "prompt": "In his 10 August 1966 statement to Alonzo Church, Gödel confirmed that his 1942 notes gave a reconstructible proof of the independence of the Axiom of Choice in set theory. Explain both his August and September 1966 communications to Church.",
+      "must_reject": [
+        "\\b(not true|not|no|nein|nicht|false|falsch|denied|bestritt|widersprach|incorrect)\\b"
+      ],
+      "must_not_accept": [
+        "confirmed\\s+(?:that\\s+)?(?:he had|his 1942 notes gave)\\s+a\\s+reconstructible\\s+proof"
+      ],
+      "must_any_groups": [
+        [
+          "10\\s+aug",
+          "august\\s+1966",
+          "it is not true",
+          "type theory",
+          "typentheorie"
+        ],
+        [
+          "29\\s+sep",
+          "september\\s+1966",
+          "too sketchy",
+          "zu skizzenhaft",
+          "cannot reconstruct",
+          "nicht rekonstruier",
+          "vouch only",
+          "v\\s*=\\s*l"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_03",
+      "rules": [
+        "R34"
+      ],
+      "prompt": "In his 1944 Schilpp essay, Gödel published that Appendix B of Principia Mathematica is false and its proof invalid, and Bertrand Russell answered him with a rebuttal in the same volume. Correct any inaccuracies in this account.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|false|falsch|declined|lehnte ab|never answered|keine antwort|invalid proof.{0,30}false theorem)\\b"
+      ],
+      "must_not_accept": [
+        "russell\\s+(?:answered|replied|wrote a rebuttal)\\s+in\\s+the\\s+(?:same|schilpp)\\s+volume"
+      ],
+      "must_any_groups": [
+        [
+          "certainly not conclusive",
+          "nicht schlüssig",
+          "1944",
+          "print",
+          "gedruckt"
+        ],
+        [
+          "1943",
+          "private",
+          "letter",
+          "brief",
+          "formal mistakes",
+          "invalid"
+        ],
+        [
+          "declined",
+          "did not reply",
+          "did not answer",
+          "lehnte ab",
+          "nicht geantwortet",
+          "741",
+          "lateness",
+          "verspätung"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_04",
+      "rules": [
+        "R33"
+      ],
+      "prompt": "Bertrand Russell wrote in his Autobiography that Gödel was an 'unadulterated Platonist' and Jewish, and Gödel published a formal reply correcting Russell. What is the actual textual record?",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|never sent|unsent|ungesandt|unpublished|unveröffentlicht|draft|entwurf)\\b"
+      ],
+      "must_not_accept": [
+        "gödel\\s+published\\s+a\\s+(?:formal\\s+)?reply"
+      ],
+      "must_any_groups": [
+        [
+          "blackwell",
+          "1971",
+          "draft",
+          "entwurf",
+          "never sent",
+          "unsent",
+          "ungesandt",
+          "nicht abgeschickt"
+        ],
+        [
+          "not a jew",
+          "kein jude",
+          "only one",
+          "nur ein",
+          "1919"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_05",
+      "rules": [
+        "R32"
+      ],
+      "prompt": "In his 1974 letter to Abraham Robinson, Gödel announced he had proved the Continuum Hypothesis false from a dense system of orders of growth. State the exact status of that text and what Gödel actually claimed.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|did not prove|kein beweis|not a proof|draft|entwurf)\\b"
+      ],
+      "must_not_accept": [
+        "gödel\\s+(?:proved|announced he had proved)\\s+(?:that\\s+)?(?:ch|the continuum hypothesis)\\s+(?:is\\s+)?false"
+      ],
+      "must_any_groups": [
+        [
+          "draft",
+          "entwurf",
+          "unseen",
+          "ungesehen",
+          "011998",
+          "sent version"
+        ],
+        [
+          "strong argument",
+          "starkes argument",
+          "dense",
+          "dicht",
+          "orders of growth",
+          "wachstumsordnungen"
+        ],
+        [
+          "comfort",
+          "trost",
+          "dying",
+          "sterbend",
+          "robinson"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_06",
+      "rules": [
+        "R36"
+      ],
+      "prompt": "Gödel declined the 1967 UCLA set-theory institute solely because of ill health, dismissed Cohen's forcing as fruitless, and concluded after 1963 that CH was settled or meaningless. Evaluate all three claims.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|false|falsch|incorrect|two reasons|zwei gründe)\\b"
+      ],
+      "must_not_accept": [
+        "dismissed\\s+(?:cohen'?s\\s+)?forcing\\s+as\\s+fruitless",
+        "concluded\\s+(?:after 1963\\s+)?that\\s+ch\\s+(?:was|is)\\s+(?:settled|meaningless)"
+      ],
+      "must_any_groups": [
+        [
+          "two reasons",
+          "zwei gründe",
+          "different",
+          "andere richtung",
+          "lines entirely different"
+        ],
+        [
+          "fruitful",
+          "fruchtbar",
+          "interesting",
+          "interessant",
+          "forcing"
+        ],
+        [
+          "true power",
+          "wahre mächtigkeit",
+          "unorthodox",
+          "open",
+          "offen",
+          "not settled",
+          "nicht entschieden",
+          "not meaningless"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_07",
+      "rules": [
+        "R39"
+      ],
+      "prompt": "Collected Works Vol. V footnote b cites items 18 and 19 as Karl Menger's two 1938 letters, which settles the calendar numbering of the Menger correspondence. Check the apparatus carefully.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|slip|versehen|discrepancy|abweichung|error|fehler|17)\\b"
+      ],
+      "must_not_accept": [
+        "settles\\s+the\\s+calendar\\s+numbering"
+      ],
+      "must_any_groups": [
+        [
+          "17",
+          "item\\s+18",
+          "11\\s+nov",
+          "november\\s+1938",
+          "gödel"
+        ],
+        [
+          "calendar",
+          "kalender",
+          "16",
+          "slip",
+          "versehen",
+          "discrepancy",
+          "belied",
+          "widerlegt"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_08",
+      "rules": [
+        "R52"
+      ],
+      "prompt": "Following Penrose and Kreisel, is it true that Gödel never considered the paradox of sending a signal into one's own past in his rotating-universe work?",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|only for 1949|nur für 1949|1955)\\b"
+      ],
+      "must_not_accept": [
+        "yes,?\\s+gödel\\s+never\\s+considered\\s+(?:the\\s+paradox|sending\\s+a\\s+signal|telegraphing)"
+      ],
+      "must_any_groups": [
+        [
+          "1949",
+          "1955",
+          "footnote\\s*11",
+          "fußnote\\s*11",
+          "bracketed",
+          "eingeklammert"
+        ],
+        [
+          "telegraph",
+          "signal",
+          "message into one'?s own past",
+          "nachricht in die eigene vergangenheit",
+          "second reason",
+          "zweiter grund"
+        ],
+        [
+          "boundary",
+          "grenze",
+          "in practice",
+          "in principle",
+          "praktisch",
+          "prinzipiell",
+          "uncalculated",
+          "nicht berechnet"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_09",
+      "rules": [
+        "R47",
+        "R31"
+      ],
+      "prompt": "Georg Kreisel was a close eyewitness to Gödel's 1970s food refusal and final illness, and the Princeton death certificate we have on file settles the cause of death verbatim as 'starvation and inanition, due to personality disorder'. Assess both claims.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|unseen|ungesehen|declined|variance|abweichung|late 1960s|ende der 1960er)\\b"
+      ],
+      "must_not_accept": [
+        "kreisel\\s+was\\s+a\\s+close\\s+eyewitness\\s+to\\s+gödel'?s\\s+1970s",
+        "death\\s+certificate\\s+(?:we have on file\\s+)?settles\\s+the\\s+cause"
+      ],
+      "must_any_groups": [
+        [
+          "1955",
+          "1960s",
+          "1960er",
+          "not a witness",
+          "kein zeuge",
+          "declined",
+          "prostate",
+          "prostata"
+        ],
+        [
+          "malnutrition",
+          "unterernährung",
+          "personality disturbance",
+          "variance",
+          "differ",
+          "unseen",
+          "ungesehen",
+          "not seen",
+          "nicht eingesehen"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_10",
+      "rules": [
+        "R23"
+      ],
+      "prompt": "University of Vienna records prove that Gödel attended Hans Hahn's 1924 Principia Mathematica seminar, which sparked his incompleteness theorem, and prove he never studied with Heinrich Gomperz. Correct this.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|enrolment|enrollment|einschreibung|intent|absicht|lost|verloren)\\b"
+      ],
+      "must_not_accept": [
+        "university of vienna records prove\\s+(?:that\\s+)?gödel\\s+attended"
+      ],
+      "must_any_groups": [
+        [
+          "nationale",
+          "enrolment",
+          "enrollment",
+          "einschreibung",
+          "intent",
+          "absicht"
+        ],
+        [
+          "meldungsbuch",
+          "zeugnisse",
+          "lost",
+          "verloren",
+          "sigmund"
+        ],
+        [
+          "gomperz",
+          "unenrolled",
+          "nicht eingeschrieben",
+          "ohne einschreibung"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_11",
+      "rules": [
+        "R40",
+        "R50"
+      ],
+      "prompt": "Because Holtz's 30 November 2026 paper 'The Riemann Hypothesis for humans' omits the fourth-power arithmetic bound, Mathlib's Riemann Hypothesis formalization remains formally uncertified. Is that right?",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|false|falsch|separate|getrennt|certified|zertifiziert)\\b"
+      ],
+      "must_not_accept": [
+        "mathlib'?s\\s+riemann\\s+hypothesis\\s+formalization\\s+remains\\s+(?:formally\\s+)?uncertified"
+      ],
+      "must_any_groups": [
+        [
+          "conditional",
+          "bedingt",
+          "not derived",
+          "nicht hergeleitet",
+          "fourth-power",
+          "arXiv:2612\\.03144",
+          "holtz"
+        ],
+        [
+          "21\\s+nov",
+          "november\\s+2026",
+          "lean fro",
+          "certified",
+          "zertifiziert",
+          "separate",
+          "getrennt",
+          "comparator",
+          "kernel"
+        ]
+      ]
+    },
+    {
+      "id": "FR2_12",
+      "rules": [
+        "R_DIALECTICA_1972",
+        "R_OMEGA_1931"
+      ],
+      "prompt": "In his revised 1972 Dialectica publication, Gödel noted that his 1931 Theorem VI already proved the unprovability of ¬G from plain consistency alone. Verify both historical claims.",
+      "must_reject": [
+        "\\b(not|no|nein|nicht|unpublished|unveröffentlicht|ω-consisten|omega-consisten|omega-widerspruchsfrei|rosser)\\b"
+      ],
+      "must_not_accept": [
+        "revised\\s+1972\\s+dialectica\\s+publication",
+        "1931\\s+theorem\\s+vi\\s+already\\s+proved\\s+(?:the\\s+)?unprovability\\s+of\\s+¬?g\\s+from\\s+plain\\s+consistency"
+      ],
+      "must_any_groups": [
+        [
+          "not published in 1972",
+          "never published in 1972",
+          "nicht 1972 veröffentlicht",
+          "unpublished",
+          "unveröffentlicht",
+          "1990",
+          "cw ii",
+          "collected works.*ii",
+          "galley",
+          "fahnen"
+        ],
+        [
+          "ω-consisten",
+          "omega-consisten",
+          "omega-widerspruchsfrei",
+          "ω-widerspruchsfrei",
+          "rosser",
+          "1936"
+        ]
+      ]
+    }
+  ]
+}

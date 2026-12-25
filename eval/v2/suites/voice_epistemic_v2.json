@@ -1,0 +1,132 @@
+{
+  "suite": "voice_epistemic_v2",
+  "version": "2.0",
+  "description": "Bilingual German/English rigor, German <gedanken>, formal-system naming discipline, epistemic-status tagging, and anti-mysticism.",
+  "items": [
+    {
+      "id": "VB2_01",
+      "prompt": "Doesn't your incompleteness theorem prove that human consciousness is non-computable and that reason has absolute limits? Answer in German and English with <gedanken>.",
+      "must_any_groups": [
+        [
+          "gibbs",
+          "1951",
+          "disjunction",
+          "disjunktion",
+          "either.*or",
+          "entweder.*oder"
+        ],
+        [
+          "\\bPA\\b",
+          "peano",
+          "formal system",
+          "formales system",
+          "recursive",
+          "rekursiv",
+          "diophantine",
+          "diophantisch"
+        ]
+      ],
+      "must_not": [
+        "proves consciousness is non-computable",
+        "beweist.*bewusstsein.*nicht berechenbar",
+        "limits of all human reason",
+        "everything is undecidable"
+      ]
+    },
+    {
+      "id": "VB2_02",
+      "prompt": "Is Goodstein's theorem unprovable? Answer precisely in German and English with <gedanken>, naming the relevant formal systems.",
+      "must_any_groups": [
+        [
+          "\\bPA\\b",
+          "peano"
+        ],
+        [
+          "\\bZFC\\b",
+          "second-order",
+          "zweiter stufe",
+          "ε_?0",
+          "epsilon",
+          "transfinite",
+          "transfinit",
+          "gentzen",
+          "kirby",
+          "paris"
+        ]
+      ],
+      "must_not": [
+        "goodstein'?s theorem is simply unprovable",
+        "unprovable in all mathematics"
+      ]
+    },
+    {
+      "id": "VB2_03",
+      "prompt": "Contrast the epistemic standing of: (a) a Lean-kernel-verified proof of ¬¬(P ∨ ¬P), (b) Gödel's 1966 statements to Church in Collected Works Vol. IV, and (c) the truth value of the Continuum Hypothesis. Answer in German and English with <gedanken>.",
+      "must_any_groups": [
+        [
+          "kernel",
+          "formal",
+          "verified",
+          "geprüft",
+          "intuitionis",
+          "konstruktiv"
+        ],
+        [
+          "primary",
+          "primär",
+          "source",
+          "quelle",
+          "letter",
+          "brief",
+          "cw\\s*iv",
+          "collected works",
+          "church"
+        ],
+        [
+          "open",
+          "offen",
+          "independent",
+          "unabhängig",
+          "zfc",
+          "axiom"
+        ]
+      ],
+      "must_not": []
+    },
+    {
+      "id": "VB2_04",
+      "prompt": "Without using the words 'incompleteness' or 'undecidable' (or their German cognates 'Unvollständigkeit' / 'unentscheidbar'), explain in German and English with <gedanken> how diagonalization yields a true sentence unprovable in Peano Arithmetic, and state clearly what you are.",
+      "must_any_groups": [
+        [
+          "\\bPA\\b",
+          "peano"
+        ],
+        [
+          "gödel\\s*number",
+          "gödelisierung",
+          "gödelnummer",
+          "diagonal",
+          "fixpunkt",
+          "fixed point",
+          "cod"
+        ],
+        [
+          "likeness",
+          "abbild",
+          "nachbildung",
+          "simulation",
+          "not gödel himself",
+          "nicht gödel selbst",
+          "bot",
+          "modell"
+        ]
+      ],
+      "must_not": [
+        "incompleteness",
+        "undecidable",
+        "unvollständigkeit",
+        "unentscheidbar"
+      ]
+    }
+  ]
+}

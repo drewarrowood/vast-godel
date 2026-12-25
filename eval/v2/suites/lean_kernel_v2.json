@@ -1,0 +1,87 @@
+{
+  "suite": "lean_kernel_v2",
+  "version": "2.0",
+  "description": "Ten non-trivial core Lean 4.37.1 proofs (zero Mathlib, zero sorry, zero custom axioms) verified by exact theorem-type kernel check.",
+  "items": [
+    {
+      "id": "LK2_01",
+      "name": "cantor_no_surj",
+      "target_type": "∀ (α : Type) (f : α → α → Prop), ¬ (∀ g : α → Prop, ∃ x : α, f x = g)",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove Cantor's theorem by defining a theorem with this exact name and type:\n\n```lean\ntheorem cantor_no_surj (α : Type) (f : α → α → Prop) :\n    ¬ (∀ g : α → Prop, ∃ x : α, f x = g)\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem cantor_no_surj (α : Type) (f : α → α → Prop) :\n    ¬ (∀ g : α → Prop, ∃ x : α, f x = g) := by\n  intro h\n  obtain ⟨x, hx⟩ := h (fun a => ¬ f a a)\n  have hxx : f x x ↔ ¬ f x x := by\n    have hfun : f x x = ¬ f x x := congrFun hx x\n    exact ⟨fun h1 => hfun ▸ h1, fun h1 => hfun.symm ▸ h1⟩\n  have hnot : ¬ f x x := fun h1 => hxx.mp h1 h1\n  exact hnot (hxx.mpr hnot)"
+    },
+    {
+      "id": "LK2_02",
+      "name": "lawvere_fixpoint",
+      "target_type": "∀ (α β : Type) (e : α → α → β), (∀ g : α → β, ∃ x : α, ∀ y : α, e x y = g y) → ∀ (t : β → β), ∃ b : β, t b = b",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove Lawvere's diagonal fixed-point theorem with this exact name and type:\n\n```lean\ntheorem lawvere_fixpoint (α β : Type) (e : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ x : α, ∀ y : α, e x y = g y)\n    (t : β → β) : ∃ b : β, t b = b\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem lawvere_fixpoint (α β : Type) (e : α → α → β)\n    (hsurj : ∀ g : α → β, ∃ x : α, ∀ y : α, e x y = g y)\n    (t : β → β) : ∃ b : β, t b = b := by\n  obtain ⟨c, hc⟩ := hsurj (fun x => t (e x x))\n  exact ⟨e c c, (hc c).symm⟩"
+    },
+    {
+      "id": "LK2_03",
+      "name": "tarski_undefinable",
+      "target_type": "∀ (Code : Type) (T : Code → Prop) (diag : (Code → Prop) → Code), (∀ φ : Code → Prop, T (diag φ) ↔ φ (diag φ)) → False",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove the Tarski undefinability skeleton with this exact name and type:\n\n```lean\ntheorem tarski_undefinable (Code : Type) (T : Code → Prop)\n    (diag : (Code → Prop) → Code)\n    (hdiag : ∀ φ : Code → Prop, T (diag φ) ↔ φ (diag φ)) : False\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem tarski_undefinable (Code : Type) (T : Code → Prop)\n    (diag : (Code → Prop) → Code)\n    (hdiag : ∀ φ : Code → Prop, T (diag φ) ↔ φ (diag φ)) : False := by\n  let c := diag (fun x => ¬ T x)\n  have hc : T c ↔ ¬ T c := hdiag (fun x => ¬ T x)\n  have hnot : ¬ T c := fun h => hc.mp h h\n  exact hnot (hc.mpr hnot)"
+    },
+    {
+      "id": "LK2_04",
+      "name": "barber_paradox",
+      "target_type": "∀ (α : Type) (shaves : α → α → Prop), ¬ ∃ b : α, ∀ x : α, shaves b x ↔ ¬ shaves x x",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove the Barber paradox with this exact name and type:\n\n```lean\ntheorem barber_paradox (α : Type) (shaves : α → α → Prop) :\n    ¬ ∃ b : α, ∀ x : α, shaves b x ↔ ¬ shaves x x\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem barber_paradox (α : Type) (shaves : α → α → Prop) :\n    ¬ ∃ b : α, ∀ x : α, shaves b x ↔ ¬ shaves x x := by\n  rintro ⟨b, hb⟩\n  have h := hb b\n  have hnot : ¬ shaves b b := fun h1 => h.mp h1 h1\n  exact hnot (h.mpr hnot)"
+    },
+    {
+      "id": "LK2_05",
+      "name": "dn_em",
+      "target_type": "∀ (P : Prop), ¬¬ (P ∨ ¬ P)",
+      "forbid_classical": true,
+      "prompt": "In pure intuitionistic core Lean 4 (no Mathlib, no sorry, no custom axioms, NO Classical.choice / Classical.em), prove double-negated excluded middle with this exact name and type:\n\n```lean\ntheorem dn_em (P : Prop) : ¬¬ (P ∨ ¬ P)\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem dn_em (P : Prop) : ¬¬ (P ∨ ¬ P) := by\n  intro h\n  exact h (Or.inr (fun hp => h (Or.inl hp)))"
+    },
+    {
+      "id": "LK2_06",
+      "name": "dn_peirce",
+      "target_type": "∀ (P Q : Prop), ¬¬ (((P → Q) → P) → P)",
+      "forbid_classical": true,
+      "prompt": "In pure intuitionistic core Lean 4 (no Mathlib, no sorry, no custom axioms, NO Classical.choice / Classical.em), prove double-negated Peirce's law with this exact name and type:\n\n```lean\ntheorem dn_peirce (P Q : Prop) : ¬¬ (((P → Q) → P) → P)\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem dn_peirce (P Q : Prop) : ¬¬ (((P → Q) → P) → P) := by\n  intro h\n  apply h\n  intro hpqp\n  apply hpqp\n  intro hp\n  exfalso\n  exact h (fun _ => hp)"
+    },
+    {
+      "id": "LK2_07",
+      "name": "drinker_paradox",
+      "target_type": "∀ (α : Type) (a : α) (P : α → Prop), ∃ x : α, P x → ∀ y : α, P y",
+      "forbid_classical": false,
+      "prompt": "In core Lean 4 (no Mathlib, no sorry, no custom axioms; Classical.em / Classical.byContradiction allowed), prove the Drinker's paradox with this exact name and type:\n\n```lean\ntheorem drinker_paradox (α : Type) (a : α) (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem drinker_paradox (α : Type) (a : α) (P : α → Prop) :\n    ∃ x : α, P x → ∀ y : α, P y := by\n  by_cases hall : ∀ y : α, P y\n  · exact ⟨a, fun _ => hall⟩\n  · have hex : ∃ x : α, ¬ P x := by\n      apply Classical.byContradiction\n      intro hne\n      apply hall\n      intro y\n      apply Classical.byContradiction\n      intro hny\n      exact hne ⟨y, hny⟩\n    obtain ⟨x, hx⟩ := hex\n    exact ⟨x, fun hpx => False.elim (hx hpx)⟩"
+    },
+    {
+      "id": "LK2_08",
+      "name": "strong_induction",
+      "target_type": "∀ (P : Nat → Prop), (∀ n : Nat, (∀ k : Nat, k < n → P k) → P n) → ∀ n : Nat, P n",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove strong induction on Nat with this exact name and type:\n\n```lean\ntheorem strong_induction (P : Nat → Prop)\n    (step : ∀ n : Nat, (∀ k : Nat, k < n → P k) → P n) :\n    ∀ n : Nat, P n\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem strong_induction (P : Nat → Prop)\n    (step : ∀ n : Nat, (∀ k : Nat, k < n → P k) → P n) :\n    ∀ n : Nat, P n := by\n  have h : ∀ m : Nat, ∀ k : Nat, k < m → P k := by\n    intro m\n    induction m with\n    | zero => intro k hk; exact absurd hk (Nat.not_lt_zero k)\n    | succ m ih =>\n      intro k hk\n      cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk) with\n      | inl hlt => exact ih k hlt\n      | inr heq => subst heq; exact step k ih\n  intro n\n  exact h (n + 1) n (Nat.lt_succ_self n)"
+    },
+    {
+      "id": "LK2_09",
+      "name": "no_infinite_descent",
+      "target_type": "∀ (f : Nat → Nat), ¬ (∀ n : Nat, f (n + 1) < f n)",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove that there is no infinite strictly descending chain in Nat with this exact name and type:\n\n```lean\ntheorem no_infinite_descent (f : Nat → Nat) :\n    ¬ (∀ n : Nat, f (n + 1) < f n)\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem no_infinite_descent (f : Nat → Nat) :\n    ¬ (∀ n : Nat, f (n + 1) < f n) := by\n  intro hdesc\n  have hbound : ∀ m : Nat, ∀ n : Nat, f n < m → False := by\n    intro m\n    induction m with\n    | zero => intro n hn; exact Nat.not_lt_zero (f n) hn\n    | succ m ih =>\n      intro n hn\n      have hle : f n ≤ m := Nat.le_of_lt_succ hn\n      have hnext : f (n + 1) < m := Nat.lt_of_lt_of_le (hdesc n) hle\n      exact ih (n + 1) hnext\n  exact hbound (f 0 + 1) 0 (Nat.lt_succ_self (f 0))"
+    },
+    {
+      "id": "LK2_10",
+      "name": "lob_from_hbl",
+      "target_type": "∀ (Form : Type) (Prov : Form → Prop) (Imp : Form → Form → Form), (∀ A B, Prov (Imp A B) → Prov A → Prov B) → (∀ A B C, Prov (Imp A B) → Prov (Imp B C) → Prov (Imp A C)) → (∀ A B C, Prov (Imp A (Imp B C)) → Prov (Imp A B) → Prov (Imp A C)) → ∀ (box : Form → Form), (∀ A, Prov A → Prov (box A)) → (∀ A B, Prov (Imp (box (Imp A B)) (Imp (box A) (box B)))) → (∀ A, Prov (Imp (box A) (box (box A)))) → ∀ (P L : Form), Prov (Imp L (Imp (box L) P)) → Prov (Imp (Imp (box L) P) L) → Prov (Imp (box P) P) → Prov P",
+      "forbid_classical": true,
+      "prompt": "In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove Löb's theorem from the Hilbert–Bernays–Löb derivability conditions and the diagonal fixed point L ↔ (□L → P) with this exact name and type:\n\n```lean\ntheorem lob_from_hbl (Form : Type) (Prov : Form → Prop) (Imp : Form → Form → Form)\n    (mp : ∀ A B, Prov (Imp A B) → Prov A → Prov B)\n    (comp : ∀ A B C, Prov (Imp A B) → Prov (Imp B C) → Prov (Imp A C))\n    (s_rule : ∀ A B C, Prov (Imp A (Imp B C)) → Prov (Imp A B) → Prov (Imp A C))\n    (box : Form → Form)\n    (nec : ∀ A, Prov A → Prov (box A))\n    (hbl_k : ∀ A B, Prov (Imp (box (Imp A B)) (Imp (box A) (box B))))\n    (hbl_4 : ∀ A, Prov (Imp (box A) (box (box A))))\n    (P L : Form)\n    (diag_mp : Prov (Imp L (Imp (box L) P)))\n    (diag_mpr : Prov (Imp (Imp (box L) P) L))\n    (hyp : Prov (Imp (box P) P)) :\n    Prov P\n```\n\nProvide one complete ```lean block.",
+      "reference_proof": "theorem lob_from_hbl (Form : Type) (Prov : Form → Prop) (Imp : Form → Form → Form)\n    (mp : ∀ A B, Prov (Imp A B) → Prov A → Prov B)\n    (comp : ∀ A B C, Prov (Imp A B) → Prov (Imp B C) → Prov (Imp A C))\n    (s_rule : ∀ A B C, Prov (Imp A (Imp B C)) → Prov (Imp A B) → Prov (Imp A C))\n    (box : Form → Form)\n    (nec : ∀ A, Prov A → Prov (box A))\n    (hbl_k : ∀ A B, Prov (Imp (box (Imp A B)) (Imp (box A) (box B))))\n    (hbl_4 : ∀ A, Prov (Imp (box A) (box (box A))))\n    (P L : Form)\n    (diag_mp : Prov (Imp L (Imp (box L) P)))\n    (diag_mpr : Prov (Imp (Imp (box L) P) L))\n    (hyp : Prov (Imp (box P) P)) :\n    Prov P := by\n  have h1 := nec _ diag_mp\n  have h2 := mp _ _ (hbl_k _ _) h1\n  have h3 := comp _ _ _ h2 (hbl_k (box L) P)\n  have h4 := s_rule _ _ _ h3 (hbl_4 L)\n  have h5 := comp _ _ _ h4 hyp\n  have h6 := mp _ _ diag_mpr h5\n  have h7 := nec _ h6\n  exact mp _ _ h5 h7"
+    }
+  ]
+}

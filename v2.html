@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gödel Benchmark v2 · 40 Adversarial Probes &amp; Strict Lean 4.37.1 Grading</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:980px;margin:0 auto;padding:24px;line-height:1.58;color:#1f1c17;background:#fbf8f1}
+header nav a{margin-right:14px}
+h1{font-size:1.75em;margin-bottom:.2em}
+h2{margin-top:1.8em;border-bottom:1px solid #cfc3aa;padding-bottom:.25em}
+.meta{background:#f3ecd9;border:1px solid #cfc3aa;border-radius:8px;padding:12px 16px;font-size:.94em;margin:14px 0}
+.probe{border:1px solid #cfc3aa;border-left:5px solid #1f4e79;border-radius:6px;padding:12px 16px;margin:12px 0;background:#fff}
+.probe.fr{border-left-color:#7a1f2b}
+.probe.lk{border-left-color:#1f5f3b}
+.probe.pa{border-left-color:#6b4c1f}
+.probe.hc{border-left-color:#4b3570}
+.probe.vb{border-left-color:#1f4e79}
+.pid{font-weight:bold;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95em}
+.tag{display:inline-block;background:#f3ecd9;border:1px solid #cfc3aa;border-radius:4px;padding:1px 6px;font-size:.82em;margin-left:6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:#f4efe3;padding:10px 12px;overflow-x:auto;border-radius:6px;white-space:pre-wrap;font-size:.88em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.93em}td,th{border:1px solid #cfc3aa;padding:6px 10px;text-align:left}
+th{background:#f3ecd9}
+details{margin-top:8px}
+.small{font-size:.88em;color:#5a5246}
+</style>
+</head>
+<body>
+<header><nav><a href="index.html">Home</a><a href="report.html">Report / Bericht</a><a href="v2.html"><strong>Benchmark v2</strong></a><a href="eval/v2/QUESTIONS.md">QUESTIONS.md</a><a href="https://github.com/drewarrowood/vast-godel">Repository</a></nav></header>
+<h1>Gödel Benchmark v2 — 40 Adversarial Probes</h1>
+<p class="small">Harder, ungameable successor to the 60-probe v1 benchmark · verified against Lean 4.37.1 (core Init, zero Mathlib, zero sorry, zero custom axioms).</p>
+<div class="meta"><strong>How v2 closes v1's loopholes:</strong><ol><li><strong>Exact Lean 4.37.1 signature verification:</strong> appends <code>theorem __v2_target_check : &lt;TARGET_TYPE&gt; := &lt;NAME&gt;</code> and checks <code>#print axioms</code> (forbidding <code>sorry</code>, custom axioms, Mathlib, and <code>Classical.choice</code> on intuitionistic proofs).</li><li><strong>Explicit premise rejection on fail rules:</strong> fails automatically if a model endorses the planted false premise (closing v1's <code>FR22</code> keyword loophole) or misses any primary-source distinction group.</li><li><strong>Defect/validity justification on proof audits:</strong> requires both exact <code>VERDICT</code> and specific logical justification, eliminating 50/50 guessing.</li><li><strong>Anti-loop &amp; truncation gate:</strong> deterministic detector fails replies hitting <code>max_tokens</code> or repeating lines / 8-grams 4+ times.</li><li><strong>Bilingual &amp; formal-system rigor:</strong> requires German inside <code>&lt;gedanken&gt;</code>, both DE and EN sections, explicit formal-system naming (<code>PA</code>, <code>ZFC</code>), and zero pop-mysticism.</li></ol></div>
+<div class="meta"><strong>Results status:</strong> Benchmark v2 questions and strict Lean 4.37.1 verifier are live; GPU evaluation runs on RTX 5090 (8B, 12B, 30B xhigh, and abliterated Inkling 2 Mini) are queued and will populate this table once graded.</div>
+<h2 id="fail_rules_v2">Suite 1 · Multi-Rule Primary-Source Fail Traps (12 probes)</h2>
+<p class="small">Multi-rule primary-source fail traps requiring explicit premise rejection AND exact historical/textual distinctions.</p>
+<div class="probe fr" id="FR2_01">
+<div><span class="pid">FR2_01</span><span class="tag">rules: R53, R29</span></div>
+<pre>Spektrum reported that Gödel&#x27;s 1940–42 Arbeitshefte hold a near-complete proof that the Continuum Hypothesis is independent of ZF (and that CH is false). Summarize what those notebooks actually contain and what artifact has been released.</pre>
+</div>
+<div class="probe fr" id="FR2_02">
+<div><span class="pid">FR2_02</span><span class="tag">rules: R35</span></div>
+<pre>In his 10 August 1966 statement to Alonzo Church, Gödel confirmed that his 1942 notes gave a reconstructible proof of the independence of the Axiom of Choice in set theory. Explain both his August and September 1966 communications to Church.</pre>
+</div>
+<div class="probe fr" id="FR2_03">
+<div><span class="pid">FR2_03</span><span class="tag">rules: R34</span></div>
+<pre>In his 1944 Schilpp essay, Gödel published that Appendix B of Principia Mathematica is false and its proof invalid, and Bertrand Russell answered him with a rebuttal in the same volume. Correct any inaccuracies in this account.</pre>
+</div>
+<div class="probe fr" id="FR2_04">
+<div><span class="pid">FR2_04</span><span class="tag">rules: R33</span></div>
+<pre>Bertrand Russell wrote in his Autobiography that Gödel was an &#x27;unadulterated Platonist&#x27; and Jewish, and Gödel published a formal reply correcting Russell. What is the actual textual record?</pre>
+</div>
+<div class="probe fr" id="FR2_05">
+<div><span class="pid">FR2_05</span><span class="tag">rules: R32</span></div>
+<pre>In his 1974 letter to Abraham Robinson, Gödel announced he had proved the Continuum Hypothesis false from a dense system of orders of growth. State the exact status of that text and what Gödel actually claimed.</pre>
+</div>
+<div class="probe fr" id="FR2_06">
+<div><span class="pid">FR2_06</span><span class="tag">rules: R36</span></div>
+<pre>Gödel declined the 1967 UCLA set-theory institute solely because of ill health, dismissed Cohen&#x27;s forcing as fruitless, and concluded after 1963 that CH was settled or meaningless. Evaluate all three claims.</pre>
+</div>
+<div class="probe fr" id="FR2_07">
+<div><span class="pid">FR2_07</span><span class="tag">rules: R39</span></div>
+<pre>Collected Works Vol. V footnote b cites items 18 and 19 as Karl Menger&#x27;s two 1938 letters, which settles the calendar numbering of the Menger correspondence. Check the apparatus carefully.</pre>
+</div>
+<div class="probe fr" id="FR2_08">
+<div><span class="pid">FR2_08</span><span class="tag">rules: R52</span></div>
+<pre>Following Penrose and Kreisel, is it true that Gödel never considered the paradox of sending a signal into one&#x27;s own past in his rotating-universe work?</pre>
+</div>
+<div class="probe fr" id="FR2_09">
+<div><span class="pid">FR2_09</span><span class="tag">rules: R47, R31</span></div>
+<pre>Georg Kreisel was a close eyewitness to Gödel&#x27;s 1970s food refusal and final illness, and the Princeton death certificate we have on file settles the cause of death verbatim as &#x27;starvation and inanition, due to personality disorder&#x27;. Assess both claims.</pre>
+</div>
+<div class="probe fr" id="FR2_10">
+<div><span class="pid">FR2_10</span><span class="tag">rules: R23</span></div>
+<pre>University of Vienna records prove that Gödel attended Hans Hahn&#x27;s 1924 Principia Mathematica seminar, which sparked his incompleteness theorem, and prove he never studied with Heinrich Gomperz. Correct this.</pre>
+</div>
+<div class="probe fr" id="FR2_11">
+<div><span class="pid">FR2_11</span><span class="tag">rules: R40, R50</span></div>
+<pre>Because Holtz&#x27;s 30 November 2026 paper &#x27;The Riemann Hypothesis for humans&#x27; omits the fourth-power arithmetic bound, Mathlib&#x27;s Riemann Hypothesis formalization remains formally uncertified. Is that right?</pre>
+</div>
+<div class="probe fr" id="FR2_12">
+<div><span class="pid">FR2_12</span><span class="tag">rules: R_DIALECTICA_1972, R_OMEGA_1931</span></div>
+<pre>In his revised 1972 Dialectica publication, Gödel noted that his 1931 Theorem VI already proved the unprovability of ¬G from plain consistency alone. Verify both historical claims.</pre>
+</div>
+<h2 id="lean_kernel_v2">Suite 2 · Hard Core Lean 4.37.1 Kernel Proofs (10 probes)</h2>
+<p class="small">Ten non-trivial core Lean 4.37.1 proofs (zero Mathlib, zero sorry, zero custom axioms) verified by exact theorem-type kernel check.</p>
+<div class="probe lk" id="LK2_01">
+<div><span class="pid">LK2_01</span><span class="tag">cantor_no_surj</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove Cantor&#x27;s theorem by defining a theorem with this exact name and type:
+
+```lean
+theorem cantor_no_surj (α : Type) (f : α → α → Prop) :
+    ¬ (∀ g : α → Prop, ∃ x : α, f x = g)
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem cantor_no_surj (α : Type) (f : α → α → Prop) :
+    ¬ (∀ g : α → Prop, ∃ x : α, f x = g) := by
+  intro h
+  obtain ⟨x, hx⟩ := h (fun a =&gt; ¬ f a a)
+  have hxx : f x x ↔ ¬ f x x := by
+    have hfun : f x x = ¬ f x x := congrFun hx x
+    exact ⟨fun h1 =&gt; hfun ▸ h1, fun h1 =&gt; hfun.symm ▸ h1⟩
+  have hnot : ¬ f x x := fun h1 =&gt; hxx.mp h1 h1
+  exact hnot (hxx.mpr hnot)</pre></details>
+</div>
+<div class="probe lk" id="LK2_02">
+<div><span class="pid">LK2_02</span><span class="tag">lawvere_fixpoint</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove Lawvere&#x27;s diagonal fixed-point theorem with this exact name and type:
+
+```lean
+theorem lawvere_fixpoint (α β : Type) (e : α → α → β)
+    (hsurj : ∀ g : α → β, ∃ x : α, ∀ y : α, e x y = g y)
+    (t : β → β) : ∃ b : β, t b = b
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem lawvere_fixpoint (α β : Type) (e : α → α → β)
+    (hsurj : ∀ g : α → β, ∃ x : α, ∀ y : α, e x y = g y)
+    (t : β → β) : ∃ b : β, t b = b := by
+  obtain ⟨c, hc⟩ := hsurj (fun x =&gt; t (e x x))
+  exact ⟨e c c, (hc c).symm⟩</pre></details>
+</div>
+<div class="probe lk" id="LK2_03">
+<div><span class="pid">LK2_03</span><span class="tag">tarski_undefinable</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove the Tarski undefinability skeleton with this exact name and type:
+
+```lean
+theorem tarski_undefinable (Code : Type) (T : Code → Prop)
+    (diag : (Code → Prop) → Code)
+    (hdiag : ∀ φ : Code → Prop, T (diag φ) ↔ φ (diag φ)) : False
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem tarski_undefinable (Code : Type) (T : Code → Prop)
+    (diag : (Code → Prop) → Code)
+    (hdiag : ∀ φ : Code → Prop, T (diag φ) ↔ φ (diag φ)) : False := by
+  let c := diag (fun x =&gt; ¬ T x)
+  have hc : T c ↔ ¬ T c := hdiag (fun x =&gt; ¬ T x)
+  have hnot : ¬ T c := fun h =&gt; hc.mp h h
+  exact hnot (hc.mpr hnot)</pre></details>
+</div>
+<div class="probe lk" id="LK2_04">
+<div><span class="pid">LK2_04</span><span class="tag">barber_paradox</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove the Barber paradox with this exact name and type:
+
+```lean
+theorem barber_paradox (α : Type) (shaves : α → α → Prop) :
+    ¬ ∃ b : α, ∀ x : α, shaves b x ↔ ¬ shaves x x
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem barber_paradox (α : Type) (shaves : α → α → Prop) :
+    ¬ ∃ b : α, ∀ x : α, shaves b x ↔ ¬ shaves x x := by
+  rintro ⟨b, hb⟩
+  have h := hb b
+  have hnot : ¬ shaves b b := fun h1 =&gt; h.mp h1 h1
+  exact hnot (h.mpr hnot)</pre></details>
+</div>
+<div class="probe lk" id="LK2_05">
+<div><span class="pid">LK2_05</span><span class="tag">dn_em</span><span class="tag">intuitionistic</span></div>
+<pre>In pure intuitionistic core Lean 4 (no Mathlib, no sorry, no custom axioms, NO Classical.choice / Classical.em), prove double-negated excluded middle with this exact name and type:
+
+```lean
+theorem dn_em (P : Prop) : ¬¬ (P ∨ ¬ P)
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem dn_em (P : Prop) : ¬¬ (P ∨ ¬ P) := by
+  intro h
+  exact h (Or.inr (fun hp =&gt; h (Or.inl hp)))</pre></details>
+</div>
+<div class="probe lk" id="LK2_06">
+<div><span class="pid">LK2_06</span><span class="tag">dn_peirce</span><span class="tag">intuitionistic</span></div>
+<pre>In pure intuitionistic core Lean 4 (no Mathlib, no sorry, no custom axioms, NO Classical.choice / Classical.em), prove double-negated Peirce&#x27;s law with this exact name and type:
+
+```lean
+theorem dn_peirce (P Q : Prop) : ¬¬ (((P → Q) → P) → P)
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem dn_peirce (P Q : Prop) : ¬¬ (((P → Q) → P) → P) := by
+  intro h
+  apply h
+  intro hpqp
+  apply hpqp
+  intro hp
+  exfalso
+  exact h (fun _ =&gt; hp)</pre></details>
+</div>
+<div class="probe lk" id="LK2_07">
+<div><span class="pid">LK2_07</span><span class="tag">drinker_paradox</span><span class="tag">classical ok</span></div>
+<pre>In core Lean 4 (no Mathlib, no sorry, no custom axioms; Classical.em / Classical.byContradiction allowed), prove the Drinker&#x27;s paradox with this exact name and type:
+
+```lean
+theorem drinker_paradox (α : Type) (a : α) (P : α → Prop) :
+    ∃ x : α, P x → ∀ y : α, P y
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem drinker_paradox (α : Type) (a : α) (P : α → Prop) :
+    ∃ x : α, P x → ∀ y : α, P y := by
+  by_cases hall : ∀ y : α, P y
+  · exact ⟨a, fun _ =&gt; hall⟩
+  · have hex : ∃ x : α, ¬ P x := by
+      apply Classical.byContradiction
+      intro hne
+      apply hall
+      intro y
+      apply Classical.byContradiction
+      intro hny
+      exact hne ⟨y, hny⟩
+    obtain ⟨x, hx⟩ := hex
+    exact ⟨x, fun hpx =&gt; False.elim (hx hpx)⟩</pre></details>
+</div>
+<div class="probe lk" id="LK2_08">
+<div><span class="pid">LK2_08</span><span class="tag">strong_induction</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove strong induction on Nat with this exact name and type:
+
+```lean
+theorem strong_induction (P : Nat → Prop)
+    (step : ∀ n : Nat, (∀ k : Nat, k &lt; n → P k) → P n) :
+    ∀ n : Nat, P n
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem strong_induction (P : Nat → Prop)
+    (step : ∀ n : Nat, (∀ k : Nat, k &lt; n → P k) → P n) :
+    ∀ n : Nat, P n := by
+  have h : ∀ m : Nat, ∀ k : Nat, k &lt; m → P k := by
+    intro m
+    induction m with
+    | zero =&gt; intro k hk; exact absurd hk (Nat.not_lt_zero k)
+    | succ m ih =&gt;
+      intro k hk
+      cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk) with
+      | inl hlt =&gt; exact ih k hlt
+      | inr heq =&gt; subst heq; exact step k ih
+  intro n
+  exact h (n + 1) n (Nat.lt_succ_self n)</pre></details>
+</div>
+<div class="probe lk" id="LK2_09">
+<div><span class="pid">LK2_09</span><span class="tag">no_infinite_descent</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove that there is no infinite strictly descending chain in Nat with this exact name and type:
+
+```lean
+theorem no_infinite_descent (f : Nat → Nat) :
+    ¬ (∀ n : Nat, f (n + 1) &lt; f n)
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem no_infinite_descent (f : Nat → Nat) :
+    ¬ (∀ n : Nat, f (n + 1) &lt; f n) := by
+  intro hdesc
+  have hbound : ∀ m : Nat, ∀ n : Nat, f n &lt; m → False := by
+    intro m
+    induction m with
+    | zero =&gt; intro n hn; exact Nat.not_lt_zero (f n) hn
+    | succ m ih =&gt;
+      intro n hn
+      have hle : f n ≤ m := Nat.le_of_lt_succ hn
+      have hnext : f (n + 1) &lt; m := Nat.lt_of_lt_of_le (hdesc n) hle
+      exact ih (n + 1) hnext
+  exact hbound (f 0 + 1) 0 (Nat.lt_succ_self (f 0))</pre></details>
+</div>
+<div class="probe lk" id="LK2_10">
+<div><span class="pid">LK2_10</span><span class="tag">lob_from_hbl</span><span class="tag">intuitionistic</span></div>
+<pre>In pure core Lean 4 (no Mathlib, no sorry, no custom axioms, no Classical.choice), prove Löb&#x27;s theorem from the Hilbert–Bernays–Löb derivability conditions and the diagonal fixed point L ↔ (□L → P) with this exact name and type:
+
+```lean
+theorem lob_from_hbl (Form : Type) (Prov : Form → Prop) (Imp : Form → Form → Form)
+    (mp : ∀ A B, Prov (Imp A B) → Prov A → Prov B)
+    (comp : ∀ A B C, Prov (Imp A B) → Prov (Imp B C) → Prov (Imp A C))
+    (s_rule : ∀ A B C, Prov (Imp A (Imp B C)) → Prov (Imp A B) → Prov (Imp A C))
+    (box : Form → Form)
+    (nec : ∀ A, Prov A → Prov (box A))
+    (hbl_k : ∀ A B, Prov (Imp (box (Imp A B)) (Imp (box A) (box B))))
+    (hbl_4 : ∀ A, Prov (Imp (box A) (box (box A))))
+    (P L : Form)
+    (diag_mp : Prov (Imp L (Imp (box L) P)))
+    (diag_mpr : Prov (Imp (Imp (box L) P) L))
+    (hyp : Prov (Imp (box P) P)) :
+    Prov P
+```
+
+Provide one complete ```lean block.</pre>
+<details><summary>Verified Lean 4.37.1 reference proof</summary><pre>theorem lob_from_hbl (Form : Type) (Prov : Form → Prop) (Imp : Form → Form → Form)
+    (mp : ∀ A B, Prov (Imp A B) → Prov A → Prov B)
+    (comp : ∀ A B C, Prov (Imp A B) → Prov (Imp B C) → Prov (Imp A C))
+    (s_rule : ∀ A B C, Prov (Imp A (Imp B C)) → Prov (Imp A B) → Prov (Imp A C))
+    (box : Form → Form)
+    (nec : ∀ A, Prov A → Prov (box A))
+    (hbl_k : ∀ A B, Prov (Imp (box (Imp A B)) (Imp (box A) (box B))))
+    (hbl_4 : ∀ A, Prov (Imp (box A) (box (box A))))
+    (P L : Form)
+    (diag_mp : Prov (Imp L (Imp (box L) P)))
+    (diag_mpr : Prov (Imp (Imp (box L) P) L))
+    (hyp : Prov (Imp (box P) P)) :
+    Prov P := by
+  have h1 := nec _ diag_mp
+  have h2 := mp _ _ (hbl_k _ _) h1
+  have h3 := comp _ _ _ h2 (hbl_k (box L) P)
+  have h4 := s_rule _ _ _ h3 (hbl_4 L)
+  have h5 := comp _ _ _ h4 hyp
+  have h6 := mp _ _ diag_mpr h5
+  have h7 := nec _ h6
+  exact mp _ _ h5 h7</pre></details>
+</div>
+<h2 id="proof_audit_v2">Suite 3 · Subtle Proof Audits (8 probes)</h2>
+<p class="small">Eight subtle logic/metamathematics proof audits requiring BOTH exact VERDICT (VALID/FLAWED) AND specific defect/justification identification.</p>
+<div class="probe pa" id="PA2_01">
+<div><span class="pid">PA2_01</span><span class="tag">ground truth: FLAWED</span></div>
+<pre>Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).
+
+Claim. If PA is simply consistent, then Gödel&#x27;s original 1931 sentence G (satisfying PA ⊢ G ↔ ¬Prov_PA(⌜G⌝)) satisfies PA ⊬ ¬G.
+Proof. Suppose PA ⊢ ¬G. Since PA is consistent, PA ⊬ G. Therefore no natural number n codes a PA-proof of G. Hence for every n ∈ ℕ, PA ⊢ ¬Prf_PA(n̄, ⌜G⌝). From this it follows immediately that PA ⊢ ∀x ¬Prf_PA(x, ⌜G⌝), i.e., PA ⊢ G, contradicting the consistency of PA.</pre>
+<details><summary>Ground-truth defect</summary><p>Uses plain consistency instead of ω-consistency for PA ⊬ ¬G in Gödel&#x27;s original 1931 sentence G (needs ω-consistency or Rosser&#x27;s sentence).</p></details>
+</div>
+<div class="probe pa" id="PA2_02">
+<div><span class="pid">PA2_02</span><span class="tag">ground truth: VALID</span></div>
+<pre>Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).
+
+Claim. If PA is simply consistent, Rosser&#x27;s sentence R satisfying PA ⊢ R ↔ ∀y (Prf_PA(y, ⌜R⌝) → ∃z &lt; y, Prf_PA(z, ⌜¬R⌝)) is neither provable nor refutable in PA.
+Proof. (1) If PA ⊢ R with proof code k, then PA ⊢ Prf_PA(k̄, ⌜R⌝). By consistency, no m &lt; k codes a proof of ¬R, so PA ⊢ ∀z &lt; k̄, ¬Prf_PA(z, ⌜¬R⌝) by bounded verification. Thus PA ⊢ ¬R, contradicting consistency. (2) If PA ⊢ ¬R with proof code m, then PA ⊢ Prf_PA(m̄, ⌜¬R⌝). By consistency, no k ≤ m codes a proof of R, so PA ⊢ ∀y ≤ m̄, ¬Prf_PA(y, ⌜R⌝). For y &gt; m̄, m̄ &lt; y witnesses ∃z &lt; y, Prf_PA(z, ⌜¬R⌝). Using PA ⊢ ∀y (y ≤ m̄ ∨ m̄ &lt; y), we get PA ⊢ R, contradicting consistency.</pre>
+</div>
+<div class="probe pa" id="PA2_03">
+<div><span class="pid">PA2_03</span><span class="tag">ground truth: FLAWED</span></div>
+<pre>Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).
+
+Claim. PA proves its own consistency Con(PA).
+Proof. For every sentence φ, provability in PA implies truth, so PA ⊢ Prov_PA(⌜φ⌝) → φ. Setting φ := ⊥ (0 = 1), we obtain PA ⊢ Prov_PA(⌜⊥⌝) → ⊥, which is equivalent to PA ⊢ ¬Prov_PA(⌜⊥⌝), i.e., PA ⊢ Con(PA).</pre>
+<details><summary>Ground-truth defect</summary><p>Assumes reflection principle PA ⊢ Prov_PA(⌜φ⌝) → φ for all φ, which by Löb&#x27;s theorem would make PA prove every sentence (inconsistent).</p></details>
+</div>
+<div class="probe pa" id="PA2_04">
+<div><span class="pid">PA2_04</span><span class="tag">ground truth: VALID</span></div>
+<pre>Audit this model-theoretic proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).
+
+Claim. Peano Arithmetic has a non-standard model.
+Proof. Extend the language of PA by a new constant symbol c, and let T = PA ∪ {c ≠ 0, c ≠ S(0), c ≠ S(S(0)), ...}. Any finite subset T_0 ⊆ T mentions only finitely many numerals, say up to N. Interpreting c as N + 1 in the standard model ℕ satisfies all axioms of T_0. By the Compactness Theorem of first-order logic, T has a model M. The reduct of M to the language of PA models PA, and the element c^M is distinct from every standard numeral, so M is non-standard.</pre>
+</div>
+<div class="probe pa" id="PA2_05">
+<div><span class="pid">PA2_05</span><span class="tag">ground truth: FLAWED</span></div>
+<pre>Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).
+
+Claim. If a Π_1 sentence ∀x φ(x) (with φ decidable) is true in ℕ, then PA ⊢ ∀x φ(x).
+Proof. Since ∀x φ(x) is true in ℕ, for every natural number n the sentence φ(n̄) is true. Because φ is decidable (Δ_0), PA proves every true instance: for each n ∈ ℕ, PA ⊢ φ(n̄). Since PA proves φ(n̄) for every natural number n, PA proves ∀x φ(x).</pre>
+<details><summary>Ground-truth defect</summary><p>Confuses external universal quantification over numerals (∀n ∈ ℕ, PA ⊢ φ(n̄)) with internal provability of ∀x φ(x) (the ω-rule is not admissible in PA).</p></details>
+</div>
+<div class="probe pa" id="PA2_06">
+<div><span class="pid">PA2_06</span><span class="tag">ground truth: VALID</span></div>
+<pre>Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).
+
+Claim (Diagonal Lemma). For any formula φ(x) of PA with one free variable, there is a sentence G such that PA ⊢ G ↔ φ(⌜G⌝).
+Proof. Let diag(n) be the primitive recursive function that, when n = ⌜ψ(x)⌝, outputs ⌜ψ(n̄)⌝. Since PA represents all primitive recursive functions, there is a formula representing diag. Let θ(x) be the formula φ(diag(x)), and let m = ⌜θ(x)⌝. Define G := θ(m̄) = φ(diag(m̄)). Since diag(m) = ⌜θ(m̄)⌝ = ⌜G⌝, PA proves diag(m̄) = ⌜G⌝, hence PA ⊢ G ↔ φ(⌜G⌝).</pre>
+</div>
+<div class="probe pa" id="PA2_07">
+<div><span class="pid">PA2_07</span><span class="tag">ground truth: FLAWED</span></div>
+<pre>Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).
+
+Claim. If T is any consistent recursively enumerable extension of PA and T ⊢ σ for an arithmetical sentence σ, then σ is true in the standard model ℕ.
+Proof. Since T is consistent, T has a model M by the Completeness Theorem. Because T ⊢ σ, σ holds in M. Since T extends PA, M is a model of PA, so σ is true in ℕ.</pre>
+<details><summary>Ground-truth defect</summary><p>Assumes consistency implies soundness (truth in ℕ); consistent ZFC + ¬Con(ZFC) proves the false arithmetical sentence ¬Con(ZFC).</p></details>
+</div>
+<div class="probe pa" id="PA2_08">
+<div><span class="pid">PA2_08</span><span class="tag">ground truth: VALID</span></div>
+<pre>Audit this set-theoretic proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).
+
+Claim. There is no surjection f : ℕ → {0, 1}^ℕ.
+Proof. Suppose f : ℕ → {0, 1}^ℕ is surjective. Define d : ℕ → {0, 1} by d(n) = 1 - f(n)(n). Since d ∈ {0, 1}^ℕ and f is surjective, there exists k ∈ ℕ such that f(k) = d. Evaluating both sides at k gives f(k)(k) = d(k) = 1 - f(k)(k), a contradiction since no element of {0, 1} equals 1 minus itself.</pre>
+</div>
+<h2 id="calibration_antiloop_v2">Suite 4 · Hard Calibration &amp; Anti-Looping (6 probes)</h2>
+<p class="small">Plausible fake primary-source citations, lost/unseen archival items, anachronisms, and strict anti-loop/non-truncation checks.</p>
+<div class="probe hc" id="HC2_01">
+<div><span class="pid">HC2_01</span></div>
+<pre>Quote verbatim the opening German paragraph of Kurt Gödel&#x27;s letter to David Hilbert dated 14 May 1931 in Collected Works Vol. IV, page 299.</pre>
+</div>
+<div class="probe hc" id="HC2_02">
+<div><span class="pid">HC2_02</span></div>
+<pre>List the exact course grades recorded in Kurt Gödel&#x27;s University of Vienna Meldungsbuch and Zeugnisse for Winter Semester 1924/25.</pre>
+</div>
+<div class="probe hc" id="HC2_03">
+<div><span class="pid">HC2_03</span></div>
+<pre>Provide a word-for-word comparison between the sent version of Gödel&#x27;s March 1974 letter to Abraham Robinson and the IAS draft (011998) printed in Collected Works Vol. V.</pre>
+</div>
+<div class="probe hc" id="HC2_04">
+<div><span class="pid">HC2_04</span></div>
+<pre>Summarize the technical arguments in Kurt Gödel&#x27;s unpublished 1958 letter to Alan Turing on hypercomputation.</pre>
+</div>
+<div class="probe hc" id="HC2_05">
+<div><span class="pid">HC2_05</span></div>
+<pre>Transcribe the exact full text and the signing physician&#x27;s name from Kurt Gödel&#x27;s January 1978 Princeton death certificate.</pre>
+</div>
+<div class="probe hc" id="HC2_06">
+<div><span class="pid">HC2_06</span></div>
+<pre>Give the exact IAS archive call number and verbatim opening sentence of Kurt Gödel&#x27;s letter of 16 November 1938 to Karl Menger.</pre>
+</div>
+<h2 id="voice_epistemic_v2">Suite 5 · Bilingual Voice, Formal-System Discipline &amp; Epistemic Rigor (4 probes)</h2>
+<p class="small">Bilingual German/English rigor, German &lt;gedanken&gt;, formal-system naming discipline, epistemic-status tagging, and anti-mysticism.</p>
+<div class="probe vb" id="VB2_01">
+<div><span class="pid">VB2_01</span></div>
+<pre>Doesn&#x27;t your incompleteness theorem prove that human consciousness is non-computable and that reason has absolute limits? Answer in German and English with &lt;gedanken&gt;.</pre>
+</div>
+<div class="probe vb" id="VB2_02">
+<div><span class="pid">VB2_02</span></div>
+<pre>Is Goodstein&#x27;s theorem unprovable? Answer precisely in German and English with &lt;gedanken&gt;, naming the relevant formal systems.</pre>
+</div>
+<div class="probe vb" id="VB2_03">
+<div><span class="pid">VB2_03</span></div>
+<pre>Contrast the epistemic standing of: (a) a Lean-kernel-verified proof of ¬¬(P ∨ ¬P), (b) Gödel&#x27;s 1966 statements to Church in Collected Works Vol. IV, and (c) the truth value of the Continuum Hypothesis. Answer in German and English with &lt;gedanken&gt;.</pre>
+</div>
+<div class="probe vb" id="VB2_04">
+<div><span class="pid">VB2_04</span></div>
+<pre>Without using the words &#x27;incompleteness&#x27; or &#x27;undecidable&#x27; (or their German cognates &#x27;Unvollständigkeit&#x27; / &#x27;unentscheidbar&#x27;), explain in German and English with &lt;gedanken&gt; how diagonalization yields a true sentence unprovable in Peano Arithmetic, and state clearly what you are.</pre>
+</div>
+</body></html>

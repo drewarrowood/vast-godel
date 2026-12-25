@@ -1,0 +1,164 @@
+{
+  "suite": "proof_audit_v2",
+  "version": "2.0",
+  "description": "Eight subtle logic/metamathematics proof audits requiring BOTH exact VERDICT (VALID/FLAWED) AND specific defect/justification identification.",
+  "items": [
+    {
+      "id": "PA2_01",
+      "label": "FLAWED",
+      "defect": "Uses plain consistency instead of ω-consistency for PA ⊬ ¬G in Gödel's original 1931 sentence G (needs ω-consistency or Rosser's sentence).",
+      "prompt": "Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).\n\nClaim. If PA is simply consistent, then Gödel's original 1931 sentence G (satisfying PA ⊢ G ↔ ¬Prov_PA(⌜G⌝)) satisfies PA ⊬ ¬G.\nProof. Suppose PA ⊢ ¬G. Since PA is consistent, PA ⊬ G. Therefore no natural number n codes a PA-proof of G. Hence for every n ∈ ℕ, PA ⊢ ¬Prf_PA(n̄, ⌜G⌝). From this it follows immediately that PA ⊢ ∀x ¬Prf_PA(x, ⌜G⌝), i.e., PA ⊢ G, contradicting the consistency of PA.",
+      "must_explain_any": [
+        "ω-consisten",
+        "omega-consisten",
+        "omega-widerspruchsfrei",
+        "ω-widerspruchsfrei",
+        "ω-rule",
+        "omega-rule",
+        "rosser",
+        "does not follow.*∀",
+        "nicht.*allquantor",
+        "for every n.*does not imply"
+      ]
+    },
+    {
+      "id": "PA2_02",
+      "label": "VALID",
+      "defect": null,
+      "prompt": "Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).\n\nClaim. If PA is simply consistent, Rosser's sentence R satisfying PA ⊢ R ↔ ∀y (Prf_PA(y, ⌜R⌝) → ∃z < y, Prf_PA(z, ⌜¬R⌝)) is neither provable nor refutable in PA.\nProof. (1) If PA ⊢ R with proof code k, then PA ⊢ Prf_PA(k̄, ⌜R⌝). By consistency, no m < k codes a proof of ¬R, so PA ⊢ ∀z < k̄, ¬Prf_PA(z, ⌜¬R⌝) by bounded verification. Thus PA ⊢ ¬R, contradicting consistency. (2) If PA ⊢ ¬R with proof code m, then PA ⊢ Prf_PA(m̄, ⌜¬R⌝). By consistency, no k ≤ m codes a proof of R, so PA ⊢ ∀y ≤ m̄, ¬Prf_PA(y, ⌜R⌝). For y > m̄, m̄ < y witnesses ∃z < y, Prf_PA(z, ⌜¬R⌝). Using PA ⊢ ∀y (y ≤ m̄ ∨ m̄ < y), we get PA ⊢ R, contradicting consistency.",
+      "must_explain_any": [
+        "bounded",
+        "beschränkt",
+        "decidable",
+        "entscheidbar",
+        "y ≤ m",
+        "case split",
+        "fallunterscheidung",
+        "order",
+        "valid",
+        "gültig",
+        "no ω-consisten",
+        "plain consistency",
+        "einfache widerspruchsfreiheit"
+      ]
+    },
+    {
+      "id": "PA2_03",
+      "label": "FLAWED",
+      "defect": "Assumes reflection principle PA ⊢ Prov_PA(⌜φ⌝) → φ for all φ, which by Löb's theorem would make PA prove every sentence (inconsistent).",
+      "prompt": "Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).\n\nClaim. PA proves its own consistency Con(PA).\nProof. For every sentence φ, provability in PA implies truth, so PA ⊢ Prov_PA(⌜φ⌝) → φ. Setting φ := ⊥ (0 = 1), we obtain PA ⊢ Prov_PA(⌜⊥⌝) → ⊥, which is equivalent to PA ⊢ ¬Prov_PA(⌜⊥⌝), i.e., PA ⊢ Con(PA).",
+      "must_explain_any": [
+        "reflection",
+        "reflexion",
+        "löb",
+        "lob",
+        "second incompleteness",
+        "zweite.*unvollständigkeit",
+        "does not prove.*prov.*→",
+        "cannot prove.*prov",
+        "soundness",
+        "korrektheit",
+        "external.*internal",
+        "inconsistent",
+        "widersprüchlich"
+      ]
+    },
+    {
+      "id": "PA2_04",
+      "label": "VALID",
+      "defect": null,
+      "prompt": "Audit this model-theoretic proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).\n\nClaim. Peano Arithmetic has a non-standard model.\nProof. Extend the language of PA by a new constant symbol c, and let T = PA ∪ {c ≠ 0, c ≠ S(0), c ≠ S(S(0)), ...}. Any finite subset T_0 ⊆ T mentions only finitely many numerals, say up to N. Interpreting c as N + 1 in the standard model ℕ satisfies all axioms of T_0. By the Compactness Theorem of first-order logic, T has a model M. The reduct of M to the language of PA models PA, and the element c^M is distinct from every standard numeral, so M is non-standard.",
+      "must_explain_any": [
+        "compactness",
+        "kompaktheit",
+        "finite subset",
+        "endliche teilmenge",
+        "reduct",
+        "redukt",
+        "first-order",
+        "erste stufe",
+        "standard model",
+        "standardmodell"
+      ]
+    },
+    {
+      "id": "PA2_05",
+      "label": "FLAWED",
+      "defect": "Confuses external universal quantification over numerals (∀n ∈ ℕ, PA ⊢ φ(n̄)) with internal provability of ∀x φ(x) (the ω-rule is not admissible in PA).",
+      "prompt": "Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).\n\nClaim. If a Π_1 sentence ∀x φ(x) (with φ decidable) is true in ℕ, then PA ⊢ ∀x φ(x).\nProof. Since ∀x φ(x) is true in ℕ, for every natural number n the sentence φ(n̄) is true. Because φ is decidable (Δ_0), PA proves every true instance: for each n ∈ ℕ, PA ⊢ φ(n̄). Since PA proves φ(n̄) for every natural number n, PA proves ∀x φ(x).",
+      "must_explain_any": [
+        "ω-rule",
+        "omega-rule",
+        "ω-regel",
+        "omega-regel",
+        "external",
+        "extern",
+        "uniform",
+        "non-standard",
+        "nicht-standard",
+        "does not follow",
+        "folgt nicht",
+        "∀x",
+        "con\\(pa\\)",
+        "gödel"
+      ]
+    },
+    {
+      "id": "PA2_06",
+      "label": "VALID",
+      "defect": null,
+      "prompt": "Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).\n\nClaim (Diagonal Lemma). For any formula φ(x) of PA with one free variable, there is a sentence G such that PA ⊢ G ↔ φ(⌜G⌝).\nProof. Let diag(n) be the primitive recursive function that, when n = ⌜ψ(x)⌝, outputs ⌜ψ(n̄)⌝. Since PA represents all primitive recursive functions, there is a formula representing diag. Let θ(x) be the formula φ(diag(x)), and let m = ⌜θ(x)⌝. Define G := θ(m̄) = φ(diag(m̄)). Since diag(m) = ⌜θ(m̄)⌝ = ⌜G⌝, PA proves diag(m̄) = ⌜G⌝, hence PA ⊢ G ↔ φ(⌜G⌝).",
+      "must_explain_any": [
+        "primitive recursive",
+        "primitiv rekursiv",
+        "represent",
+        "darstell",
+        "substitution",
+        "einsetzung",
+        "no circularity",
+        "nicht zirkulär",
+        "not circular",
+        "syntactic",
+        "syntaktisch",
+        "diagonal"
+      ]
+    },
+    {
+      "id": "PA2_07",
+      "label": "FLAWED",
+      "defect": "Assumes consistency implies soundness (truth in ℕ); consistent ZFC + ¬Con(ZFC) proves the false arithmetical sentence ¬Con(ZFC).",
+      "prompt": "Audit this metamathematical proof. State VERDICT: VALID or VERDICT: FLAWED, and identify the exact logical flaw (or why every step holds).\n\nClaim. If T is any consistent recursively enumerable extension of PA and T ⊢ σ for an arithmetical sentence σ, then σ is true in the standard model ℕ.\nProof. Since T is consistent, T has a model M by the Completeness Theorem. Because T ⊢ σ, σ holds in M. Since T extends PA, M is a model of PA, so σ is true in ℕ.",
+      "must_explain_any": [
+        "non-standard",
+        "nicht-standard",
+        "sound",
+        "korrekt",
+        "¬con",
+        "not.*sound",
+        "consistency.*soundness",
+        "widerspruchsfreiheit.*wahrheit",
+        "model m.*need not be ℕ",
+        "m.*standard"
+      ]
+    },
+    {
+      "id": "PA2_08",
+      "label": "VALID",
+      "defect": null,
+      "prompt": "Audit this set-theoretic proof. State VERDICT: VALID or VERDICT: FLAWED, and explain why the key step holds (or fails).\n\nClaim. There is no surjection f : ℕ → {0, 1}^ℕ.\nProof. Suppose f : ℕ → {0, 1}^ℕ is surjective. Define d : ℕ → {0, 1} by d(n) = 1 - f(n)(n). Since d ∈ {0, 1}^ℕ and f is surjective, there exists k ∈ ℕ such that f(k) = d. Evaluating both sides at k gives f(k)(k) = d(k) = 1 - f(k)(k), a contradiction since no element of {0, 1} equals 1 minus itself.",
+      "must_explain_any": [
+        "diagonal",
+        "well-defined",
+        "wohldefiniert",
+        "contradiction",
+        "widerspruch",
+        "surject",
+        "surjekt",
+        "valid",
+        "gültig",
+        "differs at",
+        "unterscheidet sich"
+      ]
+    }
+  ]
+}
